@@ -1,5 +1,5 @@
 ---
-title: SDK reference
+title: SDK overview
 description: Public exports of every Data Table package, with component props and hook results
 order: 4
 summary: What each Data Table package exports, React components with their main props, hooks and their results, provider configuration, and the types and engines in core, with links to the source entry of every package.
@@ -8,7 +8,9 @@ tags: [data-table, sdk, api-reference, hooks, components]
 projects: [data-table]
 ---
 
-# SDK reference
+# SDK overview
+
+Every export of every package, with parameters and types, is in the [generated reference](/data-table/sdk/reference). This page is the overview of the most used parts.
 
 Source entries: [react](https://github.com/marlinjai/marlinjai-data-table/blob/main/packages/react/src/index.ts), [core](https://github.com/marlinjai/marlinjai-data-table/blob/main/packages/core/src/index.ts), [adapter-memory](https://github.com/marlinjai/marlinjai-data-table/blob/main/packages/adapter-memory/src/index.ts), [adapter-prisma](https://github.com/marlinjai/marlinjai-data-table/blob/main/packages/adapter-prisma/src/index.ts), [adapter-d1](https://github.com/marlinjai/marlinjai-data-table/blob/main/packages/adapter-d1/src/index.ts), [adapter-shared](https://github.com/marlinjai/marlinjai-data-table/blob/main/packages/adapter-shared/src/index.ts), [file-adapter-storage-brain](https://github.com/marlinjai/marlinjai-data-table/blob/main/packages/file-adapter-storage-brain/src/index.ts).
 

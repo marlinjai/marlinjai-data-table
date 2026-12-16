@@ -10,16 +10,21 @@
     "dev": "pnpm -r --if-present run dev",
     "typecheck": "pnpm -r --if-present run typecheck",
     "lint": "pnpm -r --if-present run lint",
-    "test": "pnpm -r --if-present run test",
+    "test": "pnpm -r --if-present run test && pnpm test:docs",
     "docs:dev": "clearify dev",
     "docs:build": "clearify build",
-    "prepare": "husky"
+    "prepare": "husky",
+    "docs:sdk": "typedoc",
+    "test:docs": "vitest run --config scripts/vitest.config.ts"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.4.3",
     "@commitlint/config-conventional": "^20.4.3",
     "@marlinjai/clearify": "^2.2.2",
     "husky": "^9.1.7",
-    "typescript": "^5.3.3"
+    "typedoc": "0.28.20",
+    "typedoc-plugin-markdown": "4.14.1",
+    "typescript": "^5.3.3",
+    "vitest": "^4.1.12"
   }
 }

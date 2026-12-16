@@ -1,7 +1,8 @@
 /**
- * @marlinjai/data-table-adapter-memory
+ * In-memory DatabaseAdapter for tests and demos; data is lost on reload.
  *
- * In-memory adapter for testing and demos
+ * @packageDocumentation
+ * @module data-table-adapter-memory
  */
 
 import {
