@@ -1,9 +1,8 @@
 /**
- * @marlinjai/data-table-file-adapter-storage-brain
+ * File adapter that stores file cells in Storage Brain.
  *
- * Storage Brain file adapter for the data table package.
- * Uses the Storage Brain SDK to handle file uploads, with support for
- * OCR processing, thumbnail generation, and more.
+ * @packageDocumentation
+ * @module data-table-file-adapter-storage-brain
  */
 
 export { StorageBrainFileAdapter } from './adapter';

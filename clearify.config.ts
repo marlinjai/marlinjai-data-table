@@ -12,7 +12,7 @@ export default defineConfig({
     status: 'active',
     icon: '📊',
     tags: ['react', 'components', 'database'],
-    group: 'Libraries',
+    group: 'Libraries and tools',
   },
   sections: [
     { label: 'Documentation', docsDir: './docs/public', basePath: '/data-table' },

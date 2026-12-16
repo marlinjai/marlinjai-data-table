@@ -1,7 +1,8 @@
 /**
- * @marlinjai/data-table-react
+ * React components and hooks: DataTableProvider, the table, board and calendar views, cells, and the data hooks.
  *
- * React components for Notion-like data tables
+ * @packageDocumentation
+ * @module data-table-react
  */
 
 // Provider

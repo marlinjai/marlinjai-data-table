@@ -1,7 +1,8 @@
 /**
- * @marlinjai/data-table-core
+ * Types and the DatabaseAdapter interface shared by the React package and every adapter.
  *
- * Core types and interfaces for Notion-like data table
+ * @packageDocumentation
+ * @module data-table-core
  */
 
 // Types

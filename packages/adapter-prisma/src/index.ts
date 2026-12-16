@@ -1,3 +1,9 @@
+/**
+ * PostgreSQL DatabaseAdapter through Prisma, storing each table as real columns.
+ *
+ * @packageDocumentation
+ * @module data-table-adapter-prisma
+ */
 export { PrismaAdapter, type PrismaAdapterConfig } from './adapter.js';
 export {
   createRealTable,

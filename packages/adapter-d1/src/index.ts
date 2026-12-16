@@ -1,8 +1,8 @@
 /**
- * @marlinjai/data-table-adapter-d1
+ * Cloudflare D1 DatabaseAdapter.
  *
- * Cloudflare D1 adapter for @marlinjai/data-table
- * Uses real SQL columns in per-table tables (tbl_<id>) instead of JSON blobs.
+ * @packageDocumentation
+ * @module data-table-adapter-d1
  */
 
 import type { D1Database } from '@cloudflare/workers-types';

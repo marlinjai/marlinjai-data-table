@@ -1,3 +1,9 @@
+/**
+ * Helpers for adapter authors: identifiers, type mapping, query building and DDL.
+ *
+ * @packageDocumentation
+ * @module data-table-adapter-shared
+ */
 // Identifier sanitization
 export { validateIdentifier, safeTableName, safeColumnName } from './identifiers.js';
 
