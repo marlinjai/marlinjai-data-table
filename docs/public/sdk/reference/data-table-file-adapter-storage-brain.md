@@ -127,8 +127,17 @@ Get file metadata including OCR results
 getUrl(fileId): Promise<string>;
 ```
 
-Get a URL for accessing the file
-For Storage Brain, the URL is already public and doesn't expire
+Get the file's Storage Brain download path (`/api/v1/files/<id>/download`).
+
+This is not a public URL: it is relative to the Storage Brain API, and the
+endpoint answers only with the API key as a Bearer token or with a signed
+token in the query. A browser cannot load it as an image `src` or follow it
+as a link. For a URL a browser can open, use `getClient().getSignedUrl(fileId)`
+(expires) or `getClient().getPermanentUrl(fileId)` (does not expire, revoked
+for every file at once when the server's signing secret rotates).
+
+`upload()` returns the same path as `url`, which the React hooks store as
+the file reference's `fileUrl`.
 
 ###### Parameters
 

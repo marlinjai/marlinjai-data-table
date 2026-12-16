@@ -917,10 +917,10 @@ Rows arranged by their `parentRowId`: the rows at the top level and each parent'
 
 #### Properties
 
-| Property | Type |
-| ------ | ------ |
-| <a id="property-initialviews"></a> `initialViews?` | [`View`](/data-table/sdk/reference/data-table-core#view)[] |
-| <a id="property-tableid-3"></a> `tableId` | `string` |
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| <a id="property-initialviews"></a> `initialViews?` | [`View`](/data-table/sdk/reference/data-table-core#view)[] | Pre-fetched views; the hook then skips its first fetch. Without it the hook takes `initialData.views` from `DataTableProvider`. |
+| <a id="property-tableid-3"></a> `tableId` | `string` | - |
 
 ***
 

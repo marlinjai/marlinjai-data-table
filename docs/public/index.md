@@ -36,4 +36,4 @@ It is for developers who need a spreadsheet-like editing surface backed by their
 
 ## Views
 
-Three view types have a component: table (`TableView`), board (`BoardView`) and calendar (`CalendarView`). The `ViewType` type also lists `gallery`, `timeline` and `list`, but no component renders them.
+Three view types have a component: table (`TableView`), board (`BoardView`) and calendar (`CalendarView`). The `ViewType` type also lists `gallery`, `timeline` and `list` for stored views, but no component renders them, and the view switcher offers only the three that exist.

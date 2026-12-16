@@ -71,6 +71,23 @@ This document outlines the current implementation status and planned features fo
 
 ---
 
+## Found by the docs review (2026-12-16)
+
+- [ ] File cells with the Storage Brain adapter: the stored URL is Storage Brain's download
+  path, which needs the API key, so previews and links break in the browser. Decided: an
+  optional `resolveFileUrl(fileRef)` callback that `FileCell` calls to get a short-lived signed
+  URL from the consumer's server, rather than storing permanent URLs that all die when the
+  signing secret rotates. (2026-12-16)
+- [ ] Prisma adapter drops relation edits: `updateRow` and `createRow` ignore relation values and
+  the hooks never call `createRelation`. Decided: the adapter syncs the relations table inside
+  `updateRow` and `createRow`, as the memory adapter keeps them. (2026-12-16)
+- [ ] D1 adapter: multi-select and file values are not returned in `row.cells`, and the lazy
+  migration of an older table with a multi-select column fails ("no such table:
+  dt_row_select_values"). Needs a migration plus read and write paths. (2026-12-16)
+- [ ] Release the docs-review fixes: core goes to a minor version (removed
+  `SubItemsConfig.displayMode` and `filterMode`), react's `^0.3.1` range on core moves with it,
+  adapter-d1 ships its `migrations` folder. (2026-12-16)
+
 ## Reliability repair
 
 - [ ] Resolve the three Prisma adapter defects reported by receipt-ocr-app: duplicate

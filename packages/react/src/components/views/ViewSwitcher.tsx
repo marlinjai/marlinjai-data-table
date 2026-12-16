@@ -78,7 +78,12 @@ const VIEW_TYPE_LABELS: Record<ViewType, string> = {
   list: 'List',
 };
 
-const VIEW_TYPES: ViewType[] = ['table', 'board', 'calendar', 'gallery', 'timeline', 'list'];
+/**
+ * View types the add menu offers: the ones this package draws. `ViewType` also names
+ * gallery, timeline and list, which have no component yet; a stored view of such a type
+ * still gets its tab, icon and label, but none can be created here.
+ */
+const CREATABLE_VIEW_TYPES: readonly ViewType[] = ['table', 'board', 'calendar'];
 
 export function ViewSwitcher({
   views,
@@ -368,6 +373,9 @@ export function ViewSwitcher({
       {/* Add View Button */}
       <div ref={addMenuRef} style={{ position: 'relative' }}>
         <button
+          type="button"
+          aria-label="Add view"
+          aria-expanded={showAddMenu}
           onClick={() => setShowAddMenu(!showAddMenu)}
           style={{
             display: 'flex',
@@ -409,7 +417,7 @@ export function ViewSwitcher({
               padding: '4px 0',
             }}
           >
-            {VIEW_TYPES.map((type) => (
+            {CREATABLE_VIEW_TYPES.map((type) => (
               <button
                 key={type}
                 onClick={() => handleAddView(type)}

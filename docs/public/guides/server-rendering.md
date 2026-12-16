@@ -29,8 +29,8 @@ const selectOptions = Object.fromEntries(
 
 Details that matter:
 
-- `initialData` belongs to the provider, not to a table: use one provider per table, or the same data would seed every table.
-- `InitialTableData` also has a `views` field, but `useTable` does not read it. For views, pass `initialViews` to `useViews` yourself.
+- `initialData` belongs to the provider, not to a table: use one provider per table, or the same columns, rows and views would seed every `useTable` and `useViews` under it, whatever their `tableId`.
+- `InitialTableData.views` seeds `useViews`, which then skips its first fetch. An `initialViews` option passed to `useViews` wins over it.
 - Dates and other non-JSON values must survive the server-to-client boundary of your framework.
 - With a `dbAdapter` present, later fetches (filters, sorting, load more, refresh) still go through it. With no `dbAdapter` they do nothing, so the table shows the initial rows only until you pass new `initialData`. `useTable` also leaves `table` as `null` without a `dbAdapter`.
 

@@ -29,12 +29,14 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "migrations"
   ],
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
     "@marlinjai/data-table-core": "workspace:^",
@@ -43,7 +45,8 @@
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20240117.0",
     "tsup": "^9.0.0",
-    "typescript": "^5.3.3"
+    "typescript": "^5.3.3",
+    "vitest": "^4.1.12"
   },
   "peerDependencies": {
     "@cloudflare/workers-types": "^4.0.0"

@@ -5,10 +5,14 @@ import type {
   CreateViewInput,
   UpdateViewInput,
 } from '@marlinjai/data-table-core';
-import { useDbAdapter, useActions } from '../providers/DataTableProvider';
+import { useDbAdapter, useActions, useInitialData } from '../providers/DataTableProvider';
 
 export interface UseViewsOptions {
   tableId: string;
+  /**
+   * Pre-fetched views; the hook then skips its first fetch. Without it the hook takes
+   * `initialData.views` from `DataTableProvider`.
+   */
   initialViews?: View[];
 }
 
@@ -27,9 +31,11 @@ export interface UseViewsResult {
   refresh: () => Promise<void>;
 }
 
-export function useViews({ tableId, initialViews }: UseViewsOptions): UseViewsResult {
+export function useViews({ tableId, initialViews: initialViewsOption }: UseViewsOptions): UseViewsResult {
   const dbAdapter = useDbAdapter();
   const actions = useActions();
+  const providerViews = useInitialData()?.views;
+  const initialViews = initialViewsOption ?? providerViews;
   const hasInitialViews = initialViews !== undefined;
 
   // Compute initial currentViewId from initialViews

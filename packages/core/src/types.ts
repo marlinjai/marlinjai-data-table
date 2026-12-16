@@ -398,9 +398,7 @@ export interface GroupConfig {
 }
 
 export interface SubItemsConfig {
-  enabled: boolean;
-  displayMode?: 'nested' | 'flat'; // nested shows hierarchy, flat shows all
-  filterMode?: 'all' | 'parents' | 'subitems'; // What to show
+  enabled: boolean; // true: sub-items are drawn nested under their parent, with expand and collapse
   collapsedParents?: string[]; // Parent row IDs that are collapsed
 }
 
