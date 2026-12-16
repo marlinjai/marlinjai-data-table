@@ -76,6 +76,7 @@ interface D1Column {
   width: number;
   is_primary: number;
   config: string | null;
+  alignment: string | null;
   created_at: string;
 }
 
@@ -322,6 +323,10 @@ export class D1Adapter extends BaseDatabaseAdapter {
     if (updates.config !== undefined) {
       setClauses.push('config = ?');
       values.push(updates.config ? JSON.stringify(updates.config) : null);
+    }
+    if (updates.alignment !== undefined) {
+      setClauses.push('alignment = ?');
+      values.push(updates.alignment ?? null);
     }
 
     if (setClauses.length > 0) {
@@ -1163,6 +1168,7 @@ export class D1Adapter extends BaseDatabaseAdapter {
       width: row.width,
       isPrimary: row.is_primary === 1,
       config: row.config ? (JSON.parse(row.config) as ColumnConfig) : undefined,
+      alignment: (row.alignment as Column['alignment']) ?? undefined,
       createdAt: new Date(row.created_at),
     };
   }

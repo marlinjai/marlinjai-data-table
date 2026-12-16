@@ -23,8 +23,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   table with sub-items fold the parents along with the sections, in one call, so the consumer
   stores both in one write. Without it the control folds sections only, as before.
 
+### Removed
+
+- **`@marlinjai/data-table-core`** `SubItemsConfig.displayMode` and `SubItemsConfig.filterMode`. No component ever read them, so setting them changed nothing. Nesting follows `enabled`; to show only top-level rows or only sub-items, filter the rows or query with `parentRowId`. An object literal that still sets them no longer typechecks: delete the two keys. Stored view configs that carry them keep working, the keys are ignored as before.
+
 ### Fixed
 
+- **`@marlinjai/data-table-react`** the view switcher's add menu offers only the views this package draws (table, board, calendar). It offered gallery, timeline and list too, which created views with nothing to show. A stored view of those types still gets its tab. The add button now has an accessible name ("Add view").
+- **`@marlinjai/data-table-react`** `useTable` and `useRows` ask the adapter for multi-select and relation cells along with file cells (`include: ['files', 'multiSelect', 'relations']`). On the Prisma adapter, which loads those cells only when asked, saved multi-select values came back empty after every reload, and relations created with `createRelation` never showed.
+- **`@marlinjai/data-table-react`** `useViews` takes `initialData.views` from `DataTableProvider` and skips its first fetch, as the provider's documentation promises; before, it read only its own `initialViews` option, which still wins when both are given.
+- **`@marlinjai/data-table-adapter-d1`** a database built from the shipped migrations works: new migration `0002_dt_tables_migrated.sql` adds the `dt_tables.migrated` column that `createTable` writes and the lazy migration reads, so `createTable` no longer fails with "no such column: migrated". Existing tables get 0 and move their rows out of `dt_rows` on first read (a table with a multi-select column cannot yet: that step writes to `dt_row_select_values`, which no D1 migration creates). On a database where the column was added by hand, mark 0002 as applied instead of running it.
+- **`@marlinjai/data-table-adapter-d1`** keeps a column's `alignment` (new migration `0003_dt_columns_alignment.sql`), as the memory and Prisma adapters do; before, `updateColumn` dropped it.
+- **`@marlinjai/data-table-adapter-d1`** the npm package now contains the `migrations` folder; it held only `dist`, so consumers had no schema to apply.
+- **`@marlinjai/data-table-file-adapter-storage-brain`** the documentation of `getUrl` no longer claims the URL is public and does not expire: it is the Storage Brain download path, which needs the API key or a signed token.
+- README: rollups have 13 aggregation types, not 14; the formula engine has 65 functions (the feature list said "50+").
 - Prisma adapter 0.2.3 serializes duplicate-name checks and physical column creation,
   keeps row reads valid after schema edits, propagates database failures, and rejects
   unknown cell identifiers before mutations.

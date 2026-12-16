@@ -346,6 +346,26 @@ describeWithDb('PrismaAdapter', () => {
       await expect(adapter.updateRow(row.id, { [nameColId]: 'Retry' })).resolves.toMatchObject({ cells: { [nameColId]: 'Retry' } });
     });
 
+    it('returns multi-select and relation cells from getRows only when include asks for them', async () => {
+      const tags = await adapter.createColumn({ tableId, name: 'Tags', type: 'multi_select' });
+      const link = await adapter.createColumn({ tableId, name: 'Link', type: 'relation' });
+      const option = await adapter.createSelectOption({ columnId: tags.id, name: 'Food' });
+      const target = await adapter.createRow({ tableId, cells: { [nameColId]: 'Target' } });
+      const row = await adapter.createRow({ tableId, cells: { [nameColId]: 'Source' } });
+      await adapter.updateRow(row.id, { [tags.id]: [option.id] });
+      await adapter.createRelation({ sourceRowId: row.id, sourceColumnId: link.id, targetRowId: target.id });
+
+      const bare = (await adapter.getRows(tableId)).items.find((r) => r.id === row.id);
+      expect(bare?.cells[tags.id]).toBeUndefined();
+      expect(bare?.cells[link.id]).toBeUndefined();
+
+      // The include list the React hooks send (packages/react/src/hooks/useRows.ts).
+      const loaded = (await adapter.getRows(tableId, { include: ['files', 'multiSelect', 'relations'] }))
+        .items.find((r) => r.id === row.id);
+      expect(loaded?.cells[tags.id]).toEqual([option.id]);
+      expect(loaded?.cells[link.id]).toEqual([{ rowId: target.id }]);
+    });
+
     it('rejects unknown and foreign column keys before creating a row', async () => {
       const foreign = await adapter.createTable({ workspaceId, name: 'Foreign' });
       const foreignColumn = await adapter.createColumn({ tableId: foreign.id, name: 'Foreign', type: 'text' });

@@ -9,7 +9,7 @@ A **reusable, storage-agnostic Notion-like data table** React component library.
 - **Fully themeable** - CSS variables with dark mode support
 - **TypeScript-first** - Full type safety
 - **Formula Engine** - Computed columns with 65 built-in functions
-- **Rollups** - Aggregate data from related tables with 14 aggregation types
+- **Rollups** - Aggregate data from related tables with 13 aggregation types
 - **Relations** - Link rows across tables with an intuitive picker UI
 - **Multiple Views** - Table, Board (Kanban), and Calendar views
 - **Sub-items** - Hierarchical rows with parent-child relationships
@@ -26,9 +26,9 @@ A **reusable, storage-agnostic Notion-like data table** React component library.
 - [x] Multi-select (multiple options)
 - [x] URL
 - [x] File (upload with MIME restrictions)
-- [x] Formula (50+ functions)
+- [x] Formula (65 functions)
 - [x] Relation (cross-table links)
-- [x] Rollup (14 aggregation types)
+- [x] Rollup (13 aggregation types)
 - [ ] Status (workflow stages)
 - [ ] Person (user assignment)
 - [x] Created time / Last edited time

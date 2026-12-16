@@ -25,7 +25,7 @@ A row can have a parent through `Row.parentRowId`. A row without one is a top-le
 
 Without `collapsedParents` the table keeps the fold state itself. `collapsedParents` is compared by content, so building the array on every render does not reset what the user folded. A row whose parent is not in `rows` (filtered out, deleted) or whose parent links form a loop is drawn as a top-level row, so no row disappears.
 
-`SubItemsConfig` also declares `displayMode` and `filterMode`, but `TableView` does not read them. Filter in your own code before passing `rows`.
+To show only top-level rows or only sub-items, filter the rows yourself before passing them, or query with `parentRowId` (`null` for top level only).
 
 ## Creating and querying
 

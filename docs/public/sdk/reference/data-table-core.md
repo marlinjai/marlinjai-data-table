@@ -2812,9 +2812,7 @@ Function metadata
 | Property | Type |
 | ------ | ------ |
 | <a id="property-collapsedparents"></a> `collapsedParents?` | `string`[] |
-| <a id="property-displaymode"></a> `displayMode?` | `"flat"` \| `"nested"` |
 | <a id="property-enabled"></a> `enabled` | `boolean` |
-| <a id="property-filtermode"></a> `filterMode?` | `"all"` \| `"parents"` \| `"subitems"` |
 
 ***
 

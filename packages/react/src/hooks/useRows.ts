@@ -7,6 +7,7 @@ import type {
   CellValue,
   QueryFilter,
   QuerySort,
+  IncludeOption,
 } from '@marlinjai/data-table-core';
 import { useDbAdapter, useActions } from '../providers/DataTableProvider';
 
@@ -51,6 +52,9 @@ export interface UseRowsResult {
   refresh: () => Promise<void>;
 }
 
+/** Every cell kind kept outside row storage, so each column comes back filled. */
+const ROW_INCLUDES: IncludeOption[] = ['files', 'multiSelect', 'relations'];
+
 export function useRows({
   tableId,
   initialFilters = [],
@@ -90,10 +94,11 @@ export function useRows({
           limit: pageSize,
           offset: append ? offsetRef.current : 0,
           includeArchived,
-          // File-column cells live in the file-reference junction, not in row
-          // storage; without this, file cells always come back empty. Adapters
-          // without file support ignore it.
-          include: ['files'],
+          // File, multi-select and relation cells live in junction tables, not in
+          // row storage; an adapter that loads them only on request (Prisma) would
+          // otherwise return them empty, so a saved value vanished on reload.
+          // Adapters that keep them in the row ignore this.
+          include: ROW_INCLUDES,
         };
 
         const result: QueryResult<Row> = await dbAdapter.getRows(tableId, query);

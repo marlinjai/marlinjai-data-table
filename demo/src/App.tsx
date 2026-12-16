@@ -197,8 +197,6 @@ function ReceiptsTable({ tableId }: { tableId: string }) {
   const [groupConfig, setGroupConfig] = useState<GroupConfig | undefined>(undefined);
   const [subItemsConfig, setSubItemsConfig] = useState<SubItemsConfig>({
     enabled: true,
-    displayMode: 'nested',
-    filterMode: 'all',
     collapsedParents: [],
   });
   const [columnOrder, setColumnOrder] = useState<string[] | undefined>(undefined);

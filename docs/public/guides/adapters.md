@@ -19,7 +19,8 @@ An adapter implements the `DatabaseAdapter` interface from `@marlinjai/data-tabl
 | Setup | none | add models, migrate, generate client | apply SQL migration |
 | Formulas and rollups | not computed | computed after the query | not computed |
 | `include` (eager load files, relations, multi-select) | ignored | supported | ignored |
-| Multi-select, file, relation values in `row.cells` | stored as given | only when the query sets `include` (the hooks ask for `files` only) | not returned |
+| Multi-select, file, relation values in `row.cells` | stored as given | only when the query sets `include` (the hooks ask for all three) | not returned |
+| Relation edits through `updateRow` | kept in the cell as given | not stored: use `createRelation` and `deleteRelation` | not stored |
 
 ## Memory
 
@@ -54,9 +55,9 @@ import { D1Adapter } from '@marlinjai/data-table-adapter-d1';
 const adapter = new D1Adapter(env.DB); // env.DB is your D1 binding
 ```
 
-The tables are created by `migrations/0001_initial.sql` in the repository (`packages/adapter-d1`), which is not included in the npm package. That file does not define the `migrated` column of `dt_tables` that `createTable` inserts, so a fresh database needs that column added before the adapter works. See [Troubleshooting](/data-table/troubleshooting).
+The tables are created by the SQL files in the package's `migrations` folder, applied in order: `0001_initial.sql`, `0002_dt_tables_migrated.sql` (the `migrated` flag `createTable` writes), `0003_dt_columns_alignment.sql`. The npm package contains the folder from the release after 0.2.2; before that, take the files from the repository (`packages/adapter-d1/migrations`). With Wrangler, copy them into your D1 migrations folder (or point `migrations_dir` of the database binding at them) and run `wrangler d1 migrations apply <database>`. A database where `migrated` was added by hand applies `0003` only.
 
-The D1 adapter reads and writes only scalar column types (text, number, date, boolean, url, select, created and last edited time) in `row.cells`. It does not persist the column `alignment` setting.
+The D1 adapter reads and writes only scalar column types (text, number, date, boolean, url, select, created and last edited time) in `row.cells`. Column `alignment` is kept (migration `0003`).
 
 ## Which one
 
