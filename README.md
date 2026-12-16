@@ -245,13 +245,13 @@ Customize with CSS variables:
 
 Dark mode is automatic via `prefers-color-scheme` or manual via `.dark` class.
 
-See [Theming Guide](./docs/theming.md) for full details.
+See [Theming Guide](./docs/public/guides/theming.md) for full details.
 
 ## Documentation
 
-- [Architecture](./docs/architecture.md)
-- [Theming](./docs/theming.md)
-- [API Reference](./docs/api.md)
+- [Architecture](./docs/public/concepts/architecture.md)
+- [Theming](./docs/public/guides/theming.md)
+- [API Reference](./docs/public/sdk/index.md)
 
 ## Development
 
