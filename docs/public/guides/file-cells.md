@@ -14,7 +14,7 @@ A column of type `file` holds a list of file references. Uploading needs a `File
 
 ## With Storage Brain
 
-[Storage Brain](/storage) is a file storage API. Install the adapter and its SDK (a peer dependency, 0.9.0 or newer):
+[Storage Brain](module:storage/) is a file storage API. Install the adapter and its SDK (a peer dependency, 0.9.0 or newer):
 
 ```bash
 npm install @marlinjai/data-table-file-adapter-storage-brain @marlinjai/storage-brain-sdk
