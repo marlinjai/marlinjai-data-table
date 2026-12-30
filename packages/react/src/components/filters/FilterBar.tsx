@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react';
+import { X } from 'lucide-react';
 import type { Column, QueryFilter, FilterOperator, SelectOption } from '@marlinjai/data-table-core';
 
 export interface FilterBarProps {
@@ -191,7 +192,7 @@ export function FilterBar({
                 lineHeight: 1,
               }}
             >
-              ×
+              <X size={16} strokeWidth={2} aria-hidden="true" />
             </button>
           </div>
         );

@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
+import { Check, Trash2 } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import type { SelectOption, TextAlignment } from '@marlinjai/data-table-core';
 
@@ -412,7 +413,7 @@ export function SelectCell({
               onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--dt-tag-red-bg)')}
               onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
             >
-              <span>🗑</span>
+              <span style={{ display: 'flex' }}><Trash2 size={16} strokeWidth={2} aria-hidden="true" /></span>
               <span>Delete</span>
             </div>
           )}
@@ -457,7 +458,7 @@ export function SelectCell({
                         {color}
                       </span>
                       {isSelected && (
-                        <span style={{ marginLeft: 'auto', color: 'var(--dt-accent-primary)' }}>✓</span>
+                        <span style={{ marginLeft: 'auto', color: 'var(--dt-accent-primary)', display: 'flex' }}><Check size={16} strokeWidth={2} aria-hidden="true" /></span>
                       )}
                     </div>
                   );

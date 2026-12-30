@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback, createElement } from 'react';
+import { ChevronDown } from 'lucide-react';
 import type { View, ViewType } from '@marlinjai/data-table-core';
 
 export interface ViewSwitcherProps {
@@ -295,9 +296,7 @@ export function ViewSwitcher({
                   e.currentTarget.style.opacity = '0.4';
                 }}
               >
-                <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="4 6 8 10 12 6" />
-                </svg>
+                <ChevronDown size={14} strokeWidth={2} aria-hidden="true" />
               </span>
             </button>
 

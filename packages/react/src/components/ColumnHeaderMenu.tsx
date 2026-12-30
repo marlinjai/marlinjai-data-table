@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { AlignCenter, AlignLeft, AlignRight, Check, type LucideIcon } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import type { TextAlignment } from '@marlinjai/data-table-core';
 
@@ -10,10 +11,10 @@ export interface ColumnHeaderMenuProps {
   onClose: () => void;
 }
 
-const ALIGNMENT_OPTIONS: { value: TextAlignment; label: string; icon: string }[] = [
-  { value: 'left', label: 'Align left', icon: '⫷' },
-  { value: 'center', label: 'Align center', icon: '⫿' },
-  { value: 'right', label: 'Align right', icon: '⫸' },
+const ALIGNMENT_OPTIONS: { value: TextAlignment; label: string; Icon: LucideIcon }[] = [
+  { value: 'left', label: 'Align left', Icon: AlignLeft },
+  { value: 'center', label: 'Align center', Icon: AlignCenter },
+  { value: 'right', label: 'Align right', Icon: AlignRight },
 ];
 
 export function ColumnHeaderMenu({
@@ -84,11 +85,11 @@ export function ColumnHeaderMenu({
             onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ width: '16px', textAlign: 'center' }}>{option.icon}</span>
+              <option.Icon size={16} strokeWidth={2} aria-hidden="true" />
               <span>{option.label}</span>
             </div>
             {isSelected && (
-              <span style={{ color: 'var(--dt-accent-primary)' }}>✓</span>
+              <span style={{ color: 'var(--dt-accent-primary)', display: 'flex' }}><Check size={16} strokeWidth={2} aria-hidden="true" /></span>
             )}
           </div>
         );

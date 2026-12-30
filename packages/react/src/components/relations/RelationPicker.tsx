@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
+import { Check } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import type { Row } from '@marlinjai/data-table-core';
 
@@ -242,16 +243,7 @@ export function RelationPicker({
                   }}
                 >
                   {isSelected && (
-                    <svg
-                      width="10"
-                      height="10"
-                      viewBox="0 0 10 10"
-                      fill="none"
-                      stroke="white"
-                      strokeWidth="2"
-                    >
-                      <path d="M2 5 L4 7 L8 3" />
-                    </svg>
+                    <Check size={14} strokeWidth={2} aria-hidden="true" color="white" />
                   )}
                 </div>
 

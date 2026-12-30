@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
+import { X } from 'lucide-react';
 import type { Row, RelationValue, RelationColumnConfig, TextAlignment } from '@marlinjai/data-table-core';
 import { RelationPicker } from '../relations/RelationPicker';
 
@@ -238,17 +239,7 @@ export function RelationCell({
                     e.currentTarget.style.opacity = '0.6';
                   }}
                 >
-                  <svg
-                    width="10"
-                    height="10"
-                    viewBox="0 0 10 10"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  >
-                    <path d="M2 2 L8 8 M8 2 L2 8" />
-                  </svg>
+                  <X size={14} strokeWidth={2} aria-hidden="true" />
                 </button>
               )}
             </div>

@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useRef, useEffect, useMemo } from 'react';
+import { Search, X } from 'lucide-react';
 import type { Row, Column, CellValue } from '@marlinjai/data-table-core';
 
 export interface SearchBarProps {
@@ -149,20 +150,13 @@ export function SearchBar({
       }}
     >
       {/* Search icon */}
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke={isFocused ? 'var(--dt-accent-primary)' : 'var(--dt-text-muted)'}
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+      <Search
+        size={16}
+        strokeWidth={2}
+        aria-hidden="true"
+        color={isFocused ? 'var(--dt-accent-primary)' : 'var(--dt-text-muted)'}
         style={{ flexShrink: 0 }}
-      >
-        <circle cx="11" cy="11" r="8" />
-        <path d="m21 21-4.35-4.35" />
-      </svg>
+      />
 
       {/* Input */}
       <input
@@ -218,18 +212,7 @@ export function SearchBar({
           onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--dt-border-color)')}
           title="Clear search (Esc)"
         >
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="var(--dt-text-secondary)"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M18 6 6 18M6 6l12 12" />
-          </svg>
+          <X size={14} strokeWidth={2} aria-hidden="true" color="var(--dt-text-secondary)" />
         </button>
       )}
 

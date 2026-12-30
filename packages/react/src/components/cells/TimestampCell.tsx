@@ -1,4 +1,5 @@
 import React from 'react';
+import { CalendarPlus, Pencil } from 'lucide-react';
 import type { Column, CreatedTimeColumnConfig, LastEditedTimeColumnConfig, TextAlignment } from '@marlinjai/data-table-core';
 
 export interface TimestampCellProps {
@@ -72,7 +73,7 @@ export function TimestampCell({ column, value, alignment = 'left' }: TimestampCe
           opacity: 0.7,
         }}
       >
-        {isCreatedTime ? '📅' : '✏️'}
+        {isCreatedTime ? <CalendarPlus size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} /> : <Pencil size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />}
       </span>
       <span>{formattedValue}</span>
     </div>

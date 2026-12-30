@@ -1,6 +1,6 @@
 {
   "name": "@marlinjai/data-table-react",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "React components for @marlinjai/data-table",
   "author": "marlinjai",
   "license": "MIT",
@@ -44,7 +44,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@marlinjai/data-table-core": "^0.3.1"
+    "@marlinjai/data-table-core": "^0.3.1",
+    "lucide-react": "^1.97.0"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",
