@@ -212,7 +212,7 @@ export function SearchBar({
           onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--dt-border-color)')}
           title="Clear search (Esc)"
         >
-          <X size={14} strokeWidth={2} aria-hidden="true" color="var(--dt-text-secondary)" />
+          <X size={14} strokeWidth={2} aria-hidden="true" color="var(--dt-text-secondary)" style={{ display: 'block' }} />
         </button>
       )}
 

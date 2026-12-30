@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { Check, Trash2 } from 'lucide-react';
+import { Check, Ellipsis, Plus, Trash2 } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import type { SelectOption, TextAlignment } from '@marlinjai/data-table-core';
 
@@ -311,8 +311,9 @@ export function SelectCell({
                       fontSize: '14px',
                       transition: 'opacity 0.15s',
                     }}
+                    aria-label="Option menu"
                   >
-                    •••
+                    <Ellipsis size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
                   </button>
                 )}
               </div>
@@ -336,7 +337,7 @@ export function SelectCell({
               onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--dt-bg-hover)')}
               onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
             >
-              <span>+</span>
+              <Plus size={14} strokeWidth={2} aria-hidden="true" />
               <span>Create "{newOptionName}"</span>
             </div>
           )}

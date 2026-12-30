@@ -243,7 +243,7 @@ export function RelationPicker({
                   }}
                 >
                   {isSelected && (
-                    <Check size={14} strokeWidth={2} aria-hidden="true" color="white" />
+                    <Check size={12} strokeWidth={2} aria-hidden="true" color="white" />
                   )}
                 </div>
 

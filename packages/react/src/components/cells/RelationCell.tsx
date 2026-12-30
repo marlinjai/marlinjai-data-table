@@ -217,6 +217,7 @@ export function RelationCell({
               {/* Remove button */}
               {!readOnly && (
                 <button
+                  aria-label="Remove relation"
                   onClick={(e) => handleRemoveChip(e, relation.rowId)}
                   style={{
                     display: 'flex',
@@ -239,7 +240,7 @@ export function RelationCell({
                     e.currentTarget.style.opacity = '0.6';
                   }}
                 >
-                  <X size={14} strokeWidth={2} aria-hidden="true" />
+                  <X size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
                 </button>
               )}
             </div>

@@ -1,4 +1,5 @@
 import { useState, useCallback, useMemo } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Row, Column, CalendarViewConfig } from '@marlinjai/data-table-core';
 import { CalendarDay, type CalendarEvent } from './CalendarDay';
 
@@ -305,8 +306,9 @@ export function CalendarView({
             onMouseLeave={(e) => {
               e.currentTarget.style.backgroundColor = 'var(--dt-bg-primary)';
             }}
+            aria-label="Previous"
           >
-            &lt;
+            <ChevronLeft size={16} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
           </button>
           <button
             onClick={handleNextMonth}
@@ -329,8 +331,9 @@ export function CalendarView({
             onMouseLeave={(e) => {
               e.currentTarget.style.backgroundColor = 'var(--dt-bg-primary)';
             }}
+            aria-label="Next"
           >
-            &gt;
+            <ChevronRight size={16} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
           </button>
           <button
             onClick={handleToday}

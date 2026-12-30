@@ -1,4 +1,5 @@
 import { useCallback, useState, useRef } from 'react';
+import { Ellipsis, Plus } from 'lucide-react';
 import type { Row, Column, SelectOption } from '@marlinjai/data-table-core';
 import { BoardCard } from './BoardCard';
 import { BoardColumnMenu, type BoardColumnSortOrder } from './BoardColumnMenu';
@@ -328,8 +329,9 @@ export function BoardColumn({
               e.currentTarget.style.backgroundColor = 'transparent';
               e.currentTarget.style.color = 'var(--dt-text-muted)';
             }}
+            aria-label="Column menu"
           >
-            &#8943;
+            <Ellipsis size={16} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
           </button>
         )}
       </div>
@@ -463,8 +465,9 @@ export function BoardColumn({
               e.currentTarget.style.borderColor = 'var(--dt-border-color)';
               e.currentTarget.style.color = 'var(--dt-text-muted)';
             }}
+            aria-label="Add card"
           >
-            +
+            <Plus size={16} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
           </button>
         </div>
       )}

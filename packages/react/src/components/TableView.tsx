@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useState, useRef, useEffect, useMemo } from 'react';
-import { ArrowDown, ArrowUp, GripVertical, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, ChevronRight, GripVertical, Plus, X } from 'lucide-react';
 import type { Column, Row, CellValue, SelectOption, QuerySort, ColumnType, FileReference, SubItemsConfig, GroupConfig, FooterConfig, BorderConfig, TextAlignment } from '@marlinjai/data-table-core';
 import { CellRenderer } from './cells/CellRenderer';
 import { GroupHeader } from './GroupHeader';
@@ -1306,7 +1306,7 @@ export function TableView({
                             transition: 'transform 0.15s ease-out',
                           }}
                         >
-                          &#9654;
+                          <ChevronRight size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
                         </span>
                       </button>
                     ) : onCreateSubItem ? (
@@ -1333,8 +1333,9 @@ export function TableView({
                           transition: 'opacity 0.15s, background-color 0.15s',
                         }}
                         title="Add sub-item"
+                        aria-label="Add sub-item"
                       >
-                        +
+                        <Plus size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
                       </button>
                     ) : (
                       <span style={{ width: '20px' }} />
@@ -1879,6 +1880,7 @@ export function TableView({
                           Add
                         </button>
                         <button
+                          aria-label="Cancel"
                           onClick={() => setShowNewProperty(false)}
                           style={{
                             padding: '4px 8px',
@@ -1890,7 +1892,7 @@ export function TableView({
                             fontSize: '12px',
                           }}
                         >
-                          <X size={14} strokeWidth={2} aria-hidden="true" />
+                          <X size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
                         </button>
                       </div>
                     </div>

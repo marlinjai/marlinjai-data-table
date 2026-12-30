@@ -249,6 +249,7 @@ export function RowDetailPanel({
               </button>
             )}
             <button
+              aria-label="Close"
               onClick={onClose}
               style={{
                 padding: '6px',
@@ -271,7 +272,7 @@ export function RowDetailPanel({
                 e.currentTarget.style.backgroundColor = 'transparent';
               }}
             >
-              <X size={16} strokeWidth={2} aria-hidden="true" />
+              <X size={16} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
             </button>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { useCallback, memo } from 'react';
+import { ChevronDown, ChevronRight, Plus } from 'lucide-react';
 import type { Column, Row, CellValue, SelectOption, FileReference } from '@marlinjai/data-table-core';
 import { CellRenderer } from './cells/CellRenderer';
 
@@ -200,11 +201,9 @@ export const SubItemRow = memo(function SubItemRow({
                       title={isExpanded ? 'Collapse' : 'Expand'}
                     >
                       {isExpanded ? (
-                        <span style={{ transform: 'rotate(90deg)', display: 'inline-block' }}>
-                          &#9654;
-                        </span>
+                        <ChevronDown size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
                       ) : (
-                        <span>&#9654;</span>
+                        <ChevronRight size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
                       )}
                     </button>
                   ) : onCreateSubItem ? (
@@ -237,8 +236,9 @@ export const SubItemRow = memo(function SubItemRow({
                         e.currentTarget.style.backgroundColor = 'transparent';
                       }}
                       title="Add sub-item"
+                      aria-label="Add sub-item"
                     >
-                      +
+                      <Plus size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
                     </button>
                   ) : (
                     <span style={{ width: '20px' }} />

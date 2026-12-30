@@ -181,6 +181,7 @@ export function FilterBar({
             )}
 
             <button
+              aria-label="Remove filter"
               onClick={() => handleRemoveFilter(index)}
               style={{
                 padding: '2px 4px',
@@ -192,7 +193,7 @@ export function FilterBar({
                 lineHeight: 1,
               }}
             >
-              <X size={16} strokeWidth={2} aria-hidden="true" />
+              <X size={16} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
             </button>
           </div>
         );

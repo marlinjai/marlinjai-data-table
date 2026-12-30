@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { Check, Trash2, X } from 'lucide-react';
+import { Check, Ellipsis, Plus, Trash2, X } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import type { SelectOption, MultiSelectColumnConfig, TextAlignment } from '@marlinjai/data-table-core';
 
@@ -218,6 +218,7 @@ export function MultiSelectCell({
                 {option.name}
                 {!readOnly && (
                   <button
+                    aria-label="Remove tag"
                     onClick={(e) => removeTag(e, option.id)}
                     style={{
                       border: 'none',
@@ -230,7 +231,7 @@ export function MultiSelectCell({
                       lineHeight: 1,
                     }}
                   >
-                    <X size={14} strokeWidth={2} aria-hidden="true" />
+                    <X size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
                   </button>
                 )}
               </span>
@@ -352,8 +353,9 @@ export function MultiSelectCell({
                       fontSize: '14px',
                       transition: 'opacity 0.15s',
                     }}
+                    aria-label="Option menu"
                   >
-                    •••
+                    <Ellipsis size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
                   </button>
                 )}
               </div>
@@ -377,7 +379,7 @@ export function MultiSelectCell({
               onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--dt-bg-hover)')}
               onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
             >
-              <span>+</span>
+              <Plus size={14} strokeWidth={2} aria-hidden="true" />
               <span>Create "{newOptionName}"</span>
             </div>
           )}
