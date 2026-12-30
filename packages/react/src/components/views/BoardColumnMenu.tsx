@@ -1,4 +1,5 @@
 import { useEffect, useRef, useCallback } from 'react';
+import { Check, ChevronRight } from 'lucide-react';
 
 export type BoardColumnSortOrder = 'manual' | 'alphabetical' | 'date';
 
@@ -140,7 +141,7 @@ export function BoardColumnMenu({
           }}
         >
           <span>Sort</span>
-          <span style={{ fontSize: '10px', color: 'var(--dt-text-muted)' }}>&#9656;</span>
+          <span style={{ display: 'flex', color: 'var(--dt-text-muted)' }}><ChevronRight size={14} strokeWidth={2} aria-hidden="true" /></span>
         </button>
 
         {/* Sort submenu */}
@@ -166,7 +167,7 @@ export function BoardColumnMenu({
           >
             <span>Manual</span>
             {sortOrder === 'manual' && (
-              <span style={{ color: 'var(--dt-accent-primary)' }}>&#10003;</span>
+              <span style={{ display: 'flex', color: 'var(--dt-accent-primary)' }}><Check size={16} strokeWidth={2} aria-hidden="true" /></span>
             )}
           </button>
           <button
@@ -181,7 +182,7 @@ export function BoardColumnMenu({
           >
             <span>Alphabetical</span>
             {sortOrder === 'alphabetical' && (
-              <span style={{ color: 'var(--dt-accent-primary)' }}>&#10003;</span>
+              <span style={{ display: 'flex', color: 'var(--dt-accent-primary)' }}><Check size={16} strokeWidth={2} aria-hidden="true" /></span>
             )}
           </button>
           <button
@@ -196,7 +197,7 @@ export function BoardColumnMenu({
           >
             <span>By date</span>
             {sortOrder === 'date' && (
-              <span style={{ color: 'var(--dt-accent-primary)' }}>&#10003;</span>
+              <span style={{ display: 'flex', color: 'var(--dt-accent-primary)' }}><Check size={16} strokeWidth={2} aria-hidden="true" /></span>
             )}
           </button>
         </div>

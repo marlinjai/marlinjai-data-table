@@ -1,4 +1,5 @@
 import React from 'react';
+import { ChevronDown } from 'lucide-react';
 
 export interface GroupHeaderProps {
   /** The display label for the group */
@@ -53,7 +54,7 @@ export function GroupHeader({
           transform: isCollapsed ? 'rotate(-90deg)' : 'rotate(0deg)',
         }}
       >
-        <ChevronIcon />
+        <ChevronDown size={14} strokeWidth={2} aria-hidden="true" />
       </span>
 
       {/* Group label */}
@@ -86,25 +87,3 @@ export function GroupHeader({
   );
 }
 
-/**
- * Simple chevron down icon component
- */
-function ChevronIcon() {
-  return (
-    <svg
-      width="12"
-      height="12"
-      viewBox="0 0 12 12"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M3 4.5L6 7.5L9 4.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}

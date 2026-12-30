@@ -1,4 +1,5 @@
 import React, { memo, useCallback, useState, useRef, useEffect, useMemo } from 'react';
+import { ArrowDown, ArrowUp, ChevronRight, GripVertical, Plus, X } from 'lucide-react';
 import type { Column, Row, CellValue, SelectOption, QuerySort, ColumnType, FileReference, SubItemsConfig, GroupConfig, FooterConfig, BorderConfig, TextAlignment } from '@marlinjai/data-table-core';
 import { CellRenderer } from './cells/CellRenderer';
 import { GroupHeader } from './GroupHeader';
@@ -186,20 +187,20 @@ export interface TableViewProps {
 /** A column is never dragged narrower than this. */
 const MIN_COLUMN_WIDTH = 80;
 
-const COLUMN_TYPES: { value: ColumnType; label: string; icon: string }[] = [
-  { value: 'text', label: 'Text', icon: 'Aa' },
-  { value: 'number', label: 'Number', icon: '#' },
-  { value: 'date', label: 'Date', icon: '📅' },
-  { value: 'boolean', label: 'Checkbox', icon: '☑' },
-  { value: 'select', label: 'Select', icon: '▼' },
-  { value: 'multi_select', label: 'Multi-select', icon: '▼▼' },
-  { value: 'url', label: 'URL', icon: '🔗' },
-  { value: 'file', label: 'Files & media', icon: '📎' },
-  { value: 'formula', label: 'Formula', icon: 'ƒ' },
-  { value: 'relation', label: 'Relation', icon: '↔' },
-  { value: 'rollup', label: 'Rollup', icon: '∑' },
-  { value: 'created_time', label: 'Created time', icon: '🕐' },
-  { value: 'last_edited_time', label: 'Last edited time', icon: '✏️' },
+const COLUMN_TYPES: { value: ColumnType; label: string }[] = [
+  { value: 'text', label: 'Text' },
+  { value: 'number', label: 'Number' },
+  { value: 'date', label: 'Date' },
+  { value: 'boolean', label: 'Checkbox' },
+  { value: 'select', label: 'Select' },
+  { value: 'multi_select', label: 'Multi-select' },
+  { value: 'url', label: 'URL' },
+  { value: 'file', label: 'Files & media' },
+  { value: 'formula', label: 'Formula' },
+  { value: 'relation', label: 'Relation' },
+  { value: 'rollup', label: 'Rollup' },
+  { value: 'created_time', label: 'Created time' },
+  { value: 'last_edited_time', label: 'Last edited time' },
 ];
 
 export function TableView({
@@ -622,14 +623,7 @@ export function TableView({
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <svg width="9" height="13" viewBox="0 0 9 13" fill="currentColor" style={{ display: 'block' }} aria-hidden="true">
-          <circle cx="2" cy="1.5" r="1.25" />
-          <circle cx="7" cy="1.5" r="1.25" />
-          <circle cx="2" cy="6.5" r="1.25" />
-          <circle cx="7" cy="6.5" r="1.25" />
-          <circle cx="2" cy="11.5" r="1.25" />
-          <circle cx="7" cy="11.5" r="1.25" />
-        </svg>
+        <GripVertical size={14} strokeWidth={2} style={{ display: 'block' }} aria-hidden="true" />
       </span>
     );
   };
@@ -1113,20 +1107,7 @@ export function TableView({
               onClick={(e) => e.stopPropagation()}
               title="Drag to reorder"
             >
-              <svg
-                width="12"
-                height="12"
-                viewBox="0 0 12 12"
-                fill="currentColor"
-                style={{ display: 'block' }}
-              >
-                <circle cx="3" cy="2" r="1" />
-                <circle cx="7" cy="2" r="1" />
-                <circle cx="3" cy="6" r="1" />
-                <circle cx="7" cy="6" r="1" />
-                <circle cx="3" cy="10" r="1" />
-                <circle cx="7" cy="10" r="1" />
-              </svg>
+              <GripVertical size={14} strokeWidth={2} style={{ display: 'block' }} aria-hidden="true" />
             </span>
           )}
           <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: 1 }}>
@@ -1134,7 +1115,7 @@ export function TableView({
           </span>
           {sortDir && (
             <span style={{ color: 'var(--dt-accent-primary)', fontSize: '12px', flexShrink: 0 }}>
-              {sortDir === 'asc' ? '↑' : '↓'}
+              {sortDir === 'asc' ? <ArrowUp size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} /> : <ArrowDown size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />}
             </span>
           )}
         </div>
@@ -1325,7 +1306,7 @@ export function TableView({
                             transition: 'transform 0.15s ease-out',
                           }}
                         >
-                          &#9654;
+                          <ChevronRight size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
                         </span>
                       </button>
                     ) : onCreateSubItem ? (
@@ -1352,8 +1333,9 @@ export function TableView({
                           transition: 'opacity 0.15s, background-color 0.15s',
                         }}
                         title="Add sub-item"
+                        aria-label="Add sub-item"
                       >
-                        +
+                        <Plus size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
                       </button>
                     ) : (
                       <span style={{ width: '20px' }} />
@@ -1877,7 +1859,7 @@ export function TableView({
                       >
                         {COLUMN_TYPES.map((type) => (
                           <option key={type.value} value={type.value}>
-                            {type.icon} {type.label}
+                            {type.label}
                           </option>
                         ))}
                       </select>
@@ -1898,6 +1880,7 @@ export function TableView({
                           Add
                         </button>
                         <button
+                          aria-label="Cancel"
                           onClick={() => setShowNewProperty(false)}
                           style={{
                             padding: '4px 8px',
@@ -1909,7 +1892,7 @@ export function TableView({
                             fontSize: '12px',
                           }}
                         >
-                          ×
+                          <X size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
                         </button>
                       </div>
                     </div>

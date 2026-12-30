@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef } from 'react';
+import { ExternalLink, FileAudio, FileImage, FileSpreadsheet, FileText, FileVideo, Paperclip, Trash2, Upload } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import type { FileColumnConfig, FileReference, TextAlignment } from '@marlinjai/data-table-core';
 
@@ -22,14 +23,15 @@ function alignmentToJustify(alignment: TextAlignment): 'flex-start' | 'center' |
 }
 
 // File type icons
-function getFileIcon(mimeType: string): string {
-  if (mimeType.startsWith('image/')) return '🖼️';
-  if (mimeType === 'application/pdf') return '📄';
-  if (mimeType.startsWith('video/')) return '🎬';
-  if (mimeType.startsWith('audio/')) return '🎵';
-  if (mimeType.includes('spreadsheet') || mimeType.includes('excel')) return '📊';
-  if (mimeType.includes('document') || mimeType.includes('word')) return '📝';
-  return '📎';
+function getFileIcon(mimeType: string, size = 16): React.ReactNode {
+  const props = { size, strokeWidth: 2, 'aria-hidden': true as const };
+  if (mimeType.startsWith('image/')) return <FileImage {...props} />;
+  if (mimeType === 'application/pdf') return <FileText {...props} />;
+  if (mimeType.startsWith('video/')) return <FileVideo {...props} />;
+  if (mimeType.startsWith('audio/')) return <FileAudio {...props} />;
+  if (mimeType.includes('spreadsheet') || mimeType.includes('excel')) return <FileSpreadsheet {...props} />;
+  if (mimeType.includes('document') || mimeType.includes('word')) return <FileText {...props} />;
+  return <Paperclip {...props} />;
 }
 
 // Format file size
@@ -229,7 +231,7 @@ export function FileCell({
                 }}
               />
             ) : (
-              <span>{getFileIcon(file.mimeType)}</span>
+              <span style={{ display: 'flex' }}>{getFileIcon(file.mimeType, 14)}</span>
             )}
             <span
               style={{
@@ -337,7 +339,7 @@ export function FileCell({
                     gap: '4px',
                   }}
                 >
-                  <span style={{ fontSize: '20px' }}>📤</span>
+                  <Upload size={20} strokeWidth={2} aria-hidden="true" />
                   <span>{isUploading ? 'Uploading...' : 'Click or drag to upload'}</span>
                   {config?.maxSizeBytes && (
                     <span style={{ fontSize: '11px', color: 'var(--dt-text-secondary)' }}>
@@ -389,7 +391,7 @@ export function FileCell({
                           flexShrink: 0,
                         }}
                       >
-                        {getFileIcon(file.mimeType)}
+                        {getFileIcon(file.mimeType, 20)}
                       </div>
                     )}
 
@@ -428,7 +430,7 @@ export function FileCell({
                         title="Open"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        🔗
+                        <ExternalLink size={16} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
                       </a>
 
                       {/* Delete */}
@@ -455,7 +457,7 @@ export function FileCell({
                             (e.currentTarget.style.color = 'var(--dt-text-secondary)')
                           }
                         >
-                          🗑️
+                          <Trash2 size={16} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
                         </button>
                       )}
                     </div>
