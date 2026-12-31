@@ -331,7 +331,7 @@ export function BoardColumn({
             }}
             aria-label="Column menu"
           >
-            <Ellipsis size={16} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
+            <Ellipsis size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
           </button>
         )}
       </div>
@@ -467,7 +467,7 @@ export function BoardColumn({
             }}
             aria-label="Add card"
           >
-            <Plus size={16} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
+            <Plus size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
           </button>
         </div>
       )}

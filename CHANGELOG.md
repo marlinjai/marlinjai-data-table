@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **`@marlinjai/data-table-core`** 0.3.2, **`@marlinjai/data-table-adapter-shared`** 0.2.3, **`@marlinjai/data-table-adapter-d1`** 0.2.2 and **`@marlinjai/data-table-adapter-memory`** 0.2.1: patch releases with no code change, published through the `publish.yml` workflow to validate the re-created npm Trusted Publisher (OpenID Connect, no token) of each package before npm's validation deadline.
 
+### Fixed
+
+- **`@marlinjai/data-table-react`** 0.13.1: the view tabs and the new-view menu of `ViewSwitcher` (Table, Board, Calendar, Gallery, Timeline, List) still drew hand-drawn SVGs; they now use Lucide (`Table`, `SquareKanban`, `Calendar`, `LayoutGrid`, `ChartGantt`, `List`). Every Lucide icon in the package now carries `flexShrink: 0`, so a fixed-width flex button cannot squeeze it. A new test (`src/__tests__/no-inline-svg.test.ts`) fails on any inline `<svg>`, `createElement('svg')` or `viewBox` in the package source and on any Lucide icon without `flexShrink`; nothing is allow-listed.
+
 ### Added
 
 - **`@marlinjai/data-table-react`** 0.13.0: every icon of the interface now comes from `lucide-react` (new dependency), the one icon set of the Lumitra apps: 16px in menus and toolbars, 14px beside small text, 20px for the upload target, stroke 2, colour `currentColor`, `aria-hidden` on each. It replaces the hand-drawn SVGs (search, clear, chevrons, row and column grips, remove, check), the text glyphs (sort arrows, close crosses, check marks, alignment signs) and the emoji (delete, created and last-edited time, file types, upload, open link). The column type picker is a native `<select>`, which cannot hold an icon, so its options now show the label only. Behaviour and accessible names are unchanged.

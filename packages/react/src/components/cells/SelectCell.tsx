@@ -313,7 +313,7 @@ export function SelectCell({
                     }}
                     aria-label="Option menu"
                   >
-                    <Ellipsis size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
+                    <Ellipsis size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
                   </button>
                 )}
               </div>
@@ -337,7 +337,7 @@ export function SelectCell({
               onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--dt-bg-hover)')}
               onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
             >
-              <Plus size={14} strokeWidth={2} aria-hidden="true" />
+              <Plus size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
               <span>Create "{newOptionName}"</span>
             </div>
           )}
@@ -414,7 +414,7 @@ export function SelectCell({
               onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--dt-tag-red-bg)')}
               onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
             >
-              <span style={{ display: 'flex' }}><Trash2 size={16} strokeWidth={2} aria-hidden="true" /></span>
+              <span style={{ display: 'flex' }}><Trash2 size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} /></span>
               <span>Delete</span>
             </div>
           )}
@@ -459,7 +459,7 @@ export function SelectCell({
                         {color}
                       </span>
                       {isSelected && (
-                        <span style={{ marginLeft: 'auto', color: 'var(--dt-accent-primary)', display: 'flex' }}><Check size={16} strokeWidth={2} aria-hidden="true" /></span>
+                        <span style={{ marginLeft: 'auto', color: 'var(--dt-accent-primary)', display: 'flex' }}><Check size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} /></span>
                       )}
                     </div>
                   );

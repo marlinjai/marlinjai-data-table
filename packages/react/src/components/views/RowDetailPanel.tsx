@@ -272,7 +272,7 @@ export function RowDetailPanel({
                 e.currentTarget.style.backgroundColor = 'transparent';
               }}
             >
-              <X size={16} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
+              <X size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
             </button>
           </div>
         </div>

@@ -308,7 +308,7 @@ export function CalendarView({
             }}
             aria-label="Previous"
           >
-            <ChevronLeft size={16} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
+            <ChevronLeft size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
           </button>
           <button
             onClick={handleNextMonth}
@@ -333,7 +333,7 @@ export function CalendarView({
             }}
             aria-label="Next"
           >
-            <ChevronRight size={16} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
+            <ChevronRight size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
           </button>
           <button
             onClick={handleToday}

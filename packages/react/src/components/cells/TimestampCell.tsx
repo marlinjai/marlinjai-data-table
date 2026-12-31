@@ -73,7 +73,7 @@ export function TimestampCell({ column, value, alignment = 'left' }: TimestampCe
           opacity: 0.7,
         }}
       >
-        {isCreatedTime ? <CalendarPlus size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} /> : <Pencil size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />}
+        {isCreatedTime ? <CalendarPlus size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} /> : <Pencil size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />}
       </span>
       <span>{formattedValue}</span>
     </div>
