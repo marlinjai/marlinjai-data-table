@@ -28,6 +28,11 @@ describe('interface icons', () => {
       const text = readFileSync(file, 'utf8');
       const imported = /import \{([^}]*)\} from 'lucide-react'/.exec(text);
       if (!imported) continue;
+      // The check reads the tag names; an alias or a second import would hide an icon from it.
+      if (/ as /.test(imported[1]) || text.split("from 'lucide-react'").length > 2) {
+        offenders.push(`${file}: alias or second lucide-react import`);
+        continue;
+      }
       const names = imported[1]
         .split(',')
         .map((n: string) => n.trim())
