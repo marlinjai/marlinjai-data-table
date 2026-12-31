@@ -54,7 +54,7 @@ export function GroupHeader({
           transform: isCollapsed ? 'rotate(-90deg)' : 'rotate(0deg)',
         }}
       >
-        <ChevronDown size={14} strokeWidth={2} aria-hidden="true" />
+        <ChevronDown size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
       </span>
 
       {/* Group label */}

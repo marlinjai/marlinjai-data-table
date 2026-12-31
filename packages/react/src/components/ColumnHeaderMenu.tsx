@@ -85,11 +85,11 @@ export function ColumnHeaderMenu({
             onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <option.Icon size={16} strokeWidth={2} aria-hidden="true" />
+              <option.Icon size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
               <span>{option.label}</span>
             </div>
             {isSelected && (
-              <span style={{ color: 'var(--dt-accent-primary)', display: 'flex' }}><Check size={16} strokeWidth={2} aria-hidden="true" /></span>
+              <span style={{ color: 'var(--dt-accent-primary)', display: 'flex' }}><Check size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} /></span>
             )}
           </div>
         );

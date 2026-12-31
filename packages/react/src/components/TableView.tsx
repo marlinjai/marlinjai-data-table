@@ -623,7 +623,7 @@ export function TableView({
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <GripVertical size={14} strokeWidth={2} style={{ display: 'block' }} aria-hidden="true" />
+        <GripVertical size={14} strokeWidth={2} style={{ flexShrink: 0, display: 'block' }} aria-hidden="true" />
       </span>
     );
   };
@@ -1107,7 +1107,7 @@ export function TableView({
               onClick={(e) => e.stopPropagation()}
               title="Drag to reorder"
             >
-              <GripVertical size={14} strokeWidth={2} style={{ display: 'block' }} aria-hidden="true" />
+              <GripVertical size={14} strokeWidth={2} style={{ flexShrink: 0, display: 'block' }} aria-hidden="true" />
             </span>
           )}
           <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: 1 }}>
@@ -1115,7 +1115,7 @@ export function TableView({
           </span>
           {sortDir && (
             <span style={{ color: 'var(--dt-accent-primary)', fontSize: '12px', flexShrink: 0 }}>
-              {sortDir === 'asc' ? <ArrowUp size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} /> : <ArrowDown size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />}
+              {sortDir === 'asc' ? <ArrowUp size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} /> : <ArrowDown size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />}
             </span>
           )}
         </div>
@@ -1306,7 +1306,7 @@ export function TableView({
                             transition: 'transform 0.15s ease-out',
                           }}
                         >
-                          <ChevronRight size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
+                          <ChevronRight size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
                         </span>
                       </button>
                     ) : onCreateSubItem ? (
@@ -1335,7 +1335,7 @@ export function TableView({
                         title="Add sub-item"
                         aria-label="Add sub-item"
                       >
-                        <Plus size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
+                        <Plus size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
                       </button>
                     ) : (
                       <span style={{ width: '20px' }} />
@@ -1892,7 +1892,7 @@ export function TableView({
                             fontSize: '12px',
                           }}
                         >
-                          <X size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
+                          <X size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
                         </button>
                       </div>
                     </div>

@@ -25,13 +25,13 @@ function alignmentToJustify(alignment: TextAlignment): 'flex-start' | 'center' |
 // File type icons
 function getFileIcon(mimeType: string, size = 16): React.ReactNode {
   const props = { size, strokeWidth: 2, 'aria-hidden': true as const };
-  if (mimeType.startsWith('image/')) return <FileImage {...props} />;
-  if (mimeType === 'application/pdf') return <FileText {...props} />;
-  if (mimeType.startsWith('video/')) return <FileVideo {...props} />;
-  if (mimeType.startsWith('audio/')) return <FileAudio {...props} />;
-  if (mimeType.includes('spreadsheet') || mimeType.includes('excel')) return <FileSpreadsheet {...props} />;
-  if (mimeType.includes('document') || mimeType.includes('word')) return <FileText {...props} />;
-  return <Paperclip {...props} />;
+  if (mimeType.startsWith('image/')) return <FileImage {...props} style={{ flexShrink: 0 }} />;
+  if (mimeType === 'application/pdf') return <FileText {...props} style={{ flexShrink: 0 }} />;
+  if (mimeType.startsWith('video/')) return <FileVideo {...props} style={{ flexShrink: 0 }} />;
+  if (mimeType.startsWith('audio/')) return <FileAudio {...props} style={{ flexShrink: 0 }} />;
+  if (mimeType.includes('spreadsheet') || mimeType.includes('excel')) return <FileSpreadsheet {...props} style={{ flexShrink: 0 }} />;
+  if (mimeType.includes('document') || mimeType.includes('word')) return <FileText {...props} style={{ flexShrink: 0 }} />;
+  return <Paperclip {...props} style={{ flexShrink: 0 }} />;
 }
 
 // Format file size
@@ -339,7 +339,7 @@ export function FileCell({
                     gap: '4px',
                   }}
                 >
-                  <Upload size={20} strokeWidth={2} aria-hidden="true" />
+                  <Upload size={20} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
                   <span>{isUploading ? 'Uploading...' : 'Click or drag to upload'}</span>
                   {config?.maxSizeBytes && (
                     <span style={{ fontSize: '11px', color: 'var(--dt-text-secondary)' }}>
@@ -430,7 +430,7 @@ export function FileCell({
                         title="Open"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <ExternalLink size={16} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
+                        <ExternalLink size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
                       </a>
 
                       {/* Delete */}
@@ -457,7 +457,7 @@ export function FileCell({
                             (e.currentTarget.style.color = 'var(--dt-text-secondary)')
                           }
                         >
-                          <Trash2 size={16} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
+                          <Trash2 size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
                         </button>
                       )}
                     </div>

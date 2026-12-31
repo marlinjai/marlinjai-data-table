@@ -231,7 +231,7 @@ export function MultiSelectCell({
                       lineHeight: 1,
                     }}
                   >
-                    <X size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
+                    <X size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
                   </button>
                 )}
               </span>
@@ -355,7 +355,7 @@ export function MultiSelectCell({
                     }}
                     aria-label="Option menu"
                   >
-                    <Ellipsis size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
+                    <Ellipsis size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
                   </button>
                 )}
               </div>
@@ -379,7 +379,7 @@ export function MultiSelectCell({
               onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--dt-bg-hover)')}
               onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
             >
-              <Plus size={14} strokeWidth={2} aria-hidden="true" />
+              <Plus size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
               <span>Create "{newOptionName}"</span>
             </div>
           )}
@@ -456,7 +456,7 @@ export function MultiSelectCell({
               onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--dt-tag-red-bg)')}
               onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
             >
-              <span style={{ display: 'flex' }}><Trash2 size={16} strokeWidth={2} aria-hidden="true" /></span>
+              <span style={{ display: 'flex' }}><Trash2 size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} /></span>
               <span>Delete</span>
             </div>
           )}
@@ -501,7 +501,7 @@ export function MultiSelectCell({
                         {color}
                       </span>
                       {isSelected && (
-                        <span style={{ marginLeft: 'auto', color: 'var(--dt-accent-primary)', display: 'flex' }}><Check size={16} strokeWidth={2} aria-hidden="true" /></span>
+                        <span style={{ marginLeft: 'auto', color: 'var(--dt-accent-primary)', display: 'flex' }}><Check size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} /></span>
                       )}
                     </div>
                   );

@@ -1,5 +1,5 @@
-import { useState, useRef, useEffect, useCallback, createElement } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { useState, useRef, useEffect, useCallback } from 'react';
+import { Calendar, ChartGantt, ChevronDown, LayoutGrid, List, SquareKanban, Table, type LucideIcon } from 'lucide-react';
 import type { View, ViewType } from '@marlinjai/data-table-core';
 
 export interface ViewSwitcherProps {
@@ -11,63 +11,19 @@ export interface ViewSwitcherProps {
   onRenameView: (viewId: string, name: string) => void;
 }
 
-function ViewIcon({ type, size = 14, color }: { type: ViewType; size?: number; color: string }) {
-  const props = { width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: color, strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+const VIEW_ICONS: Record<ViewType, LucideIcon> = {
+  table: Table,
+  board: SquareKanban,
+  calendar: Calendar,
+  gallery: LayoutGrid,
+  timeline: ChartGantt,
+  list: List,
+};
 
-  switch (type) {
-    case 'table':
-      return createElement('svg', props,
-        createElement('rect', { x: 1.5, y: 2.5, width: 13, height: 11, rx: 1.5 }),
-        createElement('line', { x1: 1.5, y1: 6, x2: 14.5, y2: 6 }),
-        createElement('line', { x1: 1.5, y1: 9.5, x2: 14.5, y2: 9.5 }),
-        createElement('line', { x1: 5.5, y1: 6, x2: 5.5, y2: 13.5 }),
-      );
-    case 'board':
-      return createElement('svg', props,
-        createElement('rect', { x: 1.5, y: 2, width: 3.5, height: 12, rx: 1 }),
-        createElement('rect', { x: 6.25, y: 2, width: 3.5, height: 8, rx: 1 }),
-        createElement('rect', { x: 11, y: 2, width: 3.5, height: 10, rx: 1 }),
-      );
-    case 'calendar':
-      return createElement('svg', props,
-        createElement('rect', { x: 1.5, y: 3, width: 13, height: 11, rx: 1.5 }),
-        createElement('line', { x1: 1.5, y1: 6.5, x2: 14.5, y2: 6.5 }),
-        createElement('line', { x1: 4.5, y1: 1.5, x2: 4.5, y2: 4.5 }),
-        createElement('line', { x1: 11.5, y1: 1.5, x2: 11.5, y2: 4.5 }),
-        createElement('circle', { cx: 5, cy: 9.5, r: 0.6, fill: color, stroke: 'none' }),
-        createElement('circle', { cx: 8, cy: 9.5, r: 0.6, fill: color, stroke: 'none' }),
-        createElement('circle', { cx: 11, cy: 9.5, r: 0.6, fill: color, stroke: 'none' }),
-        createElement('circle', { cx: 5, cy: 12, r: 0.6, fill: color, stroke: 'none' }),
-        createElement('circle', { cx: 8, cy: 12, r: 0.6, fill: color, stroke: 'none' }),
-      );
-    case 'gallery':
-      return createElement('svg', props,
-        createElement('rect', { x: 1.5, y: 1.5, width: 5.5, height: 5.5, rx: 1.5 }),
-        createElement('rect', { x: 9, y: 1.5, width: 5.5, height: 5.5, rx: 1.5 }),
-        createElement('rect', { x: 1.5, y: 9, width: 5.5, height: 5.5, rx: 1.5 }),
-        createElement('rect', { x: 9, y: 9, width: 5.5, height: 5.5, rx: 1.5 }),
-      );
-    case 'timeline':
-      return createElement('svg', props,
-        createElement('line', { x1: 1.5, y1: 4, x2: 14.5, y2: 4 }),
-        createElement('line', { x1: 1.5, y1: 8, x2: 14.5, y2: 8 }),
-        createElement('line', { x1: 1.5, y1: 12, x2: 14.5, y2: 12 }),
-        createElement('rect', { x: 3, y: 2.5, width: 5, height: 3, rx: 1, fill: color, opacity: 0.3 }),
-        createElement('rect', { x: 6, y: 6.5, width: 6, height: 3, rx: 1, fill: color, opacity: 0.3 }),
-        createElement('rect', { x: 2, y: 10.5, width: 4, height: 3, rx: 1, fill: color, opacity: 0.3 }),
-      );
-    case 'list':
-      return createElement('svg', props,
-        createElement('line', { x1: 5, y1: 3.5, x2: 14, y2: 3.5 }),
-        createElement('line', { x1: 5, y1: 7, x2: 14, y2: 7 }),
-        createElement('line', { x1: 5, y1: 10.5, x2: 14, y2: 10.5 }),
-        createElement('circle', { cx: 2.5, cy: 3.5, r: 1, fill: color, stroke: 'none' }),
-        createElement('circle', { cx: 2.5, cy: 7, r: 1, fill: color, stroke: 'none' }),
-        createElement('circle', { cx: 2.5, cy: 10.5, r: 1, fill: color, stroke: 'none' }),
-      );
-    default:
-      return null;
-  }
+function ViewIcon({ type, size = 14, color }: { type: ViewType; size?: number; color: string }) {
+  const Icon = VIEW_ICONS[type];
+  if (!Icon) return null;
+  return <Icon size={size} strokeWidth={2} color={color} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />;
 }
 
 const VIEW_TYPE_LABELS: Record<ViewType, string> = {
@@ -296,7 +252,7 @@ export function ViewSwitcher({
                   e.currentTarget.style.opacity = '0.4';
                 }}
               >
-                <ChevronDown size={14} strokeWidth={2} aria-hidden="true" />
+                <ChevronDown size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
               </span>
             </button>
 

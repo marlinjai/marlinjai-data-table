@@ -240,7 +240,7 @@ export function RelationCell({
                     e.currentTarget.style.opacity = '0.6';
                   }}
                 >
-                  <X size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
+                  <X size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
                 </button>
               )}
             </div>

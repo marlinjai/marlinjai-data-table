@@ -201,9 +201,9 @@ export const SubItemRow = memo(function SubItemRow({
                       title={isExpanded ? 'Collapse' : 'Expand'}
                     >
                       {isExpanded ? (
-                        <ChevronDown size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
+                        <ChevronDown size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
                       ) : (
-                        <ChevronRight size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
+                        <ChevronRight size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
                       )}
                     </button>
                   ) : onCreateSubItem ? (
@@ -238,7 +238,7 @@ export const SubItemRow = memo(function SubItemRow({
                       title="Add sub-item"
                       aria-label="Add sub-item"
                     >
-                      <Plus size={14} strokeWidth={2} aria-hidden="true" style={{ display: 'block' }} />
+                      <Plus size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
                     </button>
                   ) : (
                     <span style={{ width: '20px' }} />

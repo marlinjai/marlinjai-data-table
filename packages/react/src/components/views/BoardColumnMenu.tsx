@@ -141,7 +141,7 @@ export function BoardColumnMenu({
           }}
         >
           <span>Sort</span>
-          <span style={{ display: 'flex', color: 'var(--dt-text-muted)' }}><ChevronRight size={14} strokeWidth={2} aria-hidden="true" /></span>
+          <span style={{ display: 'flex', color: 'var(--dt-text-muted)' }}><ChevronRight size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} /></span>
         </button>
 
         {/* Sort submenu */}
@@ -167,7 +167,7 @@ export function BoardColumnMenu({
           >
             <span>Manual</span>
             {sortOrder === 'manual' && (
-              <span style={{ display: 'flex', color: 'var(--dt-accent-primary)' }}><Check size={16} strokeWidth={2} aria-hidden="true" /></span>
+              <span style={{ display: 'flex', color: 'var(--dt-accent-primary)' }}><Check size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} /></span>
             )}
           </button>
           <button
@@ -182,7 +182,7 @@ export function BoardColumnMenu({
           >
             <span>Alphabetical</span>
             {sortOrder === 'alphabetical' && (
-              <span style={{ display: 'flex', color: 'var(--dt-accent-primary)' }}><Check size={16} strokeWidth={2} aria-hidden="true" /></span>
+              <span style={{ display: 'flex', color: 'var(--dt-accent-primary)' }}><Check size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} /></span>
             )}
           </button>
           <button
@@ -197,7 +197,7 @@ export function BoardColumnMenu({
           >
             <span>By date</span>
             {sortOrder === 'date' && (
-              <span style={{ display: 'flex', color: 'var(--dt-accent-primary)' }}><Check size={16} strokeWidth={2} aria-hidden="true" /></span>
+              <span style={{ display: 'flex', color: 'var(--dt-accent-primary)' }}><Check size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} /></span>
             )}
           </button>
         </div>
