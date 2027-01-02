@@ -1,5 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import type { NumberColumnConfig, TextAlignment } from '@marlinjai/data-table-core';
+import { useLabels } from '../../labels';
 
 export interface NumberCellProps {
   value: number | null;
@@ -9,7 +10,7 @@ export interface NumberCellProps {
   alignment?: TextAlignment;
 }
 
-function formatNumber(value: number | null, config?: NumberColumnConfig): string {
+function formatNumber(value: number | null, config?: NumberColumnConfig, locale = 'en-US'): string {
   if (value === null || value === undefined) return '';
 
   const format = config?.format ?? 'number';
@@ -18,7 +19,7 @@ function formatNumber(value: number | null, config?: NumberColumnConfig): string
   switch (format) {
     case 'currency': {
       const currencyCode = config?.currencyCode ?? 'USD';
-      return new Intl.NumberFormat('en-US', {
+      return new Intl.NumberFormat(locale, {
         style: 'currency',
         currency: currencyCode,
         minimumFractionDigits: precision,
@@ -26,14 +27,14 @@ function formatNumber(value: number | null, config?: NumberColumnConfig): string
       }).format(value);
     }
     case 'percent':
-      return new Intl.NumberFormat('en-US', {
+      return new Intl.NumberFormat(locale, {
         style: 'percent',
         minimumFractionDigits: precision,
         maximumFractionDigits: precision,
       }).format(value / 100);
     case 'number':
     default:
-      return new Intl.NumberFormat('en-US', {
+      return new Intl.NumberFormat(locale, {
         minimumFractionDigits: 0,
         maximumFractionDigits: precision,
       }).format(value);
@@ -41,6 +42,7 @@ function formatNumber(value: number | null, config?: NumberColumnConfig): string
 }
 
 export function NumberCell({ value, onChange, config, readOnly, alignment = 'right' }: NumberCellProps) {
+  const { locale } = useLabels();
   const [isEditing, setIsEditing] = useState(false);
   const [editValue, setEditValue] = useState(value?.toString() ?? '');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -131,7 +133,7 @@ export function NumberCell({ value, onChange, config, readOnly, alignment = 'rig
         minHeight: '24px',
       }}
     >
-      {formatNumber(value, config)}
+      {formatNumber(value, config, locale)}
     </div>
   );
 }

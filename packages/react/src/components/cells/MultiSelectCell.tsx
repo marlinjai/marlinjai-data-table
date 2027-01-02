@@ -2,6 +2,7 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import { Check, Ellipsis, Plus, Trash2, X } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import type { SelectOption, MultiSelectColumnConfig, TextAlignment } from '@marlinjai/data-table-core';
+import { useLabels } from '../../labels';
 
 export interface MultiSelectCellProps {
   value: string[] | null;
@@ -52,6 +53,7 @@ export function MultiSelectCell({
   onUpdateOption,
   onDeleteOption,
 }: MultiSelectCellProps) {
+  const { labels } = useLabels();
   const [isOpen, setIsOpen] = useState(false);
   const [newOptionName, setNewOptionName] = useState('');
   const [isCreating, setIsCreating] = useState(false);
@@ -218,7 +220,7 @@ export function MultiSelectCell({
                 {option.name}
                 {!readOnly && (
                   <button
-                    aria-label="Remove tag"
+                    aria-label={labels.removeTag}
                     onClick={(e) => removeTag(e, option.id)}
                     style={{
                       border: 'none',
@@ -238,7 +240,7 @@ export function MultiSelectCell({
             );
           })
         ) : (
-          <span style={{ color: 'var(--dt-text-muted)' }}>Select...</span>
+          <span style={{ color: 'var(--dt-text-muted)' }}>{labels.selectPlaceholder}</span>
         )}
       </div>
 
@@ -275,7 +277,7 @@ export function MultiSelectCell({
                   e.stopPropagation();
                 }}
                 onClick={(e) => e.stopPropagation()}
-                placeholder="Search or create option..."
+                placeholder={labels.searchOrCreateOption}
                 style={{
                   width: '100%',
                   padding: '6px 8px',
@@ -353,7 +355,7 @@ export function MultiSelectCell({
                       fontSize: '14px',
                       transition: 'opacity 0.15s',
                     }}
-                    aria-label="Option menu"
+                    aria-label={labels.optionMenu}
                   >
                     <Ellipsis size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
                   </button>
@@ -380,7 +382,7 @@ export function MultiSelectCell({
               onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
             >
               <Plus size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-              <span>Create "{newOptionName}"</span>
+              <span>{labels.createOption(newOptionName)}</span>
             </div>
           )}
         </div>,
@@ -457,7 +459,7 @@ export function MultiSelectCell({
               onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
             >
               <span style={{ display: 'flex' }}><Trash2 size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} /></span>
-              <span>Delete</span>
+              <span>{labels.delete}</span>
             </div>
           )}
 
@@ -465,7 +467,7 @@ export function MultiSelectCell({
           {onUpdateOption && (
             <div style={{ padding: '8px' }}>
               <div style={{ fontSize: '11px', color: 'var(--dt-text-secondary)', marginBottom: '6px', fontWeight: 500 }}>
-                Colors
+                {labels.optionColors}
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                 {COLOR_OPTIONS.map((color) => {

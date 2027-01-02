@@ -3,6 +3,7 @@ import { Ellipsis, Plus } from 'lucide-react';
 import type { Row, Column, SelectOption } from '@marlinjai/data-table-core';
 import { BoardCard } from './BoardCard';
 import { BoardColumnMenu, type BoardColumnSortOrder } from './BoardColumnMenu';
+import { useLabels } from '../../labels';
 
 export interface BoardColumnProps {
   groupValue: string | null; // null for "No Status" column
@@ -74,6 +75,7 @@ export function BoardColumn({
   onHide,
   onCardReorder,
 }: BoardColumnProps) {
+  const { labels } = useLabels();
   const columnRef = useRef<HTMLDivElement>(null);
   const [draggingRowId, setDraggingRowId] = useState<string | null>(null);
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
@@ -175,7 +177,7 @@ export function BoardColumn({
   }, [onHide, groupValue]);
 
   const colors = groupOption ? getColorStyles(groupOption.color) : TAG_COLORS.gray;
-  const title = groupOption?.name ?? 'No Status';
+  const title = groupOption?.name ?? labels.noStatus;
 
   // Collapsed column view
   if (isCollapsed) {
@@ -329,7 +331,7 @@ export function BoardColumn({
               e.currentTarget.style.backgroundColor = 'transparent';
               e.currentTarget.style.color = 'var(--dt-text-muted)';
             }}
-            aria-label="Column menu"
+            aria-label={labels.columnMenu}
           >
             <Ellipsis size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
           </button>
@@ -399,7 +401,7 @@ export function BoardColumn({
               fontSize: '13px',
             }}
           >
-            No items
+            {labels.noItems}
           </div>
         )}
 
@@ -416,7 +418,7 @@ export function BoardColumn({
               fontSize: '13px',
             }}
           >
-            Drop here
+            {labels.dropHere}
           </div>
         )}
 
@@ -440,7 +442,7 @@ export function BoardColumn({
         >
           <button
             onClick={handleAddCard}
-            title="Add card"
+            title={labels.addCard}
             style={{
               width: '100%',
               padding: '8px',
@@ -465,7 +467,7 @@ export function BoardColumn({
               e.currentTarget.style.borderColor = 'var(--dt-border-color)';
               e.currentTarget.style.color = 'var(--dt-text-muted)';
             }}
-            aria-label="Add card"
+            aria-label={labels.addCard}
           >
             <Plus size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
           </button>

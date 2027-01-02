@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { AlignCenter, AlignLeft, AlignRight, Check, type LucideIcon } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import type { TextAlignment } from '@marlinjai/data-table-core';
+import { useLabels } from '../labels';
 
 export interface ColumnHeaderMenuProps {
   columnId: string;
@@ -11,10 +12,10 @@ export interface ColumnHeaderMenuProps {
   onClose: () => void;
 }
 
-const ALIGNMENT_OPTIONS: { value: TextAlignment; label: string; Icon: LucideIcon }[] = [
-  { value: 'left', label: 'Align left', Icon: AlignLeft },
-  { value: 'center', label: 'Align center', Icon: AlignCenter },
-  { value: 'right', label: 'Align right', Icon: AlignRight },
+const ALIGNMENT_OPTIONS: { value: TextAlignment; text: 'alignLeft' | 'alignCenter' | 'alignRight'; Icon: LucideIcon }[] = [
+  { value: 'left', text: 'alignLeft', Icon: AlignLeft },
+  { value: 'center', text: 'alignCenter', Icon: AlignCenter },
+  { value: 'right', text: 'alignRight', Icon: AlignRight },
 ];
 
 export function ColumnHeaderMenu({
@@ -23,6 +24,7 @@ export function ColumnHeaderMenu({
   onAlignmentChange,
   onClose,
 }: ColumnHeaderMenuProps) {
+  const { labels } = useLabels();
   const menuRef = useRef<HTMLDivElement>(null);
 
   // Close on click outside
@@ -86,7 +88,7 @@ export function ColumnHeaderMenu({
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <option.Icon size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-              <span>{option.label}</span>
+              <span>{labels[option.text]}</span>
             </div>
             {isSelected && (
               <span style={{ color: 'var(--dt-accent-primary)', display: 'flex' }}><Check size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} /></span>

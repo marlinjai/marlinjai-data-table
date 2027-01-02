@@ -18,6 +18,7 @@ import type {
   FileReference,
 } from '@marlinjai/data-table-core';
 import { NoopFileAdapter } from '@marlinjai/data-table-core';
+import { DataTableLabelsProvider, type DataTableLabelOverrides } from '../labels';
 
 // =============================================================================
 // Initial Data — pass pre-fetched data to skip client-side fetches
@@ -95,9 +96,18 @@ export interface DataTableConfig {
    * When provided, hooks call these instead of dbAdapter methods.
    */
   actions?: DataTableActions;
+
+  /**
+   * The texts of the components: `labelsDe` for German, or any texts of your
+   * own. What is left out stays English. Keep the object stable between renders.
+   */
+  labels?: DataTableLabelOverrides;
+
+  /** The locale dates and numbers are written in, for example `de-DE`. */
+  locale?: string;
 }
 
-export interface DataTableContextValue extends DataTableConfig {
+export interface DataTableContextValue extends Omit<DataTableConfig, 'labels' | 'locale'> {
   fileAdapter: FileStorageAdapter;
 }
 
@@ -113,6 +123,8 @@ export function DataTableProvider({
   workspaceId,
   initialData,
   actions,
+  labels,
+  locale,
   children,
 }: DataTableProviderProps) {
   const value = useMemo<DataTableContextValue>(
@@ -128,7 +140,9 @@ export function DataTableProvider({
 
   return (
     <DataTableContext.Provider value={value}>
-      {children}
+      <DataTableLabelsProvider labels={labels} locale={locale}>
+        {children}
+      </DataTableLabelsProvider>
     </DataTableContext.Provider>
   );
 }

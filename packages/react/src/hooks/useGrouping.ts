@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import type { Row, Column, SelectOption, GroupConfig } from '@marlinjai/data-table-core';
+import { useLabels, type LabelsContextValue } from '../labels';
 
 export interface GroupedRow {
   value: string;
@@ -29,6 +30,7 @@ export function useGrouping({
   groupConfig,
   selectOptions = new Map(),
 }: UseGroupingOptions): UseGroupingResult {
+  const language = useLabels();
   return useMemo(() => {
     if (!groupConfig?.columnId) {
       return { groups: [], isGrouped: false };
@@ -67,7 +69,7 @@ export function useGrouping({
     const groups: GroupedRow[] = [];
 
     groupMap.forEach((groupRows, key) => {
-      const label = getGroupLabel(key, column.type, optionLabelMap, emptyKey);
+      const label = getGroupLabel(key, column.type, optionLabelMap, emptyKey, language);
       groups.push({
         value: key,
         label,
@@ -93,7 +95,7 @@ export function useGrouping({
       : groups;
 
     return { groups: filteredGroups, isGrouped: true };
-  }, [rows, columns, groupConfig, selectOptions]);
+  }, [rows, columns, groupConfig, selectOptions, language]);
 }
 
 /**
@@ -161,15 +163,16 @@ function getGroupLabel(
   key: string,
   columnType: string,
   optionLabelMap: Map<string, string>,
-  emptyKey: string
+  emptyKey: string,
+  { labels, locale }: LabelsContextValue
 ): string {
   if (key === emptyKey) {
-    return '(Empty)';
+    return labels.emptyGroup;
   }
 
   switch (columnType) {
     case 'boolean':
-      return key === 'true' ? 'Yes' : 'No';
+      return key === 'true' ? labels.yes : labels.no;
 
     case 'select':
     case 'multi_select':
@@ -180,7 +183,7 @@ function getGroupLabel(
       // Format date nicely
       try {
         const date = new Date(key);
-        return date.toLocaleDateString(undefined, {
+        return date.toLocaleDateString(locale, {
           year: 'numeric',
           month: 'short',
           day: 'numeric',

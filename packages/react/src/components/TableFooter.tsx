@@ -1,5 +1,6 @@
 import React, { useMemo, useState, useRef, useEffect } from 'react';
 import type { Column, Row, FooterCalculationType, FooterConfig, BorderConfig } from '@marlinjai/data-table-core';
+import { useLabels, type DataTableLabels, type LabelsContextValue } from '../labels';
 
 export interface TableFooterProps {
   columns: Column[];
@@ -95,36 +96,11 @@ const COLUMN_TYPE_CALCULATIONS: Record<string, FooterCalculationType[]> = {
   ],
 };
 
-// Labels for all calculation types
-const CALCULATION_LABELS: Record<FooterCalculationType, string> = {
-  none: 'None',
-  count: 'Count all',
-  count_values: 'Count values',
-  count_unique: 'Count unique',
-  count_empty: 'Count empty',
-  count_not_empty: 'Count not empty',
-  percent_empty: 'Percent empty',
-  percent_not_empty: 'Percent not empty',
-  sum: 'Sum',
-  average: 'Average',
-  median: 'Median',
-  min: 'Min',
-  max: 'Max',
-  range: 'Range',
-  earliest_date: 'Earliest',
-  latest_date: 'Latest',
-  date_range: 'Date range',
-  checked: 'Checked',
-  unchecked: 'Unchecked',
-  percent_checked: 'Percent checked',
-  percent_unchecked: 'Percent unchecked',
-};
-
-function getAvailableCalculations(columnType: string): { value: FooterCalculationType; label: string }[] {
+function getAvailableCalculations(columnType: string, labels: DataTableLabels): { value: FooterCalculationType; label: string }[] {
   const calculations = COLUMN_TYPE_CALCULATIONS[columnType] || COLUMN_TYPE_CALCULATIONS.text;
   return calculations.map(calc => ({
     value: calc,
-    label: CALCULATION_LABELS[calc] || calc,
+    label: labels.calculations[calc] || calc,
   }));
 }
 
@@ -132,7 +108,8 @@ function calculateFooterValue(
   rows: Row[],
   columnId: string,
   columnType: string,
-  calculation: FooterCalculationType
+  calculation: FooterCalculationType,
+  { labels, locale }: LabelsContextValue
 ): string {
   if (calculation === 'none') return '';
 
@@ -169,14 +146,14 @@ function calculateFooterValue(
 
     case 'percent_empty': {
       if (total === 0) return '0%';
-      const percent = ((total - nonEmptyValues.length) / total * 100).toFixed(1);
-      return `${percent}%`;
+      const percent = ((total - nonEmptyValues.length) / total * 100);
+      return formatPercent(percent, locale);
     }
 
     case 'percent_not_empty': {
       if (total === 0) return '0%';
-      const percent = (nonEmptyValues.length / total * 100).toFixed(1);
-      return `${percent}%`;
+      const percent = (nonEmptyValues.length / total * 100);
+      return formatPercent(percent, locale);
     }
 
     // Numeric calculations - only for number columns
@@ -185,7 +162,7 @@ function calculateFooterValue(
       const numbers = nonEmptyValues.filter((v): v is number => typeof v === 'number');
       if (numbers.length === 0) return '-';
       const sum = numbers.reduce((acc, val) => acc + val, 0);
-      return formatNumber(sum);
+      return formatNumber(sum, locale);
     }
 
     case 'average': {
@@ -193,7 +170,7 @@ function calculateFooterValue(
       const numbers = nonEmptyValues.filter((v): v is number => typeof v === 'number');
       if (numbers.length === 0) return '-';
       const avg = numbers.reduce((acc, val) => acc + val, 0) / numbers.length;
-      return formatNumber(avg);
+      return formatNumber(avg, locale);
     }
 
     case 'median': {
@@ -205,21 +182,21 @@ function calculateFooterValue(
       const median = sorted.length % 2 !== 0
         ? sorted[mid]
         : (sorted[mid - 1] + sorted[mid]) / 2;
-      return formatNumber(median);
+      return formatNumber(median, locale);
     }
 
     case 'min': {
       if (columnType !== 'number') return '-';
       const numbers = nonEmptyValues.filter((v): v is number => typeof v === 'number');
       if (numbers.length === 0) return '-';
-      return formatNumber(Math.min(...numbers));
+      return formatNumber(Math.min(...numbers), locale);
     }
 
     case 'max': {
       if (columnType !== 'number') return '-';
       const numbers = nonEmptyValues.filter((v): v is number => typeof v === 'number');
       if (numbers.length === 0) return '-';
-      return formatNumber(Math.max(...numbers));
+      return formatNumber(Math.max(...numbers), locale);
     }
 
     case 'range': {
@@ -227,7 +204,7 @@ function calculateFooterValue(
       const numbers = nonEmptyValues.filter((v): v is number => typeof v === 'number');
       if (numbers.length < 2) return '-';
       const rangeVal = Math.max(...numbers) - Math.min(...numbers);
-      return formatNumber(rangeVal);
+      return formatNumber(rangeVal, locale);
     }
 
     // Date calculations
@@ -237,7 +214,7 @@ function calculateFooterValue(
         .filter(d => !isNaN(d.getTime()));
       if (dates.length === 0) return '-';
       const earliest = new Date(Math.min(...dates.map(d => d.getTime())));
-      return formatDate(earliest);
+      return formatDate(earliest, locale);
     }
 
     case 'latest_date': {
@@ -246,7 +223,7 @@ function calculateFooterValue(
         .filter(d => !isNaN(d.getTime()));
       if (dates.length === 0) return '-';
       const latest = new Date(Math.max(...dates.map(d => d.getTime())));
-      return formatDate(latest);
+      return formatDate(latest, locale);
     }
 
     case 'date_range': {
@@ -256,7 +233,7 @@ function calculateFooterValue(
       if (dates.length < 2) return '-';
       const timestamps = dates.map(d => d.getTime());
       const rangeDays = Math.round((Math.max(...timestamps) - Math.min(...timestamps)) / (1000 * 60 * 60 * 24));
-      return `${rangeDays} days`;
+      return labels.days(rangeDays);
     }
 
     // Boolean calculations
@@ -276,16 +253,16 @@ function calculateFooterValue(
       if (columnType !== 'boolean') return '-';
       if (total === 0) return '0%';
       const checkedCount = values.filter(v => v === true).length;
-      const percent = (checkedCount / total * 100).toFixed(1);
-      return `${percent}%`;
+      const percent = (checkedCount / total * 100);
+      return formatPercent(percent, locale);
     }
 
     case 'percent_unchecked': {
       if (columnType !== 'boolean') return '-';
       if (total === 0) return '0%';
       const uncheckedCount = values.filter(v => v !== true).length;
-      const percent = (uncheckedCount / total * 100).toFixed(1);
-      return `${percent}%`;
+      const percent = (uncheckedCount / total * 100);
+      return formatPercent(percent, locale);
     }
 
     default:
@@ -293,13 +270,18 @@ function calculateFooterValue(
   }
 }
 
-function formatNumber(num: number): string {
-  if (Number.isInteger(num)) return num.toLocaleString();
-  return num.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function formatNumber(num: number, locale?: string): string {
+  if (Number.isInteger(num)) return num.toLocaleString(locale);
+  return num.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
-function formatDate(date: Date): string {
-  return date.toLocaleDateString();
+function formatPercent(percent: number, locale?: string): string {
+  if (!locale) return `${percent.toFixed(1)}%`;
+  return new Intl.NumberFormat(locale, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(percent / 100);
+}
+
+function formatDate(date: Date, locale?: string): string {
+  return date.toLocaleDateString(locale);
 }
 
 interface FooterCellProps {
@@ -312,19 +294,20 @@ interface FooterCellProps {
 }
 
 function FooterCell({ column, rows, calculation, onCalculationChange, width, borderStyles }: FooterCellProps) {
+  const language = useLabels();
   const [isOpen, setIsOpen] = useState(false);
   const [dropdownPosition, setDropdownPosition] = useState({ top: 0, left: 0 });
   const buttonRef = useRef<HTMLButtonElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const availableCalculations = useMemo(
-    () => getAvailableCalculations(column.type),
-    [column.type]
+    () => getAvailableCalculations(column.type, language.labels),
+    [column.type, language]
   );
 
   const calculatedValue = useMemo(
-    () => calculateFooterValue(rows, column.id, column.type, calculation),
-    [rows, column.id, column.type, calculation]
+    () => calculateFooterValue(rows, column.id, column.type, calculation, language),
+    [rows, column.id, column.type, calculation, language]
   );
 
   const currentOption = availableCalculations.find(opt => opt.value === calculation);
@@ -402,7 +385,7 @@ function FooterCell({ column, rows, calculation, onCalculationChange, width, bor
         onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
       >
         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-          {calculation === 'none' ? 'Calculate' : calculatedValue}
+          {calculation === 'none' ? language.labels.calculate : calculatedValue}
         </span>
         {calculation !== 'none' && (
           <span style={{ fontSize: '11px', color: 'var(--dt-text-muted)', marginLeft: '4px', flexShrink: 0 }}>

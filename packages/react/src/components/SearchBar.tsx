@@ -1,6 +1,7 @@
 import React, { useState, useCallback, useRef, useEffect, useMemo } from 'react';
 import { Search, X } from 'lucide-react';
 import type { Row, Column, CellValue } from '@marlinjai/data-table-core';
+import { useLabels } from '../labels';
 
 export interface SearchBarProps {
   rows: Row[];
@@ -56,11 +57,12 @@ export function SearchBar({
   rows,
   columns,
   onSearchResults,
-  placeholder = 'Search...',
+  placeholder,
   debounceMs = 200,
   className,
   style,
 }: SearchBarProps) {
+  const { labels } = useLabels();
   const [searchTerm, setSearchTerm] = useState('');
   const [isFocused, setIsFocused] = useState(false);
   const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -167,7 +169,7 @@ export function SearchBar({
         onKeyDown={handleKeyDown}
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
-        placeholder={placeholder}
+        placeholder={placeholder ?? labels.search}
         style={{
           flex: 1,
           border: 'none',
@@ -187,7 +189,7 @@ export function SearchBar({
             whiteSpace: 'nowrap',
           }}
         >
-          {resultCount} {resultCount === 1 ? 'result' : 'results'}
+          {labels.results(resultCount)}
         </span>
       )}
 
@@ -210,7 +212,7 @@ export function SearchBar({
           }}
           onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--dt-border-color-strong)')}
           onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--dt-border-color)')}
-          title="Clear search (Esc)"
+          title={labels.clearSearch}
         >
           <X size={14} strokeWidth={2} aria-hidden="true" color="var(--dt-text-secondary)" style={{ flexShrink: 0, display: 'block' }} />
         </button>
@@ -228,7 +230,7 @@ export function SearchBar({
             fontFamily: 'monospace',
           }}
         >
-          {navigator.platform.includes('Mac') ? 'Cmd' : 'Ctrl'}+F
+          {labels.searchShortcut(navigator.platform.includes('Mac'))}
         </span>
       )}
     </div>

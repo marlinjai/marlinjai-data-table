@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import type { Row, Column, CellValue, SelectOption } from '@marlinjai/data-table-core';
+import { useLabels, type LabelsContextValue } from '../../labels';
 
 export interface BoardCardProps {
   row: Row;
@@ -31,23 +32,23 @@ function getColorStyles(color?: string): { bg: string; text: string } {
   return TAG_COLORS[color] ?? TAG_COLORS.gray;
 }
 
-function formatCellValue(value: CellValue, column: Column): string {
+function formatCellValue(value: CellValue, column: Column, { labels, locale }: LabelsContextValue): string {
   if (value === null || value === undefined) return '';
 
   switch (column.type) {
     case 'boolean':
-      return value ? 'Yes' : 'No';
+      return value ? labels.yes : labels.no;
     case 'date':
       if (value instanceof Date) {
-        return value.toLocaleDateString();
+        return value.toLocaleDateString(locale);
       }
       if (typeof value === 'string') {
         const date = new Date(value);
-        return isNaN(date.getTime()) ? value : date.toLocaleDateString();
+        return isNaN(date.getTime()) ? value : date.toLocaleDateString(locale);
       }
       return String(value);
     case 'number':
-      return String(value);
+      return locale && typeof value === 'number' ? value.toLocaleString(locale) : String(value);
     default:
       return String(value);
   }
@@ -63,6 +64,7 @@ export function BoardCard({
   onDragStart,
   onDragEnd,
 }: BoardCardProps) {
+  const language = useLabels();
   // Get the primary column (title)
   const primaryColumn = useMemo(
     () => columns.find((col) => col.isPrimary) ?? columns[0],
@@ -146,7 +148,7 @@ export function BoardCard({
           whiteSpace: 'nowrap',
         }}
       >
-        {title ? String(title) : 'Untitled'}
+        {title ? String(title) : language.labels.untitled}
       </div>
 
       {/* Card Properties */}
@@ -231,7 +233,7 @@ export function BoardCard({
             }
 
             // Handle other types
-            const displayValue = formatCellValue(value, column);
+            const displayValue = formatCellValue(value, column, language);
             if (!displayValue) return null;
 
             return (

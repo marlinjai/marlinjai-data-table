@@ -2,6 +2,7 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import { X } from 'lucide-react';
 import type { Row, RelationValue, RelationColumnConfig, TextAlignment } from '@marlinjai/data-table-core';
 import { RelationPicker } from '../relations/RelationPicker';
+import { useLabels } from '../../labels';
 
 export interface RelationCellProps {
   value: RelationValue[] | null;
@@ -38,6 +39,7 @@ export function RelationCell({
   onSearchRows,
   onGetRowTitle,
 }: RelationCellProps) {
+  const { labels } = useLabels();
   const [isPickerOpen, setIsPickerOpen] = useState(false);
   const [pickerPosition, setPickerPosition] = useState({ top: 0, left: 0 });
   const [displayValues, setDisplayValues] = useState<Map<string, string>>(new Map());
@@ -62,7 +64,7 @@ export function RelationCell({
             const title = await onGetRowTitle(config.targetTableId, relation.rowId);
             updates.set(relation.rowId, title);
           } catch {
-            updates.set(relation.rowId, 'Unknown');
+            updates.set(relation.rowId, labels.unknown);
           }
         }
       }
@@ -77,7 +79,7 @@ export function RelationCell({
     };
 
     fetchMissingDisplayValues();
-  }, [relations, onGetRowTitle, config.targetTableId, displayValues]);
+  }, [relations, onGetRowTitle, config.targetTableId, displayValues, labels]);
 
   const handleOpenPicker = useCallback(() => {
     if (readOnly || !onSearchRows) return;
@@ -144,7 +146,7 @@ export function RelationCell({
 
   const getDisplayValue = (relation: RelationValue): string => {
     // Priority: cached displayValue > local displayValues map
-    return relation.displayValue ?? displayValues.get(relation.rowId) ?? 'Loading...';
+    return relation.displayValue ?? displayValues.get(relation.rowId) ?? labels.loading;
   };
 
   const selectedRowIds = relations.map((r) => r.rowId);
@@ -179,7 +181,7 @@ export function RelationCell({
               fontSize: '13px',
             }}
           >
-            {readOnly ? 'No links' : onSearchRows ? 'Add link...' : 'No links'}
+            {!readOnly && onSearchRows ? labels.addLink : labels.noLinks}
           </span>
         ) : (
           // Relation chips
@@ -217,7 +219,7 @@ export function RelationCell({
               {/* Remove button */}
               {!readOnly && (
                 <button
-                  aria-label="Remove relation"
+                  aria-label={labels.removeRelation}
                   onClick={(e) => handleRemoveChip(e, relation.rowId)}
                   style={{
                     display: 'flex',

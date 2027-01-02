@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import type { Row } from '@marlinjai/data-table-core';
+import { useLabels } from '../../labels';
 
 export interface CalendarEvent {
   row: Row;
@@ -70,6 +71,7 @@ export function CalendarDay({
   onEventClick,
   maxEventsToShow = 3,
 }: CalendarDayProps) {
+  const { labels } = useLabels();
   const dayNumber = date.getDate();
 
   const handleDayClick = useCallback(
@@ -174,7 +176,7 @@ export function CalendarDay({
               fontWeight: 500,
             }}
           >
-            +{hiddenCount} more
+            {labels.moreEvents(hiddenCount)}
           </div>
         )}
       </div>

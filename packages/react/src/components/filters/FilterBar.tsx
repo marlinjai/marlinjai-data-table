@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import { X } from 'lucide-react';
 import type { Column, QueryFilter, FilterOperator, SelectOption } from '@marlinjai/data-table-core';
+import { useLabels, type DataTableLabels } from '../../labels';
 
 export interface FilterBarProps {
   columns: Column[];
@@ -14,52 +15,59 @@ export interface FilterBarProps {
   bare?: boolean;
 }
 
-const OPERATORS_BY_TYPE: Record<string, { value: FilterOperator; label: string }[]> = {
+/** A text of `labels.filterOperators`, or a sign that reads the same in every language. */
+type OperatorText = keyof DataTableLabels['filterOperators'] | '=' | '≠' | '>' | '<';
+
+const OPERATORS_BY_TYPE: Record<string, { value: FilterOperator; text: OperatorText }[]> = {
   text: [
-    { value: 'equals', label: 'equals' },
-    { value: 'notEquals', label: 'not equals' },
-    { value: 'contains', label: 'contains' },
-    { value: 'isEmpty', label: 'is empty' },
-    { value: 'isNotEmpty', label: 'is not empty' },
+    { value: 'equals', text: 'equals' },
+    { value: 'notEquals', text: 'notEquals' },
+    { value: 'contains', text: 'contains' },
+    { value: 'isEmpty', text: 'isEmpty' },
+    { value: 'isNotEmpty', text: 'isNotEmpty' },
   ],
   number: [
-    { value: 'equals', label: '=' },
-    { value: 'notEquals', label: '≠' },
-    { value: 'greaterThan', label: '>' },
-    { value: 'lessThan', label: '<' },
-    { value: 'isEmpty', label: 'is empty' },
-    { value: 'isNotEmpty', label: 'is not empty' },
+    { value: 'equals', text: '=' },
+    { value: 'notEquals', text: '≠' },
+    { value: 'greaterThan', text: '>' },
+    { value: 'lessThan', text: '<' },
+    { value: 'isEmpty', text: 'isEmpty' },
+    { value: 'isNotEmpty', text: 'isNotEmpty' },
   ],
   date: [
-    { value: 'equals', label: 'is' },
-    { value: 'greaterThan', label: 'after' },
-    { value: 'lessThan', label: 'before' },
-    { value: 'isEmpty', label: 'is empty' },
-    { value: 'isNotEmpty', label: 'is not empty' },
+    { value: 'equals', text: 'is' },
+    { value: 'greaterThan', text: 'after' },
+    { value: 'lessThan', text: 'before' },
+    { value: 'isEmpty', text: 'isEmpty' },
+    { value: 'isNotEmpty', text: 'isNotEmpty' },
   ],
   boolean: [
-    { value: 'equals', label: 'is' },
+    { value: 'equals', text: 'is' },
   ],
   select: [
-    { value: 'equals', label: 'is' },
-    { value: 'notEquals', label: 'is not' },
-    { value: 'isEmpty', label: 'is empty' },
-    { value: 'isNotEmpty', label: 'is not empty' },
+    { value: 'equals', text: 'is' },
+    { value: 'notEquals', text: 'isNot' },
+    { value: 'isEmpty', text: 'isEmpty' },
+    { value: 'isNotEmpty', text: 'isNotEmpty' },
   ],
   multi_select: [
-    { value: 'contains', label: 'contains' },
-    { value: 'isEmpty', label: 'is empty' },
-    { value: 'isNotEmpty', label: 'is not empty' },
+    { value: 'contains', text: 'contains' },
+    { value: 'isEmpty', text: 'isEmpty' },
+    { value: 'isNotEmpty', text: 'isNotEmpty' },
   ],
   url: [
-    { value: 'contains', label: 'contains' },
-    { value: 'isEmpty', label: 'is empty' },
-    { value: 'isNotEmpty', label: 'is not empty' },
+    { value: 'contains', text: 'contains' },
+    { value: 'isEmpty', text: 'isEmpty' },
+    { value: 'isNotEmpty', text: 'isNotEmpty' },
   ],
 };
 
 function getOperatorsForColumn(column: Column) {
   return OPERATORS_BY_TYPE[column.type] ?? OPERATORS_BY_TYPE.text;
+}
+
+function operatorText(text: OperatorText, labels: DataTableLabels): string {
+  return text in labels.filterOperators ? labels.filterOperators[text as keyof DataTableLabels['filterOperators']] : text;
 }
 
 export function FilterBar({
@@ -69,6 +77,7 @@ export function FilterBar({
   onFiltersChange,
   bare = false,
 }: FilterBarProps) {
+  const { labels } = useLabels();
   const [isAddingFilter, setIsAddingFilter] = useState(false);
 
   const handleAddFilter = useCallback(
@@ -166,7 +175,7 @@ export function FilterBar({
             >
               {operators.map((op) => (
                 <option key={op.value} value={op.value}>
-                  {op.label}
+                  {operatorText(op.text, labels)}
                 </option>
               ))}
             </select>
@@ -181,7 +190,7 @@ export function FilterBar({
             )}
 
             <button
-              aria-label="Remove filter"
+              aria-label={labels.removeFilter}
               onClick={() => handleRemoveFilter(index)}
               style={{
                 padding: '2px 4px',
@@ -217,7 +226,7 @@ export function FilterBar({
             color: 'var(--dt-text-primary)',
           }}
         >
-          <option value="">Select column...</option>
+          <option value="">{labels.selectColumn}</option>
           {filterableColumns.map((column) => (
             <option key={column.id} value={column.id}>
               {column.name}
@@ -237,7 +246,7 @@ export function FilterBar({
             color: 'var(--dt-text-secondary)',
           }}
         >
-          + Add filter
+          + {labels.addFilter}
         </button>
       )}
 
@@ -253,7 +262,7 @@ export function FilterBar({
             color: 'var(--dt-text-muted)',
           }}
         >
-          Clear all
+          {labels.clearFilters}
         </button>
       )}
     </div>
@@ -268,6 +277,7 @@ interface FilterValueInputProps {
 }
 
 function FilterValueInput({ column, value, onChange, selectOptions = [] }: FilterValueInputProps) {
+  const { labels } = useLabels();
   switch (column.type) {
     case 'boolean':
       return (
@@ -283,8 +293,8 @@ function FilterValueInput({ column, value, onChange, selectOptions = [] }: Filte
             color: 'var(--dt-text-primary)',
           }}
         >
-          <option value="true">Yes</option>
-          <option value="false">No</option>
+          <option value="true">{labels.yes}</option>
+          <option value="false">{labels.no}</option>
         </select>
       );
 
@@ -304,7 +314,7 @@ function FilterValueInput({ column, value, onChange, selectOptions = [] }: Filte
             color: 'var(--dt-text-primary)',
           }}
         >
-          <option value="">Select...</option>
+          <option value="">{labels.selectPlaceholder}</option>
           {selectOptions.map((opt) => (
             <option key={opt.id} value={opt.id}>
               {opt.name}
@@ -319,7 +329,7 @@ function FilterValueInput({ column, value, onChange, selectOptions = [] }: Filte
           type="number"
           value={value ?? ''}
           onChange={(e) => onChange(e.target.value === '' ? null : parseFloat(e.target.value))}
-          placeholder="Value"
+          placeholder={labels.filterValue}
           style={{
             padding: '2px 4px',
             border: '1px solid var(--dt-border-color)',
@@ -355,7 +365,7 @@ function FilterValueInput({ column, value, onChange, selectOptions = [] }: Filte
           type="text"
           value={value ?? ''}
           onChange={(e) => onChange(e.target.value || null)}
-          placeholder="Value"
+          placeholder={labels.filterValue}
           style={{
             padding: '2px 4px',
             border: '1px solid var(--dt-border-color)',

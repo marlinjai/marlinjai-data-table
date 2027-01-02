@@ -1,5 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import type { UrlColumnConfig, TextAlignment } from '@marlinjai/data-table-core';
+import { useLabels } from '../../labels';
 
 export interface UrlCellProps {
   value: string | null;
@@ -10,6 +11,7 @@ export interface UrlCellProps {
 }
 
 export function UrlCell({ value, onChange, config, readOnly, alignment = 'left' }: UrlCellProps) {
+  const { labels } = useLabels();
   const [isEditing, setIsEditing] = useState(false);
   const [editValue, setEditValue] = useState(value ?? '');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -60,7 +62,7 @@ export function UrlCell({ value, onChange, config, readOnly, alignment = 'left' 
         onChange={(e) => setEditValue(e.target.value)}
         onBlur={handleBlur}
         onKeyDown={handleKeyDown}
-        placeholder="https://..."
+        placeholder={labels.urlPlaceholder}
         className="dt-cell-input"
         style={{
           width: '100%',
@@ -105,7 +107,7 @@ export function UrlCell({ value, onChange, config, readOnly, alignment = 'left' 
           {value}
         </a>
       ) : (
-        <span style={{ color: '#999' }}>Add URL...</span>
+        <span style={{ color: '#999' }}>{labels.addUrl}</span>
       )}
     </div>
   );

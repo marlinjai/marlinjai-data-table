@@ -2,6 +2,7 @@ import { useState, useCallback, useMemo } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Row, Column, CalendarViewConfig } from '@marlinjai/data-table-core';
 import { CalendarDay, type CalendarEvent } from './CalendarDay';
+import { useLabels, type DataTableLabels } from '../../labels';
 
 export interface CalendarViewProps {
   rows: Row[];
@@ -17,15 +18,18 @@ export interface CalendarViewProps {
   isLoading?: boolean;
 
   // Styling
+  /** The first day of a week: 0 for Sunday (the default), 1 for Monday. */
+  weekStartsOn?: 0 | 1;
   className?: string;
   style?: React.CSSProperties;
 }
 
-const DAYS_OF_WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const MONTHS = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December'
-];
+/** The short names of the seven days, from the first day of the week on. */
+function dayNames(locale: string, weekStartsOn: number): string[] {
+  const format = new Intl.DateTimeFormat(locale, { weekday: 'short' });
+  // 4 January 1970 was a Sunday.
+  return Array.from({ length: 7 }, (_, i) => format.format(new Date(1970, 0, 4 + weekStartsOn + i)));
+}
 
 // Utility functions for date manipulation
 function getStartOfMonth(date: Date): Date {
@@ -36,13 +40,13 @@ function getEndOfMonth(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth() + 1, 0);
 }
 
-function getStartOfWeek(date: Date): Date {
-  const day = date.getDay();
+function getStartOfWeek(date: Date, weekStartsOn: number): Date {
+  const day = (date.getDay() - weekStartsOn + 7) % 7;
   return new Date(date.getFullYear(), date.getMonth(), date.getDate() - day);
 }
 
-function getEndOfWeek(date: Date): Date {
-  const day = date.getDay();
+function getEndOfWeek(date: Date, weekStartsOn: number): Date {
+  const day = (date.getDay() - weekStartsOn + 7) % 7;
   return new Date(date.getFullYear(), date.getMonth(), date.getDate() + (6 - day));
 }
 
@@ -72,7 +76,7 @@ function addMonths(date: Date, months: number): Date {
   return result;
 }
 
-function getPrimaryColumnValue(row: Row, columns: Column[]): string {
+function getPrimaryColumnValue(row: Row, columns: Column[], labels: DataTableLabels): string {
   const primaryColumn = columns.find((col) => col.isPrimary);
   if (primaryColumn) {
     const value = row.cells[primaryColumn.id];
@@ -88,7 +92,7 @@ function getPrimaryColumnValue(row: Row, columns: Column[]): string {
       return String(value);
     }
   }
-  return `Row ${row.id}`;
+  return labels.untitledRow(row.id);
 }
 
 function parseDateValue(value: unknown): Date | null {
@@ -116,7 +120,9 @@ export function CalendarView({
   isLoading,
   className,
   style,
+  weekStartsOn = 0,
 }: CalendarViewProps) {
+  const { labels, locale = 'en-US' } = useLabels();
   const [currentDate, setCurrentDate] = useState(() => new Date());
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
 
@@ -126,8 +132,8 @@ export function CalendarView({
   const calendarDays = useMemo(() => {
     const startOfMonth = getStartOfMonth(currentDate);
     const endOfMonth = getEndOfMonth(currentDate);
-    const startOfCalendar = getStartOfWeek(startOfMonth);
-    const endOfCalendar = getEndOfWeek(endOfMonth);
+    const startOfCalendar = getStartOfWeek(startOfMonth, weekStartsOn);
+    const endOfCalendar = getEndOfWeek(endOfMonth, weekStartsOn);
 
     const days: Date[] = [];
     let current = new Date(startOfCalendar);
@@ -138,7 +144,7 @@ export function CalendarView({
     }
 
     return days;
-  }, [currentDate]);
+  }, [currentDate, weekStartsOn]);
 
   // Build events map from rows
   const eventsMap = useMemo(() => {
@@ -154,7 +160,7 @@ export function CalendarView({
         ? parseDateValue(row.cells[config.endDateColumnId])
         : null;
 
-      const title = getPrimaryColumnValue(row, columns);
+      const title = getPrimaryColumnValue(row, columns, labels);
 
       if (endDateValue && endDateValue > startDateValue) {
         // Multi-day event
@@ -199,7 +205,7 @@ export function CalendarView({
     });
 
     return map;
-  }, [rows, columns, config.dateColumnId, config.endDateColumnId]);
+  }, [rows, columns, config.dateColumnId, config.endDateColumnId, labels]);
 
   const getEventsForDate = useCallback((date: Date): CalendarEvent[] => {
     const dateKey = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
@@ -252,9 +258,9 @@ export function CalendarView({
           ...style,
         }}
       >
-        <div style={{ fontSize: '16px', marginBottom: '8px' }}>No date column configured</div>
+        <div style={{ fontSize: '16px', marginBottom: '8px' }}>{labels.calendarNoColumn}</div>
         <div style={{ fontSize: '14px' }}>
-          Please configure a date column in the calendar view settings.
+          {labels.calendarNoColumnHint}
         </div>
       </div>
     );
@@ -306,7 +312,7 @@ export function CalendarView({
             onMouseLeave={(e) => {
               e.currentTarget.style.backgroundColor = 'var(--dt-bg-primary)';
             }}
-            aria-label="Previous"
+            aria-label={labels.previous}
           >
             <ChevronLeft size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
           </button>
@@ -331,7 +337,7 @@ export function CalendarView({
             onMouseLeave={(e) => {
               e.currentTarget.style.backgroundColor = 'var(--dt-bg-primary)';
             }}
-            aria-label="Next"
+            aria-label={labels.next}
           >
             <ChevronRight size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
           </button>
@@ -354,7 +360,7 @@ export function CalendarView({
               e.currentTarget.style.backgroundColor = 'var(--dt-bg-primary)';
             }}
           >
-            Today
+            {labels.today}
           </button>
         </div>
 
@@ -366,7 +372,7 @@ export function CalendarView({
             color: 'var(--dt-text-primary)',
           }}
         >
-          {MONTHS[currentDate.getMonth()]} {currentDate.getFullYear()}
+          {currentDate.toLocaleDateString(locale, { month: 'long', year: 'numeric' })}
         </div>
 
         {/* Placeholder for potential future controls (view switcher, etc.) */}
@@ -382,7 +388,7 @@ export function CalendarView({
           borderBottom: '1px solid var(--dt-border-color)',
         }}
       >
-        {DAYS_OF_WEEK.map((day) => (
+        {dayNames(locale, weekStartsOn).map((day) => (
           <div
             key={day}
             style={{
@@ -411,7 +417,7 @@ export function CalendarView({
             color: 'var(--dt-text-muted)',
           }}
         >
-          Loading...
+          {labels.loading}
         </div>
       ) : (
         <div
@@ -458,11 +464,11 @@ export function CalendarView({
         }}
       >
         <span>
-          {rows.length} {rows.length === 1 ? 'event' : 'events'} total
+          {labels.events(rows.length)}
         </span>
         {selectedDate && (
           <span>
-            Selected: {MONTHS[selectedDate.getMonth()]} {selectedDate.getDate()}, {selectedDate.getFullYear()}
+            {labels.selectedDate(selectedDate.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' }))}
           </span>
         )}
       </div>

@@ -8,6 +8,7 @@ import type {
   FileReference,
 } from '@marlinjai/data-table-core';
 import { CellRenderer } from '../cells';
+import { useLabels } from '../../labels';
 
 export interface RowDetailPanelProps {
   row: Row;
@@ -50,11 +51,12 @@ export function RowDetailPanel({
   onGetRelationRowTitle,
   width = 400,
 }: RowDetailPanelProps) {
+  const { labels, locale } = useLabels();
   const panelRef = useRef<HTMLDivElement>(null);
 
   // Get the primary column for the title
   const primaryColumn = columns.find((col) => col.isPrimary) ?? columns[0];
-  const title = primaryColumn ? (row.cells[primaryColumn.id] as string) : 'Untitled';
+  const title = primaryColumn ? (row.cells[primaryColumn.id] as string) : labels.untitled;
 
   // Handle click outside to close
   useEffect(() => {
@@ -223,7 +225,7 @@ export function RowDetailPanel({
               marginRight: '12px',
             }}
           >
-            {title || 'Untitled'}
+            {title || labels.untitled}
           </h2>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             {onDeleteRow && !readOnly && (
@@ -245,11 +247,11 @@ export function RowDetailPanel({
                   e.currentTarget.style.backgroundColor = 'transparent';
                 }}
               >
-                Delete
+                {labels.delete}
               </button>
             )}
             <button
-              aria-label="Close"
+              aria-label={labels.close}
               onClick={onClose}
               style={{
                 padding: '6px',
@@ -359,8 +361,8 @@ export function RowDetailPanel({
             flexShrink: 0,
           }}
         >
-          <div>Created: {row.createdAt instanceof Date ? row.createdAt.toLocaleString() : new Date(row.createdAt).toLocaleString()}</div>
-          <div>Updated: {row.updatedAt instanceof Date ? row.updatedAt.toLocaleString() : new Date(row.updatedAt).toLocaleString()}</div>
+          <div>{labels.created(new Date(row.createdAt).toLocaleString(locale))}</div>
+          <div>{labels.updated(new Date(row.updatedAt).toLocaleString(locale))}</div>
         </div>
       </div>
     </>
