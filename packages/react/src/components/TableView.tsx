@@ -8,6 +8,7 @@ import { ColumnHeaderMenu } from './ColumnHeaderMenu';
 import { useGrouping, canMoveBetweenGroups, valueForGroupMove } from '../hooks/useGrouping';
 import { useDragAndDrop } from '../hooks/useDragAndDrop';
 import { buildRowTree, flattenRowTree, descendantsOf } from '../hooks/rowTree';
+import { useLabels } from '../labels';
 
 const NO_CHILDREN = new Map<string, Row[]>();
 const NO_OPTIONS = new Map<string, SelectOption[]>();
@@ -130,7 +131,7 @@ export interface TableViewProps {
    * under another, so parents do not nest.
    */
   canHoldRows?: (row: Row) => boolean;
-  /** Tooltip and accessible name of a row's grip. */
+  /** Tooltip and accessible name of a row's grip. Defaults to the label `dragRow`. */
   rowGripLabel?: string;
   /**
    * A value a parent row shows in a column in place of its own cell, computed
@@ -187,21 +188,21 @@ export interface TableViewProps {
 /** A column is never dragged narrower than this. */
 const MIN_COLUMN_WIDTH = 80;
 
-const COLUMN_TYPES: { value: ColumnType; label: string }[] = [
-  { value: 'text', label: 'Text' },
-  { value: 'number', label: 'Number' },
-  { value: 'date', label: 'Date' },
-  { value: 'boolean', label: 'Checkbox' },
-  { value: 'select', label: 'Select' },
-  { value: 'multi_select', label: 'Multi-select' },
-  { value: 'url', label: 'URL' },
-  { value: 'file', label: 'Files & media' },
-  { value: 'formula', label: 'Formula' },
-  { value: 'relation', label: 'Relation' },
-  { value: 'rollup', label: 'Rollup' },
-  { value: 'created_time', label: 'Created time' },
-  { value: 'last_edited_time', label: 'Last edited time' },
-];
+const COLUMN_TYPES = [
+  'text',
+  'number',
+  'date',
+  'boolean',
+  'select',
+  'multi_select',
+  'url',
+  'file',
+  'formula',
+  'relation',
+  'rollup',
+  'created_time',
+  'last_edited_time',
+] as const satisfies readonly ColumnType[];
 
 export function TableView({
   columns,
@@ -238,7 +239,7 @@ export function TableView({
   moveRowsDisabled = false,
   reorderSubItems = false,
   canHoldRows,
-  rowGripLabel = 'Drag to move',
+  rowGripLabel: givenRowGripLabel,
   onCreateSubItem,
   getSubItemSummary,
   getSubItemSummaryNote,
@@ -256,6 +257,8 @@ export function TableView({
   className,
   style,
 }: TableViewProps) {
+  const { labels } = useLabels();
+  const rowGripLabel = givenRowGripLabel ?? labels.dragRow;
   // Default alignment based on column type
   const getDefaultAlignment = (type: ColumnType): TextAlignment => {
     if (type === 'number') return 'right';
@@ -1105,7 +1108,7 @@ export function TableView({
               className="dt-drag-handle"
               onMouseDown={(e) => e.stopPropagation()}
               onClick={(e) => e.stopPropagation()}
-              title="Drag to reorder"
+              title={labels.dragColumn}
             >
               <GripVertical size={14} strokeWidth={2} style={{ flexShrink: 0, display: 'block' }} aria-hidden="true" />
             </span>
@@ -1124,7 +1127,7 @@ export function TableView({
           className={`dt-resize-handle${resizingColumn === column.id ? ' dt-resizing' : ''}`}
           role="separator"
           aria-orientation="vertical"
-          aria-label={`Resize column ${column.name}`}
+          aria-label={labels.resizeColumn(column.name)}
           aria-valuenow={Math.round(width)}
           aria-valuemin={MIN_COLUMN_WIDTH}
           // Focusable by click, not a tab stop: a grouped table repeats the header in every group.
@@ -1144,6 +1147,7 @@ export function TableView({
 
   // What every row draws from alike. The functions among it are handed down into the cells as they are.
   const sharedRowDeps = [
+    labels,
     orderedColumns,
     columnWidths,
     selectOptions,
@@ -1295,8 +1299,8 @@ export function TableView({
                         onMouseLeave={(e) =>
                           (e.currentTarget.style.backgroundColor = 'transparent')
                         }
-                        title={isExpanded ? 'Collapse' : 'Expand'}
-                        aria-label={isExpanded ? 'Collapse sub-items' : 'Expand sub-items'}
+                        title={isExpanded ? labels.collapse : labels.expand}
+                        aria-label={isExpanded ? labels.collapseSubItems : labels.expandSubItems}
                         aria-expanded={isExpanded}
                       >
                         <span
@@ -1332,8 +1336,8 @@ export function TableView({
                           opacity: 0,
                           transition: 'opacity 0.15s, background-color 0.15s',
                         }}
-                        title="Add sub-item"
-                        aria-label="Add sub-item"
+                        title={labels.addSubItem}
+                        aria-label={labels.addSubItem}
                       >
                         <Plus size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
                       </button>
@@ -1408,7 +1412,7 @@ export function TableView({
                       flexShrink: 0,
                     }}
                   >
-                    OPEN
+                    {labels.openRow}
                   </button>
                 )}
               </div>
@@ -1433,6 +1437,7 @@ export function TableView({
           >
             <button
               onClick={() => rowHandlers.current.onDeleteRow?.(row.id)}
+              aria-label={labels.deleteRow}
               style={{
                 padding: '4px 8px',
                 border: 'none',
@@ -1709,7 +1714,7 @@ export function TableView({
                         color: 'var(--dt-text-secondary)',
                       }}
                     >
-                      {allGroupsCollapsed ? 'Expand all' : 'Collapse all'}
+                      {allGroupsCollapsed ? labels.expandAll : labels.collapseAll}
                     </button>
                   </div>
                 )}
@@ -1771,14 +1776,14 @@ export function TableView({
                 {/* Empty state */}
                 {!groups.some((g) => g.rows.length > 0) && !isLoading && (
                   <div style={{ padding: '32px', textAlign: 'center', color: 'var(--dt-text-muted)' }}>
-                    No data yet
+                    {labels.noData}
                   </div>
                 )}
 
                 {/* Loading state */}
                 {isLoading && (
                   <div style={{ padding: '16px', textAlign: 'center', color: 'var(--dt-text-muted)' }}>
-                    Loading...
+                    {labels.loading}
                   </div>
                 )}
               </>
@@ -1828,7 +1833,7 @@ export function TableView({
                         type="text"
                         value={newPropertyName}
                         onChange={(e) => setNewPropertyName(e.target.value)}
-                        placeholder="Property name"
+                        placeholder={labels.propertyName}
                         autoFocus
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') handleAddProperty();
@@ -1858,8 +1863,8 @@ export function TableView({
                         }}
                       >
                         {COLUMN_TYPES.map((type) => (
-                          <option key={type.value} value={type.value}>
-                            {type.label}
+                          <option key={type} value={type}>
+                            {labels.columnTypes[type]}
                           </option>
                         ))}
                       </select>
@@ -1877,10 +1882,10 @@ export function TableView({
                             fontSize: '12px',
                           }}
                         >
-                          Add
+                          {labels.add}
                         </button>
                         <button
-                          aria-label="Cancel"
+                          aria-label={labels.cancel}
                           onClick={() => setShowNewProperty(false)}
                           style={{
                             padding: '4px 8px',
@@ -1913,7 +1918,7 @@ export function TableView({
                       onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--dt-text-primary)')}
                       onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--dt-text-muted)')}
                     >
-                      + New property
+                      + {labels.newProperty}
                     </button>
                   )}
                 </th>
@@ -1952,7 +1957,7 @@ export function TableView({
                     color: 'var(--dt-text-muted)',
                   }}
                 >
-                  No data yet
+                  {labels.noData}
                 </td>
               </tr>
             )}
@@ -1968,7 +1973,7 @@ export function TableView({
                     color: 'var(--dt-text-muted)',
                   }}
                 >
-                  Loading...
+                  {labels.loading}
                 </td>
               </tr>
             )}
@@ -2015,7 +2020,7 @@ export function TableView({
               color: 'var(--dt-text-primary)',
             }}
           >
-            + New row
+            + {labels.newRow}
           </button>
         ) : (
           <div />
@@ -2036,7 +2041,7 @@ export function TableView({
               opacity: isLoading ? 0.5 : 1,
             }}
           >
-            Load more
+            {labels.loadMore}
           </button>
         )}
       </div>

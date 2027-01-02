@@ -1,5 +1,6 @@
 import { useEffect, useRef, useCallback } from 'react';
 import { Check, ChevronRight } from 'lucide-react';
+import { useLabels } from '../../labels';
 
 export type BoardColumnSortOrder = 'manual' | 'alphabetical' | 'date';
 
@@ -26,6 +27,7 @@ export function BoardColumnMenu({
   onHide,
   onClose,
 }: BoardColumnMenuProps) {
+  const { labels } = useLabels();
   const menuRef = useRef<HTMLDivElement>(null);
   const sortSubmenuRef = useRef<HTMLDivElement>(null);
 
@@ -140,7 +142,7 @@ export function BoardColumnMenu({
             }, 100);
           }}
         >
-          <span>Sort</span>
+          <span>{labels.sort}</span>
           <span style={{ display: 'flex', color: 'var(--dt-text-muted)' }}><ChevronRight size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} /></span>
         </button>
 
@@ -165,7 +167,7 @@ export function BoardColumnMenu({
               e.currentTarget.style.backgroundColor = 'transparent';
             }}
           >
-            <span>Manual</span>
+            <span>{labels.sortManual}</span>
             {sortOrder === 'manual' && (
               <span style={{ display: 'flex', color: 'var(--dt-accent-primary)' }}><Check size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} /></span>
             )}
@@ -180,7 +182,7 @@ export function BoardColumnMenu({
               e.currentTarget.style.backgroundColor = 'transparent';
             }}
           >
-            <span>Alphabetical</span>
+            <span>{labels.sortAlphabetical}</span>
             {sortOrder === 'alphabetical' && (
               <span style={{ display: 'flex', color: 'var(--dt-accent-primary)' }}><Check size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} /></span>
             )}
@@ -195,7 +197,7 @@ export function BoardColumnMenu({
               e.currentTarget.style.backgroundColor = 'transparent';
             }}
           >
-            <span>By date</span>
+            <span>{labels.sortByDate}</span>
             {sortOrder === 'date' && (
               <span style={{ display: 'flex', color: 'var(--dt-accent-primary)' }}><Check size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} /></span>
             )}
@@ -216,7 +218,7 @@ export function BoardColumnMenu({
           e.currentTarget.style.backgroundColor = 'transparent';
         }}
       >
-        <span>{isCollapsed ? 'Expand column' : 'Collapse column'}</span>
+        <span>{isCollapsed ? labels.expandColumn : labels.collapseColumn}</span>
       </button>
 
       {/* Hide column */}
@@ -230,7 +232,7 @@ export function BoardColumnMenu({
           e.currentTarget.style.backgroundColor = 'transparent';
         }}
       >
-        <span>Hide column</span>
+        <span>{labels.hideColumn}</span>
       </button>
 
       {/* Column info footer */}
@@ -242,7 +244,7 @@ export function BoardColumnMenu({
           color: 'var(--dt-text-muted)',
         }}
       >
-        {cardCount} {cardCount === 1 ? 'card' : 'cards'}
+        {labels.cards(cardCount)}
       </div>
     </div>
   );

@@ -21,6 +21,9 @@ export {
   type DataTableActions,
 } from './providers/DataTableProvider';
 
+// Texts and locale
+export * from './labels';
+
 // Hooks
 export * from './hooks';
 

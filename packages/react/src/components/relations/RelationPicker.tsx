@@ -2,6 +2,7 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import { Check } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import type { Row } from '@marlinjai/data-table-core';
+import { useLabels } from '../../labels';
 
 export interface RelationPickerProps {
   targetTableId: string;
@@ -24,10 +25,11 @@ export function RelationPicker({
   position,
   onSearchRows,
 }: RelationPickerProps) {
+  const { labels } = useLabels();
   const [searchQuery, setSearchQuery] = useState('');
   const [rows, setRows] = useState<Row[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(false);
   const pickerRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -67,7 +69,7 @@ export function RelationPicker({
 
     const search = async () => {
       setIsLoading(true);
-      setError(null);
+      setError(false);
       try {
         const results = await onSearchRows(searchQuery);
         if (!cancelled) {
@@ -75,7 +77,7 @@ export function RelationPicker({
         }
       } catch (err) {
         if (!cancelled) {
-          setError('Failed to load rows');
+          setError(true);
           setRows([]);
         }
       } finally {
@@ -146,7 +148,7 @@ export function RelationPicker({
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search rows..."
+          placeholder={labels.searchRows}
           style={{
             width: '100%',
             padding: '8px 10px',
@@ -177,7 +179,7 @@ export function RelationPicker({
               fontSize: '13px',
             }}
           >
-            Loading...
+            {labels.loading}
           </div>
         ) : error ? (
           <div
@@ -188,7 +190,7 @@ export function RelationPicker({
               fontSize: '13px',
             }}
           >
-            {error}
+            {labels.rowsFailed}
           </div>
         ) : sortedRows.length === 0 ? (
           <div
@@ -199,7 +201,7 @@ export function RelationPicker({
               fontSize: '13px',
             }}
           >
-            {searchQuery ? 'No matching rows' : 'No rows available'}
+            {searchQuery ? labels.noMatchingRows : labels.noRowsAvailable}
           </div>
         ) : (
           sortedRows.map((row) => {
@@ -260,7 +262,7 @@ export function RelationPicker({
                 >
                   {displayValue || (
                     <span style={{ color: '#9ca3af', fontStyle: 'italic' }}>
-                      Untitled
+                      {labels.untitled}
                     </span>
                   )}
                 </div>
@@ -284,7 +286,7 @@ export function RelationPicker({
             alignItems: 'center',
           }}
         >
-          <span>{selectedRowIds.length} selected</span>
+          <span>{labels.selectedCount(selectedRowIds.length)}</span>
           <button
             onClick={onClose}
             style={{
@@ -299,7 +301,7 @@ export function RelationPicker({
             onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#1d4ed8')}
             onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#2563eb')}
           >
-            Done
+            {labels.done}
           </button>
         </div>
       )}

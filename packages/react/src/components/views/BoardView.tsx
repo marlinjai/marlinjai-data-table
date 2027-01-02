@@ -10,6 +10,7 @@ import type {
 import { BoardColumn } from './BoardColumn';
 import { RowDetailPanel } from './RowDetailPanel';
 import type { BoardColumnSortOrder } from './BoardColumnMenu';
+import { useLabels } from '../../labels';
 
 export interface BoardViewProps {
   columns: Column[];
@@ -82,6 +83,7 @@ export function BoardView({
   className,
   style,
 }: BoardViewProps) {
+  const { labels } = useLabels();
   const [draggingRowId, setDraggingRowId] = useState<string | null>(null);
   const [dragOverGroup, setDragOverGroup] = useState<string | null>(null);
   const [selectedRowId, setSelectedRowId] = useState<string | null>(null);
@@ -521,10 +523,10 @@ export function BoardView({
         }}
       >
         <div style={{ marginBottom: '8px', fontSize: '14px' }}>
-          No valid grouping column configured
+          {labels.boardNoColumn}
         </div>
         <div style={{ fontSize: '12px' }}>
-          Select a select or multi-select column to group by in the view settings.
+          {labels.boardNoColumnHint}
         </div>
       </div>
     );
@@ -543,11 +545,10 @@ export function BoardView({
         }}
       >
         <div style={{ marginBottom: '8px', fontSize: '14px' }}>
-          Invalid grouping column type
+          {labels.boardWrongColumn}
         </div>
         <div style={{ fontSize: '12px' }}>
-          Board view requires a select or multi-select column for grouping.
-          The column "{groupByColumn.name}" is of type "{groupByColumn.type}".
+          {labels.boardWrongColumnHint(groupByColumn.name, groupByColumn.type)}
         </div>
       </div>
     );
@@ -616,7 +617,7 @@ export function BoardView({
             zIndex: 10,
           }}
         >
-          <span style={{ color: 'var(--dt-text-secondary)', fontSize: '14px' }}>Loading...</span>
+          <span style={{ color: 'var(--dt-text-secondary)', fontSize: '14px' }}>{labels.loading}</span>
         </div>
       )}
 
@@ -685,7 +686,7 @@ export function BoardView({
                     }
                   }, 150);
                 }}
-                placeholder="Column name..."
+                placeholder={labels.columnName}
                 disabled={isCreatingColumn}
                 style={{
                   width: '100%',
@@ -715,7 +716,7 @@ export function BoardView({
                     opacity: newColumnName.trim() && !isCreatingColumn ? 1 : 0.5,
                   }}
                 >
-                  {isCreatingColumn ? 'Creating...' : 'Create'}
+                  {isCreatingColumn ? labels.creating : labels.create}
                 </button>
                 <button
                   onClick={handleCancelAddColumn}
@@ -730,14 +731,14 @@ export function BoardView({
                     cursor: 'pointer',
                   }}
                 >
-                  Cancel
+                  {labels.cancel}
                 </button>
               </div>
             </div>
           ) : (
             <button
               onClick={handleStartAddColumn}
-              title="Add column"
+              title={labels.addColumn}
               style={{
                 width: '44px',
                 height: '44px',
@@ -781,7 +782,7 @@ export function BoardView({
             fontSize: '14px',
           }}
         >
-          No groups to display. Add options to the "{groupByColumn.name}" column.
+          {labels.boardNoGroups(groupByColumn.name)}
         </div>
       )}
 

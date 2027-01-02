@@ -2,6 +2,7 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import { Check, Ellipsis, Plus, Trash2 } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import type { SelectOption, TextAlignment } from '@marlinjai/data-table-core';
+import { useLabels } from '../../labels';
 
 export interface SelectCellProps {
   value: string | null;
@@ -23,7 +24,7 @@ function alignmentToJustify(alignment: TextAlignment): 'flex-start' | 'center' |
   }
 }
 
-const COLOR_OPTIONS = ['gray', 'red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink', 'brown'];
+const COLOR_OPTIONS = ['gray', 'red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink', 'brown'] as const;
 
 function getColorStyles(color?: string): { bg: string; text: string } {
   const colorMap: Record<string, { bg: string; text: string }> = {
@@ -50,6 +51,7 @@ export function SelectCell({
   onUpdateOption,
   onDeleteOption,
 }: SelectCellProps) {
+  const { labels } = useLabels();
   const [isOpen, setIsOpen] = useState(false);
   const [newOptionName, setNewOptionName] = useState('');
   const [isCreating, setIsCreating] = useState(false);
@@ -190,7 +192,7 @@ export function SelectCell({
             {selectedOption.name}
           </span>
         ) : (
-          <span style={{ color: 'var(--dt-text-muted)' }}>Select...</span>
+          <span style={{ color: 'var(--dt-text-muted)' }}>{labels.selectPlaceholder}</span>
         )}
       </div>
 
@@ -227,7 +229,7 @@ export function SelectCell({
                   e.stopPropagation();
                 }}
                 onClick={(e) => e.stopPropagation()}
-                placeholder="Search or create option..."
+                placeholder={labels.searchOrCreateOption}
                 style={{
                   width: '100%',
                   padding: '6px 8px',
@@ -255,7 +257,7 @@ export function SelectCell({
             onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--dt-bg-hover)')}
             onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
           >
-            Clear selection
+            {labels.clearSelection}
           </div>
 
           {/* Options list */}
@@ -311,7 +313,7 @@ export function SelectCell({
                       fontSize: '14px',
                       transition: 'opacity 0.15s',
                     }}
-                    aria-label="Option menu"
+                    aria-label={labels.optionMenu}
                   >
                     <Ellipsis size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
                   </button>
@@ -338,7 +340,7 @@ export function SelectCell({
               onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
             >
               <Plus size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-              <span>Create "{newOptionName}"</span>
+              <span>{labels.createOption(newOptionName)}</span>
             </div>
           )}
         </div>,
@@ -415,7 +417,7 @@ export function SelectCell({
               onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
             >
               <span style={{ display: 'flex' }}><Trash2 size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} /></span>
-              <span>Delete</span>
+              <span>{labels.delete}</span>
             </div>
           )}
 
@@ -423,7 +425,7 @@ export function SelectCell({
           {onUpdateOption && (
             <div style={{ padding: '8px' }}>
               <div style={{ fontSize: '11px', color: 'var(--dt-text-secondary)', marginBottom: '6px', fontWeight: 500 }}>
-                Colors
+                {labels.optionColors}
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                 {COLOR_OPTIONS.map((color) => {
@@ -455,8 +457,8 @@ export function SelectCell({
                           backgroundColor: colorStyles.bg,
                         }}
                       />
-                      <span style={{ fontSize: '13px', color: 'var(--dt-text-primary)', textTransform: 'capitalize' }}>
-                        {color}
+                      <span style={{ fontSize: '13px', color: 'var(--dt-text-primary)' }}>
+                        {labels.colors[color]}
                       </span>
                       {isSelected && (
                         <span style={{ marginLeft: 'auto', color: 'var(--dt-accent-primary)', display: 'flex' }}><Check size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} /></span>

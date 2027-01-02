@@ -1,5 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import type { DateColumnConfig, TextAlignment } from '@marlinjai/data-table-core';
+import { useLabels } from '../../labels';
 
 export interface DateCellProps {
   value: Date | string | null;
@@ -9,7 +10,7 @@ export interface DateCellProps {
   alignment?: TextAlignment;
 }
 
-function formatDate(value: Date | string | null, config?: DateColumnConfig): string {
+function formatDate(value: Date | string | null, config?: DateColumnConfig, locale = 'en-US'): string {
   if (!value) return '';
 
   const date = typeof value === 'string' ? new Date(value) : value;
@@ -18,7 +19,7 @@ function formatDate(value: Date | string | null, config?: DateColumnConfig): str
   const includeTime = config?.includeTime ?? false;
 
   if (includeTime) {
-    return date.toLocaleString('en-US', {
+    return date.toLocaleString(locale, {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -27,7 +28,7 @@ function formatDate(value: Date | string | null, config?: DateColumnConfig): str
     });
   }
 
-  return date.toLocaleDateString('en-US', {
+  return date.toLocaleDateString(locale, {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -50,6 +51,7 @@ function toInputValue(value: Date | string | null, includeTime?: boolean): strin
 }
 
 export function DateCell({ value, onChange, config, readOnly, alignment = 'left' }: DateCellProps) {
+  const { locale } = useLabels();
   const [isEditing, setIsEditing] = useState(false);
   const includeTime = config?.includeTime ?? false;
   const [editValue, setEditValue] = useState(toInputValue(value, includeTime));
@@ -131,7 +133,7 @@ export function DateCell({ value, onChange, config, readOnly, alignment = 'left'
         textAlign: alignment,
       }}
     >
-      {formatDate(value, config)}
+      {formatDate(value, config, locale)}
     </div>
   );
 }

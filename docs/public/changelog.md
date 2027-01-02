@@ -2,7 +2,7 @@
 title: Changelog
 description: User-facing release notes for the Data Table packages, newest first
 order: 6
-summary: Release notes per package for Data Table, from the first release to the current versions of the React package (0.12.0), core (0.3.2) and the adapters.
+summary: Release notes per package for Data Table, from the first release to the current versions of the React package (0.14.0), core (0.3.2) and the adapters.
 type: documentation
 tags: [data-table, changelog, releases]
 projects: [data-table]
@@ -14,9 +14,15 @@ Dates are the dates of the release tags. The full history, including the reposit
 
 ## Current versions
 
-core 0.3.2, react 0.12.0, adapter-memory 0.2.1, adapter-prisma 0.2.3, adapter-d1 0.2.2, adapter-shared 0.2.3, file-adapter-storage-brain 0.2.0. Core, adapter-shared, adapter-d1 and adapter-memory had patch releases with no code change.
+core 0.3.2, react 0.14.0, adapter-memory 0.2.1, adapter-prisma 0.2.3, adapter-d1 0.2.2, adapter-shared 0.2.3, file-adapter-storage-brain 0.2.0. Core, adapter-shared, adapter-d1 and adapter-memory had patch releases with no code change.
 
 ## `@marlinjai/data-table-react`
+
+**0.14.0** (2027-01-02). Other languages: `labels` and `locale` on `DataTableProvider`, German as `labelsDe`, `DataTableLabelsProvider` and `useLabels`, and `weekStartsOn` on `CalendarView`. See [Languages](/data-table/guides/languages).
+
+**0.13.1** (2026-12-31). The view tabs use Lucide icons too, and no icon is squeezed in a narrow button.
+
+**0.13.0** (2026-12-31). Every icon of the interface comes from `lucide-react`, a new dependency.
 
 **0.12.0** (2026-11-02). A row of `TableView` redraws only when its own record, children, selection, keyboard highlight, drag state or the shared column data change. Changing one of 267 rows draws its 20 cells instead of 5,340. To profit, hand in the same object for an unchanged row and stable functions for `getSubItemSummary` and the select option and file callbacks.
 

@@ -2,6 +2,7 @@ import { useState, useCallback, useRef } from 'react';
 import { ExternalLink, FileAudio, FileImage, FileSpreadsheet, FileText, FileVideo, Paperclip, Trash2, Upload } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import type { FileColumnConfig, FileReference, TextAlignment } from '@marlinjai/data-table-core';
+import { useLabels } from '../../labels';
 
 export interface FileCellProps {
   value: FileReference[] | null;
@@ -35,11 +36,13 @@ function getFileIcon(mimeType: string, size = 16): React.ReactNode {
 }
 
 // Format file size
-function formatFileSize(bytes?: number): string {
+function formatFileSize(bytes?: number, locale?: string): string {
   if (!bytes) return '';
   if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  const oneDecimal = (n: number) =>
+    locale ? n.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : n.toFixed(1);
+  if (bytes < 1024 * 1024) return `${oneDecimal(bytes / 1024)} KB`;
+  return `${oneDecimal(bytes / (1024 * 1024))} MB`;
 }
 
 export function FileCell({
@@ -51,6 +54,7 @@ export function FileCell({
   onUpload,
   onDelete,
 }: FileCellProps) {
+  const { labels, locale } = useLabels();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [cellError, setCellError] = useState<string | null>(null);
@@ -88,14 +92,14 @@ export function FileCell({
       // Validate file type if config specifies allowed types
       if (config?.allowedTypes?.length) {
         if (!config.allowedTypes.includes(selectedFile.type)) {
-          setCellError(`File type ${selectedFile.type} is not allowed.`);
+          setCellError(labels.fileTypeNotAllowed(selectedFile.type));
           return;
         }
       }
 
       // Validate file size
       if (config?.maxSizeBytes && selectedFile.size > config.maxSizeBytes) {
-        setCellError(`File is too large. Max ${formatFileSize(config.maxSizeBytes)}.`);
+        setCellError(labels.fileTooLarge(formatFileSize(config.maxSizeBytes, locale)));
         return;
       }
 
@@ -109,7 +113,7 @@ export function FileCell({
         onChange(newFiles);
       } catch (error) {
         console.error('Upload failed:', error);
-        setCellError('Upload failed. Please try again.');
+        setCellError(labels.uploadFailed);
       } finally {
         setIsUploading(false);
         setUploadProgress(0);
@@ -119,7 +123,7 @@ export function FileCell({
         }
       }
     },
-    [files, onChange, onUpload, config]
+    [files, onChange, onUpload, config, labels, locale]
   );
 
   const handleDeleteFile = useCallback(
@@ -132,10 +136,10 @@ export function FileCell({
         onChange(newFiles);
       } catch (error) {
         console.error('Delete failed:', error);
-        setCellError('Delete failed. Please try again.');
+        setCellError(labels.deleteFailed);
       }
     },
-    [files, onChange, onDelete]
+    [files, onChange, onDelete, labels]
   );
 
   const handleDragOver = useCallback((e: React.DragEvent) => {
@@ -247,7 +251,7 @@ export function FileCell({
         ))
       ) : (
         <span style={{ color: 'var(--dt-text-secondary)', fontSize: '13px' }}>
-          {readOnly ? 'No files' : 'Add files...'}
+          {readOnly ? labels.noFiles : labels.addFiles}
         </span>
       )}
 
@@ -279,7 +283,7 @@ export function FileCell({
             color: 'var(--dt-accent, #3b82f6)',
           }}
         >
-          Uploading...
+          {labels.uploading}
         </div>
       )}
 
@@ -340,10 +344,10 @@ export function FileCell({
                   }}
                 >
                   <Upload size={20} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-                  <span>{isUploading ? 'Uploading...' : 'Click or drag to upload'}</span>
+                  <span>{isUploading ? labels.uploading : labels.clickOrDragToUpload}</span>
                   {config?.maxSizeBytes && (
                     <span style={{ fontSize: '11px', color: 'var(--dt-text-secondary)' }}>
-                      Max size: {formatFileSize(config.maxSizeBytes)}
+                      {labels.maxFileSize(formatFileSize(config.maxSizeBytes, locale))}
                     </span>
                   )}
                 </button>
@@ -409,7 +413,7 @@ export function FileCell({
                         {file.originalName}
                       </div>
                       <div style={{ fontSize: '11px', color: 'var(--dt-text-secondary)' }}>
-                        {formatFileSize(file.sizeBytes)}
+                        {formatFileSize(file.sizeBytes, locale)}
                       </div>
                     </div>
 
@@ -427,7 +431,7 @@ export function FileCell({
                           fontSize: '12px',
                           borderRadius: '4px',
                         }}
-                        title="Open"
+                        title={labels.open}
                         onClick={(e) => e.stopPropagation()}
                       >
                         <ExternalLink size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
@@ -449,7 +453,7 @@ export function FileCell({
                             fontSize: '12px',
                             borderRadius: '4px',
                           }}
-                          title="Delete"
+                          title={labels.delete}
                           onMouseEnter={(e) =>
                             (e.currentTarget.style.color = '#ef4444')
                           }
@@ -476,7 +480,7 @@ export function FileCell({
                   fontSize: '13px',
                 }}
               >
-                No files attached
+                {labels.noFilesAttached}
               </div>
             )}
 
@@ -500,7 +504,7 @@ export function FileCell({
                   cursor: 'pointer',
                 }}
               >
-                Close
+                {labels.close}
               </button>
             </div>
           </div>,

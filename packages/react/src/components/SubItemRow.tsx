@@ -2,6 +2,7 @@ import { useCallback, memo } from 'react';
 import { ChevronDown, ChevronRight, Plus } from 'lucide-react';
 import type { Column, Row, CellValue, SelectOption, FileReference } from '@marlinjai/data-table-core';
 import { CellRenderer } from './cells/CellRenderer';
+import { useLabels } from '../labels';
 
 export interface SubItemRowProps {
   row: Row;
@@ -72,6 +73,7 @@ export const SubItemRow = memo(function SubItemRow({
   showDelete = false,
   showAddProperty = false,
 }: SubItemRowProps) {
+  const { labels } = useLabels();
   const handleCellChange = useCallback(
     (columnId: string, value: CellValue) => {
       onCellChange?.(row.id, columnId, value);
@@ -198,7 +200,7 @@ export const SubItemRow = memo(function SubItemRow({
                       onMouseLeave={(e) =>
                         (e.currentTarget.style.backgroundColor = 'transparent')
                       }
-                      title={isExpanded ? 'Collapse' : 'Expand'}
+                      title={isExpanded ? labels.collapse : labels.expand}
                     >
                       {isExpanded ? (
                         <ChevronDown size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
@@ -235,8 +237,8 @@ export const SubItemRow = memo(function SubItemRow({
                         e.currentTarget.style.color = '#d1d5db';
                         e.currentTarget.style.backgroundColor = 'transparent';
                       }}
-                      title="Add sub-item"
-                      aria-label="Add sub-item"
+                      title={labels.addSubItem}
+                      aria-label={labels.addSubItem}
                     >
                       <Plus size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />
                     </button>
@@ -303,6 +305,7 @@ export const SubItemRow = memo(function SubItemRow({
           }}
         >
           <button
+            aria-label={labels.deleteRow}
             onClick={handleDeleteRow}
             style={{
               padding: '4px 8px',

@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { Calendar, ChartGantt, ChevronDown, LayoutGrid, List, SquareKanban, Table, type LucideIcon } from 'lucide-react';
 import type { View, ViewType } from '@marlinjai/data-table-core';
+import { useLabels } from '../../labels';
 
 export interface ViewSwitcherProps {
   views: View[];
@@ -26,15 +27,6 @@ function ViewIcon({ type, size = 14, color }: { type: ViewType; size?: number; c
   return <Icon size={size} strokeWidth={2} color={color} aria-hidden="true" style={{ flexShrink: 0, display: 'block' }} />;
 }
 
-const VIEW_TYPE_LABELS: Record<ViewType, string> = {
-  table: 'Table',
-  board: 'Board',
-  calendar: 'Calendar',
-  gallery: 'Gallery',
-  timeline: 'Timeline',
-  list: 'List',
-};
-
 /**
  * View types the add menu offers: the ones this package draws. `ViewType` also names
  * gallery, timeline and list, which have no component yet; a stored view of such a type
@@ -50,6 +42,7 @@ export function ViewSwitcher({
   onDeleteView,
   onRenameView,
 }: ViewSwitcherProps) {
+  const { labels } = useLabels();
   const [showAddMenu, setShowAddMenu] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [editingViewId, setEditingViewId] = useState<string | null>(null);
@@ -293,7 +286,7 @@ export function ViewSwitcher({
                     e.currentTarget.style.backgroundColor = 'transparent';
                   }}
                 >
-                  Rename
+                  {labels.renameView}
                 </button>
                 {views.length > 1 && (
                   <button
@@ -316,7 +309,7 @@ export function ViewSwitcher({
                       e.currentTarget.style.backgroundColor = 'transparent';
                     }}
                   >
-                    Delete
+                    {labels.delete}
                   </button>
                 )}
               </div>
@@ -329,7 +322,7 @@ export function ViewSwitcher({
       <div ref={addMenuRef} style={{ position: 'relative' }}>
         <button
           type="button"
-          aria-label="Add view"
+          aria-label={labels.addView}
           aria-expanded={showAddMenu}
           onClick={() => setShowAddMenu(!showAddMenu)}
           style={{
@@ -399,7 +392,7 @@ export function ViewSwitcher({
                 <span style={{ width: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <ViewIcon type={type} size={14} color="var(--dt-text-muted)" />
                 </span>
-                <span>{VIEW_TYPE_LABELS[type]}</span>
+                <span>{labels.viewTypes[type]}</span>
               </button>
             ))}
           </div>

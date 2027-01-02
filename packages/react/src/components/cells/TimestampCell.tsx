@@ -1,6 +1,7 @@
 import React from 'react';
 import { CalendarPlus, Pencil } from 'lucide-react';
 import type { Column, CreatedTimeColumnConfig, LastEditedTimeColumnConfig, TextAlignment } from '@marlinjai/data-table-core';
+import { useLabels } from '../../labels';
 
 export interface TimestampCellProps {
   column: Column;
@@ -19,7 +20,8 @@ function alignmentToJustify(alignment: TextAlignment): 'flex-start' | 'center' |
 
 function formatTimestamp(
   value: Date | string | null | undefined,
-  config?: CreatedTimeColumnConfig | LastEditedTimeColumnConfig
+  config?: CreatedTimeColumnConfig | LastEditedTimeColumnConfig,
+  locale?: string
 ): string {
   if (value === null || value === undefined) {
     return '-';
@@ -33,7 +35,16 @@ function formatTimestamp(
 
   const includeTime = config?.includeTime ?? true;
 
-  // Simple date formatting
+  if (locale) {
+    return date.toLocaleString(locale, {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      ...(includeTime ? { hour: '2-digit', minute: '2-digit' } : {}),
+    });
+  }
+
+  // Without a locale: an ISO date, the same everywhere
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
@@ -49,8 +60,9 @@ function formatTimestamp(
 }
 
 export function TimestampCell({ column, value, alignment = 'left' }: TimestampCellProps) {
+  const { labels, locale } = useLabels();
   const config = column.config as CreatedTimeColumnConfig | LastEditedTimeColumnConfig | undefined;
-  const formattedValue = formatTimestamp(value, config);
+  const formattedValue = formatTimestamp(value, config, locale);
   const isCreatedTime = column.type === 'created_time';
 
   return (
@@ -65,7 +77,7 @@ export function TimestampCell({ column, value, alignment = 'left' }: TimestampCe
         justifyContent: alignmentToJustify(alignment),
         gap: '6px',
       }}
-      title={`${isCreatedTime ? 'Created' : 'Last edited'}: ${formattedValue}`}
+      title={isCreatedTime ? labels.created(formattedValue) : labels.lastEdited(formattedValue)}
     >
       <span
         style={{

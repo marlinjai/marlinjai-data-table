@@ -48,7 +48,7 @@ projects: [data-table]
 
 | Package | Version | What it is for |
 |---------|---------|----------------|
-| `@marlinjai/data-table-react` | 0.12.0 | React components (`TableView`, `BoardView`, `CalendarView`) and hooks (`useTable`, `useRows`, ...) |
+| `@marlinjai/data-table-react` | 0.14.0 | React components (`TableView`, `BoardView`, `CalendarView`) and hooks (`useTable`, `useRows`, ...) |
 | `@marlinjai/data-table-core` | 0.3.2 | Types, the `DatabaseAdapter` interface, the formula and rollup engines |
 | `@marlinjai/data-table-adapter-memory` | 0.2.1 | In-memory storage for demos and tests |
 | `@marlinjai/data-table-adapter-prisma` | 0.2.3 | PostgreSQL through Prisma, one real SQL table per data table |

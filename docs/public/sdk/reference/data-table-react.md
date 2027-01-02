@@ -158,17 +158,18 @@ React components and hooks: DataTableProvider, the table, board and calendar vie
 
 #### Properties
 
-| Property | Type |
-| ------ | ------ |
-| <a id="property-classname-1"></a> `className?` | `string` |
-| <a id="property-columns-3"></a> `columns` | [`Column`](/data-table/sdk/reference/data-table-core#column)[] |
-| <a id="property-config-1"></a> `config` | [`CalendarViewConfig`](/data-table/sdk/reference/data-table-core#calendarviewconfig) |
-| <a id="property-isloading-1"></a> `isLoading?` | `boolean` |
-| <a id="property-ondatechange"></a> `onDateChange?` | (`date`) => `void` |
-| <a id="property-ondayclick-1"></a> `onDayClick?` | (`date`, `events`) => `void` |
-| <a id="property-onrowclick"></a> `onRowClick?` | (`row`) => `void` |
-| <a id="property-rows-2"></a> `rows` | [`Row`](/data-table/sdk/reference/data-table-core#row)[] |
-| <a id="property-style-1"></a> `style?` | `CSSProperties` |
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| <a id="property-classname-1"></a> `className?` | `string` | - |
+| <a id="property-columns-3"></a> `columns` | [`Column`](/data-table/sdk/reference/data-table-core#column)[] | - |
+| <a id="property-config-1"></a> `config` | [`CalendarViewConfig`](/data-table/sdk/reference/data-table-core#calendarviewconfig) | - |
+| <a id="property-isloading-1"></a> `isLoading?` | `boolean` | - |
+| <a id="property-ondatechange"></a> `onDateChange?` | (`date`) => `void` | - |
+| <a id="property-ondayclick-1"></a> `onDayClick?` | (`date`, `events`) => `void` | - |
+| <a id="property-onrowclick"></a> `onRowClick?` | (`row`) => `void` | - |
+| <a id="property-rows-2"></a> `rows` | [`Row`](/data-table/sdk/reference/data-table-core#row)[] | - |
+| <a id="property-style-1"></a> `style?` | `CSSProperties` | - |
+| <a id="property-weekstartson"></a> `weekStartsOn?` | `0` \| `1` | The first day of a week: 0 for Sunday (the default), 1 for Monday. |
 
 ***
 
@@ -245,7 +246,6 @@ React components and hooks: DataTableProvider, the table, board and calendar vie
 #### Extended by
 
 - [`DataTableProviderProps`](#datatableproviderprops)
-- [`DataTableContextValue`](#datatablecontextvalue)
 
 #### Properties
 
@@ -255,6 +255,8 @@ React components and hooks: DataTableProvider, the table, board and calendar vie
 | <a id="property-dbadapter"></a> `dbAdapter?` | [`DatabaseAdapter`](/data-table/sdk/reference/data-table-core#databaseadapter) | Database adapter for storing table data. Optional when using initialData + actions (Pattern C). |
 | <a id="property-fileadapter"></a> `fileAdapter?` | [`FileStorageAdapter`](/data-table/sdk/reference/data-table-core#filestorageadapter) | File storage adapter for file columns (optional) |
 | <a id="property-initialdata"></a> `initialData?` | [`InitialTableData`](#initialtabledata) | Pre-fetched data from server components. When provided, hooks skip their initial client-side fetch. |
+| <a id="property-labels"></a> `labels?` | [`DataTableLabelOverrides`](#datatablelabeloverrides) | The texts of the components: `labelsDe` for German, or any texts of your own. What is left out stays English. Keep the object stable between renders. |
+| <a id="property-locale"></a> `locale?` | `string` | The locale dates and numbers are written in, for example `de-DE`. |
 | <a id="property-workspaceid"></a> `workspaceId` | `string` | Workspace ID for multi-tenant isolation |
 
 ***
@@ -263,17 +265,29 @@ React components and hooks: DataTableProvider, the table, board and calendar vie
 
 #### Extends
 
-- [`DataTableConfig`](#datatableconfig)
+- `Omit`\<[`DataTableConfig`](#datatableconfig), `"labels"` \| `"locale"`\>
 
 #### Properties
 
 | Property | Type | Description | Overrides | Inherited from |
 | ------ | ------ | ------ | ------ | ------ |
-| <a id="property-actions-1"></a> `actions?` | [`DataTableActions`](#datatableactions) | Server action callbacks for mutations. When provided, hooks call these instead of dbAdapter methods. | - | [`DataTableConfig`](#datatableconfig).[`actions`](#property-actions) |
-| <a id="property-dbadapter-1"></a> `dbAdapter?` | [`DatabaseAdapter`](/data-table/sdk/reference/data-table-core#databaseadapter) | Database adapter for storing table data. Optional when using initialData + actions (Pattern C). | - | [`DataTableConfig`](#datatableconfig).[`dbAdapter`](#property-dbadapter) |
-| <a id="property-fileadapter-1"></a> `fileAdapter` | [`FileStorageAdapter`](/data-table/sdk/reference/data-table-core#filestorageadapter) | File storage adapter for file columns (optional) | [`DataTableConfig`](#datatableconfig).[`fileAdapter`](#property-fileadapter) | - |
-| <a id="property-initialdata-1"></a> `initialData?` | [`InitialTableData`](#initialtabledata) | Pre-fetched data from server components. When provided, hooks skip their initial client-side fetch. | - | [`DataTableConfig`](#datatableconfig).[`initialData`](#property-initialdata) |
-| <a id="property-workspaceid-1"></a> `workspaceId` | `string` | Workspace ID for multi-tenant isolation | - | [`DataTableConfig`](#datatableconfig).[`workspaceId`](#property-workspaceid) |
+| <a id="property-actions-1"></a> `actions?` | [`DataTableActions`](#datatableactions) | Server action callbacks for mutations. When provided, hooks call these instead of dbAdapter methods. | - | [`DataTableProviderProps`](#datatableproviderprops).[`actions`](#property-actions-2) |
+| <a id="property-dbadapter-1"></a> `dbAdapter?` | [`DatabaseAdapter`](/data-table/sdk/reference/data-table-core#databaseadapter) | Database adapter for storing table data. Optional when using initialData + actions (Pattern C). | - | [`DataTableProviderProps`](#datatableproviderprops).[`dbAdapter`](#property-dbadapter-2) |
+| <a id="property-fileadapter-1"></a> `fileAdapter` | [`FileStorageAdapter`](/data-table/sdk/reference/data-table-core#filestorageadapter) | File storage adapter for file columns (optional) | [`DataTableProviderProps`](#datatableproviderprops).[`fileAdapter`](#property-fileadapter-2) | - |
+| <a id="property-initialdata-1"></a> `initialData?` | [`InitialTableData`](#initialtabledata) | Pre-fetched data from server components. When provided, hooks skip their initial client-side fetch. | - | [`DataTableProviderProps`](#datatableproviderprops).[`initialData`](#property-initialdata-2) |
+| <a id="property-workspaceid-1"></a> `workspaceId` | `string` | Workspace ID for multi-tenant isolation | - | [`DataTableProviderProps`](#datatableproviderprops).[`workspaceId`](#property-workspaceid-2) |
+
+***
+
+### DataTableLabelsProviderProps
+
+#### Properties
+
+| Property | Type |
+| ------ | ------ |
+| <a id="property-children"></a> `children` | `ReactNode` |
+| <a id="property-labels-1"></a> `labels?` | [`DataTableLabelOverrides`](#datatablelabeloverrides) |
+| <a id="property-locale-1"></a> `locale?` | `string` |
 
 ***
 
@@ -288,10 +302,12 @@ React components and hooks: DataTableProvider, the table, board and calendar vie
 | Property | Type | Description | Inherited from |
 | ------ | ------ | ------ | ------ |
 | <a id="property-actions-2"></a> `actions?` | [`DataTableActions`](#datatableactions) | Server action callbacks for mutations. When provided, hooks call these instead of dbAdapter methods. | [`DataTableConfig`](#datatableconfig).[`actions`](#property-actions) |
-| <a id="property-children"></a> `children` | `ReactNode` | - | - |
+| <a id="property-children-1"></a> `children` | `ReactNode` | - | - |
 | <a id="property-dbadapter-2"></a> `dbAdapter?` | [`DatabaseAdapter`](/data-table/sdk/reference/data-table-core#databaseadapter) | Database adapter for storing table data. Optional when using initialData + actions (Pattern C). | [`DataTableConfig`](#datatableconfig).[`dbAdapter`](#property-dbadapter) |
 | <a id="property-fileadapter-2"></a> `fileAdapter?` | [`FileStorageAdapter`](/data-table/sdk/reference/data-table-core#filestorageadapter) | File storage adapter for file columns (optional) | [`DataTableConfig`](#datatableconfig).[`fileAdapter`](#property-fileadapter) |
 | <a id="property-initialdata-2"></a> `initialData?` | [`InitialTableData`](#initialtabledata) | Pre-fetched data from server components. When provided, hooks skip their initial client-side fetch. | [`DataTableConfig`](#datatableconfig).[`initialData`](#property-initialdata) |
+| <a id="property-labels-2"></a> `labels?` | [`DataTableLabelOverrides`](#datatablelabeloverrides) | The texts of the components: `labelsDe` for German, or any texts of your own. What is left out stays English. Keep the object stable between renders. | [`DataTableConfig`](#datatableconfig).[`labels`](#property-labels) |
+| <a id="property-locale-2"></a> `locale?` | `string` | The locale dates and numbers are written in, for example `de-DE`. | [`DataTableConfig`](#datatableconfig).[`locale`](#property-locale) |
 | <a id="property-workspaceid-2"></a> `workspaceId` | `string` | Workspace ID for multi-tenant isolation | [`DataTableConfig`](#datatableconfig).[`workspaceId`](#property-workspaceid) |
 
 ***
@@ -407,6 +423,186 @@ One row of a tree laid out for rendering.
 | `rows.total` | `number` |
 | <a id="property-selectoptions-5"></a> `selectOptions?` | `Record`\<`string`, [`SelectOption`](/data-table/sdk/reference/data-table-core#selectoption)[]\> |
 | <a id="property-views"></a> `views?` | [`View`](/data-table/sdk/reference/data-table-core#view)[] |
+
+***
+
+### LabelsContextValue
+
+#### Properties
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| <a id="property-labels-3"></a> `labels` | `object` | - |
+| `labels.add` | `string` | - |
+| `labels.addCard` | `string` | - |
+| `labels.addColumn` | `string` | - |
+| `labels.addFiles` | `string` | - |
+| `labels.addFilter` | `string` | - |
+| `labels.addLink` | `string` | - |
+| `labels.addSubItem` | `string` | - |
+| `labels.addUrl` | `string` | - |
+| `labels.addView` | `string` | - |
+| `labels.alignCenter` | `string` | - |
+| `labels.alignLeft` | `string` | - |
+| `labels.alignRight` | `string` | - |
+| `labels.boardNoColumn` | `string` | - |
+| `labels.boardNoColumnHint` | `string` | - |
+| `labels.boardNoGroups` | (`column`) => `string` | - |
+| `labels.boardWrongColumn` | `string` | - |
+| `labels.boardWrongColumnHint` | (`column`, `type`) => `string` | `type` is the column type's key; its name is in `columnTypes`. |
+| `labels.calculate` | `string` | - |
+| `labels.calculations` | `object` | - |
+| `labels.calculations.average` | `string` | - |
+| `labels.calculations.checked` | `string` | - |
+| `labels.calculations.count` | `string` | - |
+| `labels.calculations.count_empty` | `string` | - |
+| `labels.calculations.count_not_empty` | `string` | - |
+| `labels.calculations.count_unique` | `string` | - |
+| `labels.calculations.count_values` | `string` | - |
+| `labels.calculations.date_range` | `string` | - |
+| `labels.calculations.earliest_date` | `string` | - |
+| `labels.calculations.latest_date` | `string` | - |
+| `labels.calculations.max` | `string` | - |
+| `labels.calculations.median` | `string` | - |
+| `labels.calculations.min` | `string` | - |
+| `labels.calculations.none` | `string` | - |
+| `labels.calculations.percent_checked` | `string` | - |
+| `labels.calculations.percent_empty` | `string` | - |
+| `labels.calculations.percent_not_empty` | `string` | - |
+| `labels.calculations.percent_unchecked` | `string` | - |
+| `labels.calculations.range` | `string` | - |
+| `labels.calculations.sum` | `string` | - |
+| `labels.calculations.unchecked` | `string` | - |
+| `labels.calendarNoColumn` | `string` | - |
+| `labels.calendarNoColumnHint` | `string` | - |
+| `labels.cancel` | `string` | - |
+| `labels.cards` | (`count`) => `string` | - |
+| `labels.clearFilters` | `string` | - |
+| `labels.clearSearch` | `string` | - |
+| `labels.clearSelection` | `string` | - |
+| `labels.clickOrDragToUpload` | `string` | - |
+| `labels.close` | `string` | - |
+| `labels.collapse` | `string` | - |
+| `labels.collapseAll` | `string` | - |
+| `labels.collapseColumn` | `string` | - |
+| `labels.collapseSubItems` | `string` | - |
+| `labels.colors` | `object` | - |
+| `labels.colors.blue` | `string` | - |
+| `labels.colors.brown` | `string` | - |
+| `labels.colors.gray` | `string` | - |
+| `labels.colors.green` | `string` | - |
+| `labels.colors.orange` | `string` | - |
+| `labels.colors.pink` | `string` | - |
+| `labels.colors.purple` | `string` | - |
+| `labels.colors.red` | `string` | - |
+| `labels.colors.yellow` | `string` | - |
+| `labels.columnMenu` | `string` | - |
+| `labels.columnName` | `string` | - |
+| `labels.columnTypes` | `object` | - |
+| `labels.columnTypes.boolean` | `string` | - |
+| `labels.columnTypes.created_time` | `string` | - |
+| `labels.columnTypes.date` | `string` | - |
+| `labels.columnTypes.file` | `string` | - |
+| `labels.columnTypes.formula` | `string` | - |
+| `labels.columnTypes.last_edited_time` | `string` | - |
+| `labels.columnTypes.multi_select` | `string` | - |
+| `labels.columnTypes.number` | `string` | - |
+| `labels.columnTypes.relation` | `string` | - |
+| `labels.columnTypes.rollup` | `string` | - |
+| `labels.columnTypes.select` | `string` | - |
+| `labels.columnTypes.text` | `string` | - |
+| `labels.columnTypes.url` | `string` | - |
+| `labels.create` | `string` | - |
+| `labels.created` | (`when`) => `string` | - |
+| `labels.createOption` | (`name`) => `string` | - |
+| `labels.creating` | `string` | - |
+| `labels.days` | (`count`) => `string` | - |
+| `labels.delete` | `string` | - |
+| `labels.deleteFailed` | `string` | - |
+| `labels.deleteRow` | `string` | - |
+| `labels.done` | `string` | - |
+| `labels.dragColumn` | `string` | - |
+| `labels.dragRow` | `string` | - |
+| `labels.dropHere` | `string` | - |
+| `labels.emptyGroup` | `string` | - |
+| `labels.events` | (`count`) => `string` | - |
+| `labels.expand` | `string` | - |
+| `labels.expandAll` | `string` | - |
+| `labels.expandColumn` | `string` | - |
+| `labels.expandSubItems` | `string` | - |
+| `labels.fileTooLarge` | (`size`) => `string` | - |
+| `labels.fileTypeNotAllowed` | (`type`) => `string` | - |
+| `labels.filterOperators` | `object` | - |
+| `labels.filterOperators.after` | `string` | - |
+| `labels.filterOperators.before` | `string` | - |
+| `labels.filterOperators.contains` | `string` | - |
+| `labels.filterOperators.equals` | `string` | - |
+| `labels.filterOperators.is` | `string` | - |
+| `labels.filterOperators.isEmpty` | `string` | - |
+| `labels.filterOperators.isNot` | `string` | - |
+| `labels.filterOperators.isNotEmpty` | `string` | - |
+| `labels.filterOperators.notEquals` | `string` | - |
+| `labels.filterValue` | `string` | - |
+| `labels.hideColumn` | `string` | - |
+| `labels.lastEdited` | (`when`) => `string` | - |
+| `labels.loading` | `string` | - |
+| `labels.loadMore` | `string` | - |
+| `labels.maxFileSize` | (`size`) => `string` | - |
+| `labels.moreEvents` | (`count`) => `string` | - |
+| `labels.newProperty` | `string` | - |
+| `labels.newRow` | `string` | - |
+| `labels.next` | `string` | - |
+| `labels.no` | `string` | - |
+| `labels.noData` | `string` | - |
+| `labels.noFiles` | `string` | - |
+| `labels.noFilesAttached` | `string` | - |
+| `labels.noItems` | `string` | - |
+| `labels.noLinks` | `string` | - |
+| `labels.noMatchingRows` | `string` | - |
+| `labels.noRowsAvailable` | `string` | - |
+| `labels.noStatus` | `string` | - |
+| `labels.open` | `string` | - |
+| `labels.openRow` | `string` | - |
+| `labels.optionColors` | `string` | - |
+| `labels.optionMenu` | `string` | - |
+| `labels.previous` | `string` | - |
+| `labels.propertyName` | `string` | - |
+| `labels.removeFilter` | `string` | - |
+| `labels.removeRelation` | `string` | - |
+| `labels.removeTag` | `string` | - |
+| `labels.renameView` | `string` | - |
+| `labels.resizeColumn` | (`column`) => `string` | - |
+| `labels.results` | (`count`) => `string` | - |
+| `labels.rowsFailed` | `string` | - |
+| `labels.search` | `string` | - |
+| `labels.searchOrCreateOption` | `string` | - |
+| `labels.searchRows` | `string` | - |
+| `labels.searchShortcut` | (`isMac`) => `string` | - |
+| `labels.selectColumn` | `string` | - |
+| `labels.selectedCount` | (`count`) => `string` | - |
+| `labels.selectedDate` | (`date`) => `string` | - |
+| `labels.selectPlaceholder` | `string` | - |
+| `labels.sort` | `string` | - |
+| `labels.sortAlphabetical` | `string` | - |
+| `labels.sortByDate` | `string` | - |
+| `labels.sortManual` | `string` | - |
+| `labels.today` | `string` | - |
+| `labels.unknown` | `string` | - |
+| `labels.untitled` | `string` | - |
+| `labels.untitledRow` | (`id`) => `string` | - |
+| `labels.updated` | (`when`) => `string` | - |
+| `labels.uploadFailed` | `string` | - |
+| `labels.uploading` | `string` | - |
+| `labels.urlPlaceholder` | `string` | - |
+| `labels.viewTypes` | `object` | - |
+| `labels.viewTypes.board` | `string` | - |
+| `labels.viewTypes.calendar` | `string` | - |
+| `labels.viewTypes.gallery` | `string` | - |
+| `labels.viewTypes.list` | `string` | - |
+| `labels.viewTypes.table` | `string` | - |
+| `labels.viewTypes.timeline` | `string` | - |
+| `labels.yes` | `string` | - |
+| <a id="property-locale-3"></a> `locale` | `string` \| `undefined` | The locale dates and numbers are written in; undefined when the consumer named none. |
 
 ***
 
@@ -648,7 +844,7 @@ Rows arranged by their `parentRowId`: the rows at the top level and each parent'
 | <a id="property-onuploadfile-4"></a> `onUploadFile?` | (`rowId`, `columnId`, `file`) => `Promise`\<[`FileReference`](/data-table/sdk/reference/data-table-core#filereference)\> | - |
 | <a id="property-readonly-11"></a> `readOnly?` | `boolean` | - |
 | <a id="property-reordersubitems"></a> `reorderSubItems?` | `boolean` | Let sub-items be put in order under their parent: by dropping them between two others, or with Alt+Arrow up and down on the focused row. The order is the caller's to keep, through `onMoveRows` and the order of `rows`. While the table is sorted by a column that sort decides and this is off. |
-| <a id="property-rowgriplabel"></a> `rowGripLabel?` | `string` | Tooltip and accessible name of a row's grip. |
+| <a id="property-rowgriplabel"></a> `rowGripLabel?` | `string` | Tooltip and accessible name of a row's grip. Defaults to the label `dragRow`. |
 | <a id="property-rows-7"></a> `rows` | [`Row`](/data-table/sdk/reference/data-table-core#row)[] | - |
 | <a id="property-selectedrows"></a> `selectedRows?` | `Set`\<`string`\> | - |
 | <a id="property-selectoptions-8"></a> `selectOptions?` | `Map`\<`string`, [`SelectOption`](/data-table/sdk/reference/data-table-core#selectoption)[]\> | - |
@@ -966,6 +1162,26 @@ type BoardColumnSortOrder = "manual" | "alphabetical" | "date";
 
 ***
 
+### DataTableLabelOverrides
+
+```ts
+type DataTableLabelOverrides = { [K in keyof DataTableLabels]?: DataTableLabels[K] extends string | ((args: never[]) => string) ? DataTableLabels[K] : Partial<DataTableLabels[K]> };
+```
+
+Labels to replace: any text, and inside a group (`columnTypes`, for example) any entry of it.
+
+***
+
+### DataTableLabels
+
+```ts
+type DataTableLabels = typeof labelsEn;
+```
+
+Every text the package shows. Texts with a number or a name in them are functions.
+
+***
+
 ### DropPosition
 
 ```ts
@@ -981,6 +1197,202 @@ const EMPTY_GROUP_KEY: "__empty__" = '__empty__';
 ```
 
 The key of the group that holds rows without a value in the grouped column.
+
+***
+
+### labelsDe
+
+```ts
+const labelsDe: DataTableLabels;
+```
+
+Every text the package shows, in German. Pair it with `locale="de-DE"` for dates and numbers.
+
+***
+
+### labelsEn
+
+```ts
+const labelsEn: object;
+```
+
+Every text the package shows, in English. This is the default, and its shape
+is the contract for every other language: a translation with a missing text
+does not compile.
+
+#### Type Declaration
+
+| Name | Type | Default value | Description |
+| ------ | ------ | ------ | ------ |
+| <a id="property-add"></a> `add` | `string` | `'Add'` | - |
+| <a id="property-addcard"></a> `addCard` | `string` | `'Add card'` | - |
+| <a id="property-addcolumn-2"></a> `addColumn` | `string` | `'Add column'` | - |
+| <a id="property-addfiles"></a> `addFiles` | `string` | `'Add files...'` | - |
+| <a id="property-addfilter-2"></a> `addFilter` | `string` | `'Add filter'` | - |
+| <a id="property-addlink"></a> `addLink` | `string` | `'Add link...'` | - |
+| <a id="property-addsubitem"></a> `addSubItem` | `string` | `'Add sub-item'` | - |
+| <a id="property-addurl"></a> `addUrl` | `string` | `'Add URL...'` | - |
+| <a id="property-addview"></a> `addView` | `string` | `'Add view'` | - |
+| <a id="property-aligncenter"></a> `alignCenter` | `string` | `'Align center'` | - |
+| <a id="property-alignleft"></a> `alignLeft` | `string` | `'Align left'` | - |
+| <a id="property-alignright"></a> `alignRight` | `string` | `'Align right'` | - |
+| <a id="property-boardnocolumn"></a> `boardNoColumn` | `string` | `'No valid grouping column configured'` | - |
+| <a id="property-boardnocolumnhint"></a> `boardNoColumnHint` | `string` | `'Select a select or multi-select column to group by in the view settings.'` | - |
+| <a id="property-boardnogroups"></a> `boardNoGroups()` | (`column`) => `string` | - | - |
+| <a id="property-boardwrongcolumn"></a> `boardWrongColumn` | `string` | `'Invalid grouping column type'` | - |
+| <a id="property-boardwrongcolumnhint"></a> `boardWrongColumnHint()` | (`column`, `type`) => `string` | - | `type` is the column type's key; its name is in `columnTypes`. |
+| <a id="property-calculate"></a> `calculate` | `string` | `'Calculate'` | - |
+| <a id="property-calculations"></a> `calculations` | `object` | - | - |
+| `calculations.average` | `string` | `'Average'` | - |
+| `calculations.checked` | `string` | `'Checked'` | - |
+| `calculations.count` | `string` | `'Count all'` | - |
+| `calculations.count_empty` | `string` | `'Count empty'` | - |
+| `calculations.count_not_empty` | `string` | `'Count not empty'` | - |
+| `calculations.count_unique` | `string` | `'Count unique'` | - |
+| `calculations.count_values` | `string` | `'Count values'` | - |
+| `calculations.date_range` | `string` | `'Date range'` | - |
+| `calculations.earliest_date` | `string` | `'Earliest'` | - |
+| `calculations.latest_date` | `string` | `'Latest'` | - |
+| `calculations.max` | `string` | `'Max'` | - |
+| `calculations.median` | `string` | `'Median'` | - |
+| `calculations.min` | `string` | `'Min'` | - |
+| `calculations.none` | `string` | `'None'` | - |
+| `calculations.percent_checked` | `string` | `'Percent checked'` | - |
+| `calculations.percent_empty` | `string` | `'Percent empty'` | - |
+| `calculations.percent_not_empty` | `string` | `'Percent not empty'` | - |
+| `calculations.percent_unchecked` | `string` | `'Percent unchecked'` | - |
+| `calculations.range` | `string` | `'Range'` | - |
+| `calculations.sum` | `string` | `'Sum'` | - |
+| `calculations.unchecked` | `string` | `'Unchecked'` | - |
+| <a id="property-calendarnocolumn"></a> `calendarNoColumn` | `string` | `'No date column configured'` | - |
+| <a id="property-calendarnocolumnhint"></a> `calendarNoColumnHint` | `string` | `'Please configure a date column in the calendar view settings.'` | - |
+| <a id="property-cancel"></a> `cancel` | `string` | `'Cancel'` | - |
+| <a id="property-cards"></a> `cards()` | (`count`) => `string` | - | - |
+| <a id="property-clearfilters-2"></a> `clearFilters` | `string` | `'Clear all'` | - |
+| <a id="property-clearsearch"></a> `clearSearch` | `string` | `'Clear search (Esc)'` | - |
+| <a id="property-clearselection"></a> `clearSelection` | `string` | `'Clear selection'` | - |
+| <a id="property-clickordragtoupload"></a> `clickOrDragToUpload` | `string` | `'Click or drag to upload'` | - |
+| <a id="property-close"></a> `close` | `string` | `'Close'` | - |
+| <a id="property-collapse"></a> `collapse` | `string` | `'Collapse'` | - |
+| <a id="property-collapseall"></a> `collapseAll` | `string` | `'Collapse all'` | - |
+| <a id="property-collapsecolumn"></a> `collapseColumn` | `string` | `'Collapse column'` | - |
+| <a id="property-collapsesubitems"></a> `collapseSubItems` | `string` | `'Collapse sub-items'` | - |
+| <a id="property-colors"></a> `colors` | `object` | - | - |
+| `colors.blue` | `string` | `'Blue'` | - |
+| `colors.brown` | `string` | `'Brown'` | - |
+| `colors.gray` | `string` | `'Gray'` | - |
+| `colors.green` | `string` | `'Green'` | - |
+| `colors.orange` | `string` | `'Orange'` | - |
+| `colors.pink` | `string` | `'Pink'` | - |
+| `colors.purple` | `string` | `'Purple'` | - |
+| `colors.red` | `string` | `'Red'` | - |
+| `colors.yellow` | `string` | `'Yellow'` | - |
+| <a id="property-columnmenu"></a> `columnMenu` | `string` | `'Column menu'` | - |
+| <a id="property-columnname"></a> `columnName` | `string` | `'Column name...'` | - |
+| <a id="property-columntypes"></a> `columnTypes` | `object` | - | - |
+| `columnTypes.boolean` | `string` | `'Checkbox'` | - |
+| `columnTypes.created_time` | `string` | `'Created time'` | - |
+| `columnTypes.date` | `string` | `'Date'` | - |
+| `columnTypes.file` | `string` | `'Files & media'` | - |
+| `columnTypes.formula` | `string` | `'Formula'` | - |
+| `columnTypes.last_edited_time` | `string` | `'Last edited time'` | - |
+| `columnTypes.multi_select` | `string` | `'Multi-select'` | - |
+| `columnTypes.number` | `string` | `'Number'` | - |
+| `columnTypes.relation` | `string` | `'Relation'` | - |
+| `columnTypes.rollup` | `string` | `'Rollup'` | - |
+| `columnTypes.select` | `string` | `'Select'` | - |
+| `columnTypes.text` | `string` | `'Text'` | - |
+| `columnTypes.url` | `string` | `'URL'` | - |
+| <a id="property-create"></a> `create` | `string` | `'Create'` | - |
+| <a id="property-created"></a> `created()` | (`when`) => `string` | - | - |
+| <a id="property-createoption"></a> `createOption()` | (`name`) => `string` | - | - |
+| <a id="property-creating"></a> `creating` | `string` | `'Creating...'` | - |
+| <a id="property-days"></a> `days()` | (`count`) => `string` | - | - |
+| <a id="property-delete"></a> `delete` | `string` | `'Delete'` | - |
+| <a id="property-deletefailed"></a> `deleteFailed` | `string` | `'Delete failed. Please try again.'` | - |
+| <a id="property-deleterow-3"></a> `deleteRow` | `string` | `'Delete row'` | - |
+| <a id="property-done"></a> `done` | `string` | `'Done'` | - |
+| <a id="property-dragcolumn"></a> `dragColumn` | `string` | `'Drag to reorder'` | - |
+| <a id="property-dragrow"></a> `dragRow` | `string` | `'Drag to move'` | - |
+| <a id="property-drophere"></a> `dropHere` | `string` | `'Drop here'` | - |
+| <a id="property-emptygroup"></a> `emptyGroup` | `string` | `'(Empty)'` | - |
+| <a id="property-events-1"></a> `events()` | (`count`) => `string` | - | - |
+| <a id="property-expand"></a> `expand` | `string` | `'Expand'` | - |
+| <a id="property-expandall"></a> `expandAll` | `string` | `'Expand all'` | - |
+| <a id="property-expandcolumn"></a> `expandColumn` | `string` | `'Expand column'` | - |
+| <a id="property-expandsubitems"></a> `expandSubItems` | `string` | `'Expand sub-items'` | - |
+| <a id="property-filetoolarge"></a> `fileTooLarge()` | (`size`) => `string` | - | - |
+| <a id="property-filetypenotallowed"></a> `fileTypeNotAllowed()` | (`type`) => `string` | - | - |
+| <a id="property-filteroperators"></a> `filterOperators` | `object` | - | - |
+| `filterOperators.after` | `string` | `'after'` | - |
+| `filterOperators.before` | `string` | `'before'` | - |
+| `filterOperators.contains` | `string` | `'contains'` | - |
+| `filterOperators.equals` | `string` | `'equals'` | - |
+| `filterOperators.is` | `string` | `'is'` | - |
+| `filterOperators.isEmpty` | `string` | `'is empty'` | - |
+| `filterOperators.isNot` | `string` | `'is not'` | - |
+| `filterOperators.isNotEmpty` | `string` | `'is not empty'` | - |
+| `filterOperators.notEquals` | `string` | `'not equals'` | - |
+| <a id="property-filtervalue"></a> `filterValue` | `string` | `'Value'` | - |
+| <a id="property-hidecolumn"></a> `hideColumn` | `string` | `'Hide column'` | - |
+| <a id="property-lastedited"></a> `lastEdited()` | (`when`) => `string` | - | - |
+| <a id="property-loading"></a> `loading` | `string` | `'Loading...'` | - |
+| <a id="property-loadmore-2"></a> `loadMore` | `string` | `'Load more'` | - |
+| <a id="property-maxfilesize"></a> `maxFileSize()` | (`size`) => `string` | - | - |
+| <a id="property-moreevents"></a> `moreEvents()` | (`count`) => `string` | - | - |
+| <a id="property-newproperty"></a> `newProperty` | `string` | `'New property'` | - |
+| <a id="property-newrow"></a> `newRow` | `string` | `'New row'` | - |
+| <a id="property-next"></a> `next` | `string` | `'Next'` | - |
+| <a id="property-no"></a> `no` | `string` | `'No'` | - |
+| <a id="property-nodata"></a> `noData` | `string` | `'No data yet'` | - |
+| <a id="property-nofiles"></a> `noFiles` | `string` | `'No files'` | - |
+| <a id="property-nofilesattached"></a> `noFilesAttached` | `string` | `'No files attached'` | - |
+| <a id="property-noitems"></a> `noItems` | `string` | `'No items'` | - |
+| <a id="property-nolinks"></a> `noLinks` | `string` | `'No links'` | - |
+| <a id="property-nomatchingrows"></a> `noMatchingRows` | `string` | `'No matching rows'` | - |
+| <a id="property-norowsavailable"></a> `noRowsAvailable` | `string` | `'No rows available'` | - |
+| <a id="property-nostatus"></a> `noStatus` | `string` | `'No Status'` | - |
+| <a id="property-open"></a> `open` | `string` | `'Open'` | - |
+| <a id="property-openrow"></a> `openRow` | `string` | `'OPEN'` | - |
+| <a id="property-optioncolors"></a> `optionColors` | `string` | `'Colors'` | - |
+| <a id="property-optionmenu"></a> `optionMenu` | `string` | `'Option menu'` | - |
+| <a id="property-previous"></a> `previous` | `string` | `'Previous'` | - |
+| <a id="property-propertyname"></a> `propertyName` | `string` | `'Property name'` | - |
+| <a id="property-removefilter-2"></a> `removeFilter` | `string` | `'Remove filter'` | - |
+| <a id="property-removerelation"></a> `removeRelation` | `string` | `'Remove relation'` | - |
+| <a id="property-removetag"></a> `removeTag` | `string` | `'Remove tag'` | - |
+| <a id="property-renameview"></a> `renameView` | `string` | `'Rename'` | - |
+| <a id="property-resizecolumn"></a> `resizeColumn()` | (`column`) => `string` | - | - |
+| <a id="property-results"></a> `results()` | (`count`) => `string` | - | - |
+| <a id="property-rowsfailed"></a> `rowsFailed` | `string` | `'Failed to load rows'` | - |
+| <a id="property-search"></a> `search` | `string` | `'Search...'` | - |
+| <a id="property-searchorcreateoption"></a> `searchOrCreateOption` | `string` | `'Search or create option...'` | - |
+| <a id="property-searchrows"></a> `searchRows` | `string` | `'Search rows...'` | - |
+| <a id="property-searchshortcut"></a> `searchShortcut()` | (`isMac`) => `string` | - | - |
+| <a id="property-selectcolumn"></a> `selectColumn` | `string` | `'Select column...'` | - |
+| <a id="property-selectedcount"></a> `selectedCount()` | (`count`) => `string` | - | - |
+| <a id="property-selecteddate"></a> `selectedDate()` | (`date`) => `string` | - | - |
+| <a id="property-selectplaceholder"></a> `selectPlaceholder` | `string` | `'Select...'` | - |
+| <a id="property-sort"></a> `sort` | `string` | `'Sort'` | - |
+| <a id="property-sortalphabetical"></a> `sortAlphabetical` | `string` | `'Alphabetical'` | - |
+| <a id="property-sortbydate"></a> `sortByDate` | `string` | `'By date'` | - |
+| <a id="property-sortmanual"></a> `sortManual` | `string` | `'Manual'` | - |
+| <a id="property-today"></a> `today` | `string` | `'Today'` | - |
+| <a id="property-unknown"></a> `unknown` | `string` | `'Unknown'` | - |
+| <a id="property-untitled"></a> `untitled` | `string` | `'Untitled'` | - |
+| <a id="property-untitledrow"></a> `untitledRow()` | (`id`) => `string` | - | - |
+| <a id="property-updated"></a> `updated()` | (`when`) => `string` | - | - |
+| <a id="property-uploadfailed"></a> `uploadFailed` | `string` | `'Upload failed. Please try again.'` | - |
+| <a id="property-uploading"></a> `uploading` | `string` | `'Uploading...'` | - |
+| <a id="property-urlplaceholder"></a> `urlPlaceholder` | `string` | `'https://...'` | - |
+| <a id="property-viewtypes"></a> `viewTypes` | `object` | - | - |
+| `viewTypes.board` | `string` | `'Board'` | - |
+| `viewTypes.calendar` | `string` | `'Calendar'` | - |
+| `viewTypes.gallery` | `string` | `'Gallery'` | - |
+| `viewTypes.list` | `string` | `'List'` | - |
+| `viewTypes.table` | `string` | `'Table'` | - |
+| `viewTypes.timeline` | `string` | `'Timeline'` | - |
+| <a id="property-yes"></a> `yes` | `string` | `'Yes'` | - |
 
 ***
 
@@ -1200,6 +1612,28 @@ function ColumnHeaderMenu(__namedParameters): ReactPortal;
 #### Returns
 
 `ReactPortal`
+
+***
+
+### DataTableLabelsProvider()
+
+```ts
+function DataTableLabelsProvider(__namedParameters): Element;
+```
+
+Sets the language of the components inside it. `DataTableProvider` takes the
+same two props; this one is for components used without a `DataTableProvider`,
+or around several of them. A prop that is left out is taken from the provider around it.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `__namedParameters` | [`DataTableLabelsProviderProps`](#datatablelabelsproviderprops) |
+
+#### Returns
+
+`Element`
 
 ***
 
@@ -1673,6 +2107,20 @@ function useInitialData(): InitialTableData | undefined;
 #### Returns
 
 [`InitialTableData`](#initialtabledata) \| `undefined`
+
+***
+
+### useLabels()
+
+```ts
+function useLabels(): LabelsContextValue;
+```
+
+The texts and the locale in effect. English without a provider.
+
+#### Returns
+
+[`LabelsContextValue`](#labelscontextvalue)
 
 ***
 
