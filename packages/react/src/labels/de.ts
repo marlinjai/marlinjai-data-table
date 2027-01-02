@@ -1,5 +1,21 @@
 import type { DataTableLabels } from './en';
 
+const columnTypes: DataTableLabels['columnTypes'] = {
+  text: 'Text',
+  number: 'Zahl',
+  date: 'Datum',
+  boolean: 'Kontrollkästchen',
+  select: 'Auswahl',
+  multi_select: 'Mehrfachauswahl',
+  url: 'Link',
+  file: 'Dateien und Medien',
+  formula: 'Formel',
+  relation: 'Verknüpfung',
+  rollup: 'Zusammenfassung',
+  created_time: 'Erstellt am',
+  last_edited_time: 'Zuletzt bearbeitet am',
+};
+
 /** Every text the package shows, in German. Pair it with `locale="de-DE"` for dates and numbers. */
 export const labelsDe: DataTableLabels = {
   loading: 'Wird geladen…',
@@ -21,6 +37,7 @@ export const labelsDe: DataTableLabels = {
   newRow: 'Neue Zeile',
   loadMore: 'Mehr laden',
   openRow: 'ÖFFNEN',
+  deleteRow: 'Zeile löschen',
   dragRow: 'Ziehen, um zu verschieben',
   dragColumn: 'Ziehen, um die Spalte zu verschieben',
   resizeColumn: (column) => `Breite der Spalte ${column} ändern`,
@@ -35,21 +52,7 @@ export const labelsDe: DataTableLabels = {
   alignLeft: 'Linksbündig',
   alignCenter: 'Zentriert',
   alignRight: 'Rechtsbündig',
-  columnTypes: {
-    text: 'Text',
-    number: 'Zahl',
-    date: 'Datum',
-    boolean: 'Kontrollkästchen',
-    select: 'Auswahl',
-    multi_select: 'Mehrfachauswahl',
-    url: 'Link',
-    file: 'Dateien und Medien',
-    formula: 'Formel',
-    relation: 'Verknüpfung',
-    rollup: 'Zusammenfassung',
-    created_time: 'Erstellt am',
-    last_edited_time: 'Zuletzt bearbeitet am',
-  },
+  columnTypes,
 
   calculate: 'Berechnen',
   days: (count) => (count === 1 ? '1 Tag' : `${count} Tage`),
@@ -104,6 +107,17 @@ export const labelsDe: DataTableLabels = {
   clearSelection: 'Auswahl aufheben',
   optionMenu: 'Menü der Option',
   optionColors: 'Farben',
+  colors: {
+    gray: 'Grau',
+    red: 'Rot',
+    orange: 'Orange',
+    yellow: 'Gelb',
+    green: 'Grün',
+    blue: 'Blau',
+    purple: 'Lila',
+    pink: 'Rosa',
+    brown: 'Braun',
+  },
   removeTag: 'Option entfernen',
   addUrl: 'Link hinzufügen…',
   urlPlaceholder: 'https://…',
@@ -153,7 +167,7 @@ export const labelsDe: DataTableLabels = {
   boardNoColumnHint: 'Wähle in den Einstellungen der Ansicht eine Spalte vom Typ Auswahl oder Mehrfachauswahl.',
   boardWrongColumn: 'Nach dieser Spalte kann nicht gruppiert werden',
   boardWrongColumnHint: (column, type) =>
-    `Die Tafel braucht eine Spalte vom Typ Auswahl oder Mehrfachauswahl. Die Spalte „${column}“ hat den Typ „${type}“.`,
+    `Die Tafel braucht eine Spalte vom Typ Auswahl oder Mehrfachauswahl. Die Spalte „${column}“ hat den Typ „${columnTypes[type]}“.`,
   boardNoGroups: (column) => `Keine Gruppen vorhanden. Lege in der Spalte „${column}“ Optionen an.`,
 
   previous: 'Zurück',

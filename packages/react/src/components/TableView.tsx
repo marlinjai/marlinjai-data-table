@@ -1147,6 +1147,7 @@ export function TableView({
 
   // What every row draws from alike. The functions among it are handed down into the cells as they are.
   const sharedRowDeps = [
+    labels,
     orderedColumns,
     columnWidths,
     selectOptions,
@@ -1436,6 +1437,7 @@ export function TableView({
           >
             <button
               onClick={() => rowHandlers.current.onDeleteRow?.(row.id)}
+              aria-label={labels.deleteRow}
               style={{
                 padding: '4px 8px',
                 border: 'none',

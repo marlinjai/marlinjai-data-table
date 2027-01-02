@@ -305,6 +305,7 @@ export const SubItemRow = memo(function SubItemRow({
           }}
         >
           <button
+            aria-label={labels.deleteRow}
             onClick={handleDeleteRow}
             style={{
               padding: '4px 8px',

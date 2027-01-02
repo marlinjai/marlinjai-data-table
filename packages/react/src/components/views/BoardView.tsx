@@ -548,7 +548,7 @@ export function BoardView({
           {labels.boardWrongColumn}
         </div>
         <div style={{ fontSize: '12px' }}>
-          {labels.boardWrongColumnHint(groupByColumn.name, labels.columnTypes[groupByColumn.type])}
+          {labels.boardWrongColumnHint(groupByColumn.name, groupByColumn.type)}
         </div>
       </div>
     );

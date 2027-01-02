@@ -25,7 +25,7 @@ function alignmentToJustify(alignment: TextAlignment): 'flex-start' | 'center' |
   }
 }
 
-const COLOR_OPTIONS = ['gray', 'red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink', 'brown'];
+const COLOR_OPTIONS = ['gray', 'red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink', 'brown'] as const;
 
 function getColorStyles(color?: string): { bg: string; text: string } {
   const colorMap: Record<string, { bg: string; text: string }> = {
@@ -499,8 +499,8 @@ export function MultiSelectCell({
                           backgroundColor: colorStyles.bg,
                         }}
                       />
-                      <span style={{ fontSize: '13px', color: 'var(--dt-text-primary)', textTransform: 'capitalize' }}>
-                        {color}
+                      <span style={{ fontSize: '13px', color: 'var(--dt-text-primary)' }}>
+                        {labels.colors[color]}
                       </span>
                       {isSelected && (
                         <span style={{ marginLeft: 'auto', color: 'var(--dt-accent-primary)', display: 'flex' }}><Check size={16} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} /></span>

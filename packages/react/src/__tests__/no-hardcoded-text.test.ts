@@ -27,6 +27,11 @@ export function hardcodedTexts(source: string, fileName = 'file.tsx'): string[] 
   const report = (node: ts.Node, text: string) =>
     found.add(`${file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1}: ${text.trim()}`);
 
+  // `WORDS.map((word) => ... {word} ...)`: words of an array reach the screen through a variable.
+  const loopedWords = new Set<string>();
+  const wordLists = new Set([...source.matchAll(/const (\w+)(?:: [^=]+)? = \[\s*'\p{L}{2,}'/gu)].map((m) => m[1]));
+  for (const [, list, item] of source.matchAll(/(\w+)\.map\(\((\w+)/g)) if (wordLists.has(list)) loopedWords.add(item);
+
   // `shown`: inside JSX children, a text attribute or a `label` property, where every literal is read by a person.
   const visit = (node: ts.Node, shown: boolean): void => {
     // An Error is for the developer; what a person reads about it is a label.
@@ -35,9 +40,12 @@ export function hardcodedTexts(source: string, fileName = 'file.tsx'): string[] 
     if (ts.isCallExpression(node) && /^console\./.test(node.expression.getText(file))) return;
     if (ts.isJsxElement(node) && node.openingElement.tagName.getText(file) === 'style') return;
     if (ts.isJsxText(node)) {
+      // One letter alone is a sign (the cross of a button), as long as the button has a label.
       if (hasLetters(node.text)) report(node, node.text);
       return;
     }
+    // A variable drawn as it is, looped over words of this file: the words need labels.
+    if (ts.isJsxExpression(node) && ts.isJsxElement(node.parent) && node.expression && ts.isIdentifier(node.expression) && loopedWords.has(node.expression.text)) report(node, node.expression.text);
     if (ts.isJsxAttribute(node)) {
       const isText = TEXT_ATTRIBUTES.has(node.name.getText(file));
       if (node.initializer) visit(node.initializer, isText);
@@ -86,6 +94,11 @@ describe('texts in the package source', () => {
       const A = () => <p title="close" aria-label={\`Resize \${x}\`}>hello {open ? 'yes' : 'no'} {n} {n === 1 ? 'result' : 'results'}</p>;
     `).map((entry) => entry.replace(/^\d+: /, ''));
     expect(texts).toEqual(['Sun', 'is not', '… days', 'close', 'Resize …', 'hello', 'yes', 'no', 'result', 'results']);
+  });
+
+  it('finds words of an array that are drawn through a variable', () => {
+    const found = hardcodedTexts(`const C = ['gray', 'red'] as const; const A = () => C.map((c) => <p key={c}>{c}</p>);`);
+    expect(found).toEqual(['1: c']);
   });
 
   it('leaves code alone: keys, styles and comparisons', () => {

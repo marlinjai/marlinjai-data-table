@@ -42,7 +42,7 @@ export function RelationCell({
   const { labels } = useLabels();
   const [isPickerOpen, setIsPickerOpen] = useState(false);
   const [pickerPosition, setPickerPosition] = useState({ top: 0, left: 0 });
-  const [displayValues, setDisplayValues] = useState<Map<string, string>>(new Map());
+  const [displayValues, setDisplayValues] = useState<Map<string, string | null>>(new Map());
   const containerRef = useRef<HTMLDivElement>(null);
 
   const relations = value ?? [];
@@ -53,7 +53,7 @@ export function RelationCell({
     if (!onGetRowTitle || !config.targetTableId) return;
 
     const fetchMissingDisplayValues = async () => {
-      const updates = new Map<string, string>();
+      const updates = new Map<string, string | null>();
 
       for (const relation of relations) {
         // Use cached displayValue if available
@@ -64,7 +64,8 @@ export function RelationCell({
             const title = await onGetRowTitle(config.targetTableId, relation.rowId);
             updates.set(relation.rowId, title);
           } catch {
-            updates.set(relation.rowId, labels.unknown);
+            // No title to be had: said in the language of the moment, when it is drawn.
+            updates.set(relation.rowId, null);
           }
         }
       }
@@ -79,7 +80,7 @@ export function RelationCell({
     };
 
     fetchMissingDisplayValues();
-  }, [relations, onGetRowTitle, config.targetTableId, displayValues, labels]);
+  }, [relations, onGetRowTitle, config.targetTableId, displayValues]);
 
   const handleOpenPicker = useCallback(() => {
     if (readOnly || !onSearchRows) return;
@@ -146,7 +147,9 @@ export function RelationCell({
 
   const getDisplayValue = (relation: RelationValue): string => {
     // Priority: cached displayValue > local displayValues map
-    return relation.displayValue ?? displayValues.get(relation.rowId) ?? labels.loading;
+    if (relation.displayValue != null) return relation.displayValue;
+    if (!displayValues.has(relation.rowId)) return labels.loading;
+    return displayValues.get(relation.rowId) ?? labels.unknown;
   };
 
   const selectedRowIds = relations.map((r) => r.rowId);

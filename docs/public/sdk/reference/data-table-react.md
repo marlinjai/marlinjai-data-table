@@ -449,7 +449,7 @@ One row of a tree laid out for rendering.
 | `labels.boardNoColumnHint` | `string` | - |
 | `labels.boardNoGroups` | (`column`) => `string` | - |
 | `labels.boardWrongColumn` | `string` | - |
-| `labels.boardWrongColumnHint` | (`column`, `type`) => `string` | - |
+| `labels.boardWrongColumnHint` | (`column`, `type`) => `string` | `type` is the column type's key; its name is in `columnTypes`. |
 | `labels.calculate` | `string` | - |
 | `labels.calculations` | `object` | - |
 | `labels.calculations.average` | `string` | - |
@@ -486,6 +486,16 @@ One row of a tree laid out for rendering.
 | `labels.collapseAll` | `string` | - |
 | `labels.collapseColumn` | `string` | - |
 | `labels.collapseSubItems` | `string` | - |
+| `labels.colors` | `object` | - |
+| `labels.colors.blue` | `string` | - |
+| `labels.colors.brown` | `string` | - |
+| `labels.colors.gray` | `string` | - |
+| `labels.colors.green` | `string` | - |
+| `labels.colors.orange` | `string` | - |
+| `labels.colors.pink` | `string` | - |
+| `labels.colors.purple` | `string` | - |
+| `labels.colors.red` | `string` | - |
+| `labels.colors.yellow` | `string` | - |
 | `labels.columnMenu` | `string` | - |
 | `labels.columnName` | `string` | - |
 | `labels.columnTypes` | `object` | - |
@@ -509,6 +519,7 @@ One row of a tree laid out for rendering.
 | `labels.days` | (`count`) => `string` | - |
 | `labels.delete` | `string` | - |
 | `labels.deleteFailed` | `string` | - |
+| `labels.deleteRow` | `string` | - |
 | `labels.done` | `string` | - |
 | `labels.dragColumn` | `string` | - |
 | `labels.dragRow` | `string` | - |
@@ -1211,166 +1222,177 @@ does not compile.
 
 #### Type Declaration
 
-| Name | Type | Default value |
-| ------ | ------ | ------ |
-| <a id="property-add"></a> `add` | `string` | `'Add'` |
-| <a id="property-addcard"></a> `addCard` | `string` | `'Add card'` |
-| <a id="property-addcolumn-2"></a> `addColumn` | `string` | `'Add column'` |
-| <a id="property-addfiles"></a> `addFiles` | `string` | `'Add files...'` |
-| <a id="property-addfilter-2"></a> `addFilter` | `string` | `'Add filter'` |
-| <a id="property-addlink"></a> `addLink` | `string` | `'Add link...'` |
-| <a id="property-addsubitem"></a> `addSubItem` | `string` | `'Add sub-item'` |
-| <a id="property-addurl"></a> `addUrl` | `string` | `'Add URL...'` |
-| <a id="property-addview"></a> `addView` | `string` | `'Add view'` |
-| <a id="property-aligncenter"></a> `alignCenter` | `string` | `'Align center'` |
-| <a id="property-alignleft"></a> `alignLeft` | `string` | `'Align left'` |
-| <a id="property-alignright"></a> `alignRight` | `string` | `'Align right'` |
-| <a id="property-boardnocolumn"></a> `boardNoColumn` | `string` | `'No valid grouping column configured'` |
-| <a id="property-boardnocolumnhint"></a> `boardNoColumnHint` | `string` | `'Select a select or multi-select column to group by in the view settings.'` |
-| <a id="property-boardnogroups"></a> `boardNoGroups()` | (`column`) => `string` | - |
-| <a id="property-boardwrongcolumn"></a> `boardWrongColumn` | `string` | `'Invalid grouping column type'` |
-| <a id="property-boardwrongcolumnhint"></a> `boardWrongColumnHint()` | (`column`, `type`) => `string` | - |
-| <a id="property-calculate"></a> `calculate` | `string` | `'Calculate'` |
-| <a id="property-calculations"></a> `calculations` | `object` | - |
-| `calculations.average` | `string` | `'Average'` |
-| `calculations.checked` | `string` | `'Checked'` |
-| `calculations.count` | `string` | `'Count all'` |
-| `calculations.count_empty` | `string` | `'Count empty'` |
-| `calculations.count_not_empty` | `string` | `'Count not empty'` |
-| `calculations.count_unique` | `string` | `'Count unique'` |
-| `calculations.count_values` | `string` | `'Count values'` |
-| `calculations.date_range` | `string` | `'Date range'` |
-| `calculations.earliest_date` | `string` | `'Earliest'` |
-| `calculations.latest_date` | `string` | `'Latest'` |
-| `calculations.max` | `string` | `'Max'` |
-| `calculations.median` | `string` | `'Median'` |
-| `calculations.min` | `string` | `'Min'` |
-| `calculations.none` | `string` | `'None'` |
-| `calculations.percent_checked` | `string` | `'Percent checked'` |
-| `calculations.percent_empty` | `string` | `'Percent empty'` |
-| `calculations.percent_not_empty` | `string` | `'Percent not empty'` |
-| `calculations.percent_unchecked` | `string` | `'Percent unchecked'` |
-| `calculations.range` | `string` | `'Range'` |
-| `calculations.sum` | `string` | `'Sum'` |
-| `calculations.unchecked` | `string` | `'Unchecked'` |
-| <a id="property-calendarnocolumn"></a> `calendarNoColumn` | `string` | `'No date column configured'` |
-| <a id="property-calendarnocolumnhint"></a> `calendarNoColumnHint` | `string` | `'Please configure a date column in the calendar view settings.'` |
-| <a id="property-cancel"></a> `cancel` | `string` | `'Cancel'` |
-| <a id="property-cards"></a> `cards()` | (`count`) => `string` | - |
-| <a id="property-clearfilters-2"></a> `clearFilters` | `string` | `'Clear all'` |
-| <a id="property-clearsearch"></a> `clearSearch` | `string` | `'Clear search (Esc)'` |
-| <a id="property-clearselection"></a> `clearSelection` | `string` | `'Clear selection'` |
-| <a id="property-clickordragtoupload"></a> `clickOrDragToUpload` | `string` | `'Click or drag to upload'` |
-| <a id="property-close"></a> `close` | `string` | `'Close'` |
-| <a id="property-collapse"></a> `collapse` | `string` | `'Collapse'` |
-| <a id="property-collapseall"></a> `collapseAll` | `string` | `'Collapse all'` |
-| <a id="property-collapsecolumn"></a> `collapseColumn` | `string` | `'Collapse column'` |
-| <a id="property-collapsesubitems"></a> `collapseSubItems` | `string` | `'Collapse sub-items'` |
-| <a id="property-columnmenu"></a> `columnMenu` | `string` | `'Column menu'` |
-| <a id="property-columnname"></a> `columnName` | `string` | `'Column name...'` |
-| <a id="property-columntypes"></a> `columnTypes` | `object` | - |
-| `columnTypes.boolean` | `string` | `'Checkbox'` |
-| `columnTypes.created_time` | `string` | `'Created time'` |
-| `columnTypes.date` | `string` | `'Date'` |
-| `columnTypes.file` | `string` | `'Files & media'` |
-| `columnTypes.formula` | `string` | `'Formula'` |
-| `columnTypes.last_edited_time` | `string` | `'Last edited time'` |
-| `columnTypes.multi_select` | `string` | `'Multi-select'` |
-| `columnTypes.number` | `string` | `'Number'` |
-| `columnTypes.relation` | `string` | `'Relation'` |
-| `columnTypes.rollup` | `string` | `'Rollup'` |
-| `columnTypes.select` | `string` | `'Select'` |
-| `columnTypes.text` | `string` | `'Text'` |
-| `columnTypes.url` | `string` | `'URL'` |
-| <a id="property-create"></a> `create` | `string` | `'Create'` |
-| <a id="property-created"></a> `created()` | (`when`) => `string` | - |
-| <a id="property-createoption"></a> `createOption()` | (`name`) => `string` | - |
-| <a id="property-creating"></a> `creating` | `string` | `'Creating...'` |
-| <a id="property-days"></a> `days()` | (`count`) => `string` | - |
-| <a id="property-delete"></a> `delete` | `string` | `'Delete'` |
-| <a id="property-deletefailed"></a> `deleteFailed` | `string` | `'Delete failed. Please try again.'` |
-| <a id="property-done"></a> `done` | `string` | `'Done'` |
-| <a id="property-dragcolumn"></a> `dragColumn` | `string` | `'Drag to reorder'` |
-| <a id="property-dragrow"></a> `dragRow` | `string` | `'Drag to move'` |
-| <a id="property-drophere"></a> `dropHere` | `string` | `'Drop here'` |
-| <a id="property-emptygroup"></a> `emptyGroup` | `string` | `'(Empty)'` |
-| <a id="property-events-1"></a> `events()` | (`count`) => `string` | - |
-| <a id="property-expand"></a> `expand` | `string` | `'Expand'` |
-| <a id="property-expandall"></a> `expandAll` | `string` | `'Expand all'` |
-| <a id="property-expandcolumn"></a> `expandColumn` | `string` | `'Expand column'` |
-| <a id="property-expandsubitems"></a> `expandSubItems` | `string` | `'Expand sub-items'` |
-| <a id="property-filetoolarge"></a> `fileTooLarge()` | (`size`) => `string` | - |
-| <a id="property-filetypenotallowed"></a> `fileTypeNotAllowed()` | (`type`) => `string` | - |
-| <a id="property-filteroperators"></a> `filterOperators` | `object` | - |
-| `filterOperators.after` | `string` | `'after'` |
-| `filterOperators.before` | `string` | `'before'` |
-| `filterOperators.contains` | `string` | `'contains'` |
-| `filterOperators.equals` | `string` | `'equals'` |
-| `filterOperators.is` | `string` | `'is'` |
-| `filterOperators.isEmpty` | `string` | `'is empty'` |
-| `filterOperators.isNot` | `string` | `'is not'` |
-| `filterOperators.isNotEmpty` | `string` | `'is not empty'` |
-| `filterOperators.notEquals` | `string` | `'not equals'` |
-| <a id="property-filtervalue"></a> `filterValue` | `string` | `'Value'` |
-| <a id="property-hidecolumn"></a> `hideColumn` | `string` | `'Hide column'` |
-| <a id="property-lastedited"></a> `lastEdited()` | (`when`) => `string` | - |
-| <a id="property-loading"></a> `loading` | `string` | `'Loading...'` |
-| <a id="property-loadmore-2"></a> `loadMore` | `string` | `'Load more'` |
-| <a id="property-maxfilesize"></a> `maxFileSize()` | (`size`) => `string` | - |
-| <a id="property-moreevents"></a> `moreEvents()` | (`count`) => `string` | - |
-| <a id="property-newproperty"></a> `newProperty` | `string` | `'New property'` |
-| <a id="property-newrow"></a> `newRow` | `string` | `'New row'` |
-| <a id="property-next"></a> `next` | `string` | `'Next'` |
-| <a id="property-no"></a> `no` | `string` | `'No'` |
-| <a id="property-nodata"></a> `noData` | `string` | `'No data yet'` |
-| <a id="property-nofiles"></a> `noFiles` | `string` | `'No files'` |
-| <a id="property-nofilesattached"></a> `noFilesAttached` | `string` | `'No files attached'` |
-| <a id="property-noitems"></a> `noItems` | `string` | `'No items'` |
-| <a id="property-nolinks"></a> `noLinks` | `string` | `'No links'` |
-| <a id="property-nomatchingrows"></a> `noMatchingRows` | `string` | `'No matching rows'` |
-| <a id="property-norowsavailable"></a> `noRowsAvailable` | `string` | `'No rows available'` |
-| <a id="property-nostatus"></a> `noStatus` | `string` | `'No Status'` |
-| <a id="property-open"></a> `open` | `string` | `'Open'` |
-| <a id="property-openrow"></a> `openRow` | `string` | `'OPEN'` |
-| <a id="property-optioncolors"></a> `optionColors` | `string` | `'Colors'` |
-| <a id="property-optionmenu"></a> `optionMenu` | `string` | `'Option menu'` |
-| <a id="property-previous"></a> `previous` | `string` | `'Previous'` |
-| <a id="property-propertyname"></a> `propertyName` | `string` | `'Property name'` |
-| <a id="property-removefilter-2"></a> `removeFilter` | `string` | `'Remove filter'` |
-| <a id="property-removerelation"></a> `removeRelation` | `string` | `'Remove relation'` |
-| <a id="property-removetag"></a> `removeTag` | `string` | `'Remove tag'` |
-| <a id="property-renameview"></a> `renameView` | `string` | `'Rename'` |
-| <a id="property-resizecolumn"></a> `resizeColumn()` | (`column`) => `string` | - |
-| <a id="property-results"></a> `results()` | (`count`) => `string` | - |
-| <a id="property-rowsfailed"></a> `rowsFailed` | `string` | `'Failed to load rows'` |
-| <a id="property-search"></a> `search` | `string` | `'Search...'` |
-| <a id="property-searchorcreateoption"></a> `searchOrCreateOption` | `string` | `'Search or create option...'` |
-| <a id="property-searchrows"></a> `searchRows` | `string` | `'Search rows...'` |
-| <a id="property-searchshortcut"></a> `searchShortcut()` | (`isMac`) => `string` | - |
-| <a id="property-selectcolumn"></a> `selectColumn` | `string` | `'Select column...'` |
-| <a id="property-selectedcount"></a> `selectedCount()` | (`count`) => `string` | - |
-| <a id="property-selecteddate"></a> `selectedDate()` | (`date`) => `string` | - |
-| <a id="property-selectplaceholder"></a> `selectPlaceholder` | `string` | `'Select...'` |
-| <a id="property-sort"></a> `sort` | `string` | `'Sort'` |
-| <a id="property-sortalphabetical"></a> `sortAlphabetical` | `string` | `'Alphabetical'` |
-| <a id="property-sortbydate"></a> `sortByDate` | `string` | `'By date'` |
-| <a id="property-sortmanual"></a> `sortManual` | `string` | `'Manual'` |
-| <a id="property-today"></a> `today` | `string` | `'Today'` |
-| <a id="property-unknown"></a> `unknown` | `string` | `'Unknown'` |
-| <a id="property-untitled"></a> `untitled` | `string` | `'Untitled'` |
-| <a id="property-untitledrow"></a> `untitledRow()` | (`id`) => `string` | - |
-| <a id="property-updated"></a> `updated()` | (`when`) => `string` | - |
-| <a id="property-uploadfailed"></a> `uploadFailed` | `string` | `'Upload failed. Please try again.'` |
-| <a id="property-uploading"></a> `uploading` | `string` | `'Uploading...'` |
-| <a id="property-urlplaceholder"></a> `urlPlaceholder` | `string` | `'https://...'` |
-| <a id="property-viewtypes"></a> `viewTypes` | `object` | - |
-| `viewTypes.board` | `string` | `'Board'` |
-| `viewTypes.calendar` | `string` | `'Calendar'` |
-| `viewTypes.gallery` | `string` | `'Gallery'` |
-| `viewTypes.list` | `string` | `'List'` |
-| `viewTypes.table` | `string` | `'Table'` |
-| `viewTypes.timeline` | `string` | `'Timeline'` |
-| <a id="property-yes"></a> `yes` | `string` | `'Yes'` |
+| Name | Type | Default value | Description |
+| ------ | ------ | ------ | ------ |
+| <a id="property-add"></a> `add` | `string` | `'Add'` | - |
+| <a id="property-addcard"></a> `addCard` | `string` | `'Add card'` | - |
+| <a id="property-addcolumn-2"></a> `addColumn` | `string` | `'Add column'` | - |
+| <a id="property-addfiles"></a> `addFiles` | `string` | `'Add files...'` | - |
+| <a id="property-addfilter-2"></a> `addFilter` | `string` | `'Add filter'` | - |
+| <a id="property-addlink"></a> `addLink` | `string` | `'Add link...'` | - |
+| <a id="property-addsubitem"></a> `addSubItem` | `string` | `'Add sub-item'` | - |
+| <a id="property-addurl"></a> `addUrl` | `string` | `'Add URL...'` | - |
+| <a id="property-addview"></a> `addView` | `string` | `'Add view'` | - |
+| <a id="property-aligncenter"></a> `alignCenter` | `string` | `'Align center'` | - |
+| <a id="property-alignleft"></a> `alignLeft` | `string` | `'Align left'` | - |
+| <a id="property-alignright"></a> `alignRight` | `string` | `'Align right'` | - |
+| <a id="property-boardnocolumn"></a> `boardNoColumn` | `string` | `'No valid grouping column configured'` | - |
+| <a id="property-boardnocolumnhint"></a> `boardNoColumnHint` | `string` | `'Select a select or multi-select column to group by in the view settings.'` | - |
+| <a id="property-boardnogroups"></a> `boardNoGroups()` | (`column`) => `string` | - | - |
+| <a id="property-boardwrongcolumn"></a> `boardWrongColumn` | `string` | `'Invalid grouping column type'` | - |
+| <a id="property-boardwrongcolumnhint"></a> `boardWrongColumnHint()` | (`column`, `type`) => `string` | - | `type` is the column type's key; its name is in `columnTypes`. |
+| <a id="property-calculate"></a> `calculate` | `string` | `'Calculate'` | - |
+| <a id="property-calculations"></a> `calculations` | `object` | - | - |
+| `calculations.average` | `string` | `'Average'` | - |
+| `calculations.checked` | `string` | `'Checked'` | - |
+| `calculations.count` | `string` | `'Count all'` | - |
+| `calculations.count_empty` | `string` | `'Count empty'` | - |
+| `calculations.count_not_empty` | `string` | `'Count not empty'` | - |
+| `calculations.count_unique` | `string` | `'Count unique'` | - |
+| `calculations.count_values` | `string` | `'Count values'` | - |
+| `calculations.date_range` | `string` | `'Date range'` | - |
+| `calculations.earliest_date` | `string` | `'Earliest'` | - |
+| `calculations.latest_date` | `string` | `'Latest'` | - |
+| `calculations.max` | `string` | `'Max'` | - |
+| `calculations.median` | `string` | `'Median'` | - |
+| `calculations.min` | `string` | `'Min'` | - |
+| `calculations.none` | `string` | `'None'` | - |
+| `calculations.percent_checked` | `string` | `'Percent checked'` | - |
+| `calculations.percent_empty` | `string` | `'Percent empty'` | - |
+| `calculations.percent_not_empty` | `string` | `'Percent not empty'` | - |
+| `calculations.percent_unchecked` | `string` | `'Percent unchecked'` | - |
+| `calculations.range` | `string` | `'Range'` | - |
+| `calculations.sum` | `string` | `'Sum'` | - |
+| `calculations.unchecked` | `string` | `'Unchecked'` | - |
+| <a id="property-calendarnocolumn"></a> `calendarNoColumn` | `string` | `'No date column configured'` | - |
+| <a id="property-calendarnocolumnhint"></a> `calendarNoColumnHint` | `string` | `'Please configure a date column in the calendar view settings.'` | - |
+| <a id="property-cancel"></a> `cancel` | `string` | `'Cancel'` | - |
+| <a id="property-cards"></a> `cards()` | (`count`) => `string` | - | - |
+| <a id="property-clearfilters-2"></a> `clearFilters` | `string` | `'Clear all'` | - |
+| <a id="property-clearsearch"></a> `clearSearch` | `string` | `'Clear search (Esc)'` | - |
+| <a id="property-clearselection"></a> `clearSelection` | `string` | `'Clear selection'` | - |
+| <a id="property-clickordragtoupload"></a> `clickOrDragToUpload` | `string` | `'Click or drag to upload'` | - |
+| <a id="property-close"></a> `close` | `string` | `'Close'` | - |
+| <a id="property-collapse"></a> `collapse` | `string` | `'Collapse'` | - |
+| <a id="property-collapseall"></a> `collapseAll` | `string` | `'Collapse all'` | - |
+| <a id="property-collapsecolumn"></a> `collapseColumn` | `string` | `'Collapse column'` | - |
+| <a id="property-collapsesubitems"></a> `collapseSubItems` | `string` | `'Collapse sub-items'` | - |
+| <a id="property-colors"></a> `colors` | `object` | - | - |
+| `colors.blue` | `string` | `'Blue'` | - |
+| `colors.brown` | `string` | `'Brown'` | - |
+| `colors.gray` | `string` | `'Gray'` | - |
+| `colors.green` | `string` | `'Green'` | - |
+| `colors.orange` | `string` | `'Orange'` | - |
+| `colors.pink` | `string` | `'Pink'` | - |
+| `colors.purple` | `string` | `'Purple'` | - |
+| `colors.red` | `string` | `'Red'` | - |
+| `colors.yellow` | `string` | `'Yellow'` | - |
+| <a id="property-columnmenu"></a> `columnMenu` | `string` | `'Column menu'` | - |
+| <a id="property-columnname"></a> `columnName` | `string` | `'Column name...'` | - |
+| <a id="property-columntypes"></a> `columnTypes` | `object` | - | - |
+| `columnTypes.boolean` | `string` | `'Checkbox'` | - |
+| `columnTypes.created_time` | `string` | `'Created time'` | - |
+| `columnTypes.date` | `string` | `'Date'` | - |
+| `columnTypes.file` | `string` | `'Files & media'` | - |
+| `columnTypes.formula` | `string` | `'Formula'` | - |
+| `columnTypes.last_edited_time` | `string` | `'Last edited time'` | - |
+| `columnTypes.multi_select` | `string` | `'Multi-select'` | - |
+| `columnTypes.number` | `string` | `'Number'` | - |
+| `columnTypes.relation` | `string` | `'Relation'` | - |
+| `columnTypes.rollup` | `string` | `'Rollup'` | - |
+| `columnTypes.select` | `string` | `'Select'` | - |
+| `columnTypes.text` | `string` | `'Text'` | - |
+| `columnTypes.url` | `string` | `'URL'` | - |
+| <a id="property-create"></a> `create` | `string` | `'Create'` | - |
+| <a id="property-created"></a> `created()` | (`when`) => `string` | - | - |
+| <a id="property-createoption"></a> `createOption()` | (`name`) => `string` | - | - |
+| <a id="property-creating"></a> `creating` | `string` | `'Creating...'` | - |
+| <a id="property-days"></a> `days()` | (`count`) => `string` | - | - |
+| <a id="property-delete"></a> `delete` | `string` | `'Delete'` | - |
+| <a id="property-deletefailed"></a> `deleteFailed` | `string` | `'Delete failed. Please try again.'` | - |
+| <a id="property-deleterow-3"></a> `deleteRow` | `string` | `'Delete row'` | - |
+| <a id="property-done"></a> `done` | `string` | `'Done'` | - |
+| <a id="property-dragcolumn"></a> `dragColumn` | `string` | `'Drag to reorder'` | - |
+| <a id="property-dragrow"></a> `dragRow` | `string` | `'Drag to move'` | - |
+| <a id="property-drophere"></a> `dropHere` | `string` | `'Drop here'` | - |
+| <a id="property-emptygroup"></a> `emptyGroup` | `string` | `'(Empty)'` | - |
+| <a id="property-events-1"></a> `events()` | (`count`) => `string` | - | - |
+| <a id="property-expand"></a> `expand` | `string` | `'Expand'` | - |
+| <a id="property-expandall"></a> `expandAll` | `string` | `'Expand all'` | - |
+| <a id="property-expandcolumn"></a> `expandColumn` | `string` | `'Expand column'` | - |
+| <a id="property-expandsubitems"></a> `expandSubItems` | `string` | `'Expand sub-items'` | - |
+| <a id="property-filetoolarge"></a> `fileTooLarge()` | (`size`) => `string` | - | - |
+| <a id="property-filetypenotallowed"></a> `fileTypeNotAllowed()` | (`type`) => `string` | - | - |
+| <a id="property-filteroperators"></a> `filterOperators` | `object` | - | - |
+| `filterOperators.after` | `string` | `'after'` | - |
+| `filterOperators.before` | `string` | `'before'` | - |
+| `filterOperators.contains` | `string` | `'contains'` | - |
+| `filterOperators.equals` | `string` | `'equals'` | - |
+| `filterOperators.is` | `string` | `'is'` | - |
+| `filterOperators.isEmpty` | `string` | `'is empty'` | - |
+| `filterOperators.isNot` | `string` | `'is not'` | - |
+| `filterOperators.isNotEmpty` | `string` | `'is not empty'` | - |
+| `filterOperators.notEquals` | `string` | `'not equals'` | - |
+| <a id="property-filtervalue"></a> `filterValue` | `string` | `'Value'` | - |
+| <a id="property-hidecolumn"></a> `hideColumn` | `string` | `'Hide column'` | - |
+| <a id="property-lastedited"></a> `lastEdited()` | (`when`) => `string` | - | - |
+| <a id="property-loading"></a> `loading` | `string` | `'Loading...'` | - |
+| <a id="property-loadmore-2"></a> `loadMore` | `string` | `'Load more'` | - |
+| <a id="property-maxfilesize"></a> `maxFileSize()` | (`size`) => `string` | - | - |
+| <a id="property-moreevents"></a> `moreEvents()` | (`count`) => `string` | - | - |
+| <a id="property-newproperty"></a> `newProperty` | `string` | `'New property'` | - |
+| <a id="property-newrow"></a> `newRow` | `string` | `'New row'` | - |
+| <a id="property-next"></a> `next` | `string` | `'Next'` | - |
+| <a id="property-no"></a> `no` | `string` | `'No'` | - |
+| <a id="property-nodata"></a> `noData` | `string` | `'No data yet'` | - |
+| <a id="property-nofiles"></a> `noFiles` | `string` | `'No files'` | - |
+| <a id="property-nofilesattached"></a> `noFilesAttached` | `string` | `'No files attached'` | - |
+| <a id="property-noitems"></a> `noItems` | `string` | `'No items'` | - |
+| <a id="property-nolinks"></a> `noLinks` | `string` | `'No links'` | - |
+| <a id="property-nomatchingrows"></a> `noMatchingRows` | `string` | `'No matching rows'` | - |
+| <a id="property-norowsavailable"></a> `noRowsAvailable` | `string` | `'No rows available'` | - |
+| <a id="property-nostatus"></a> `noStatus` | `string` | `'No Status'` | - |
+| <a id="property-open"></a> `open` | `string` | `'Open'` | - |
+| <a id="property-openrow"></a> `openRow` | `string` | `'OPEN'` | - |
+| <a id="property-optioncolors"></a> `optionColors` | `string` | `'Colors'` | - |
+| <a id="property-optionmenu"></a> `optionMenu` | `string` | `'Option menu'` | - |
+| <a id="property-previous"></a> `previous` | `string` | `'Previous'` | - |
+| <a id="property-propertyname"></a> `propertyName` | `string` | `'Property name'` | - |
+| <a id="property-removefilter-2"></a> `removeFilter` | `string` | `'Remove filter'` | - |
+| <a id="property-removerelation"></a> `removeRelation` | `string` | `'Remove relation'` | - |
+| <a id="property-removetag"></a> `removeTag` | `string` | `'Remove tag'` | - |
+| <a id="property-renameview"></a> `renameView` | `string` | `'Rename'` | - |
+| <a id="property-resizecolumn"></a> `resizeColumn()` | (`column`) => `string` | - | - |
+| <a id="property-results"></a> `results()` | (`count`) => `string` | - | - |
+| <a id="property-rowsfailed"></a> `rowsFailed` | `string` | `'Failed to load rows'` | - |
+| <a id="property-search"></a> `search` | `string` | `'Search...'` | - |
+| <a id="property-searchorcreateoption"></a> `searchOrCreateOption` | `string` | `'Search or create option...'` | - |
+| <a id="property-searchrows"></a> `searchRows` | `string` | `'Search rows...'` | - |
+| <a id="property-searchshortcut"></a> `searchShortcut()` | (`isMac`) => `string` | - | - |
+| <a id="property-selectcolumn"></a> `selectColumn` | `string` | `'Select column...'` | - |
+| <a id="property-selectedcount"></a> `selectedCount()` | (`count`) => `string` | - | - |
+| <a id="property-selecteddate"></a> `selectedDate()` | (`date`) => `string` | - | - |
+| <a id="property-selectplaceholder"></a> `selectPlaceholder` | `string` | `'Select...'` | - |
+| <a id="property-sort"></a> `sort` | `string` | `'Sort'` | - |
+| <a id="property-sortalphabetical"></a> `sortAlphabetical` | `string` | `'Alphabetical'` | - |
+| <a id="property-sortbydate"></a> `sortByDate` | `string` | `'By date'` | - |
+| <a id="property-sortmanual"></a> `sortManual` | `string` | `'Manual'` | - |
+| <a id="property-today"></a> `today` | `string` | `'Today'` | - |
+| <a id="property-unknown"></a> `unknown` | `string` | `'Unknown'` | - |
+| <a id="property-untitled"></a> `untitled` | `string` | `'Untitled'` | - |
+| <a id="property-untitledrow"></a> `untitledRow()` | (`id`) => `string` | - | - |
+| <a id="property-updated"></a> `updated()` | (`when`) => `string` | - | - |
+| <a id="property-uploadfailed"></a> `uploadFailed` | `string` | `'Upload failed. Please try again.'` | - |
+| <a id="property-uploading"></a> `uploading` | `string` | `'Uploading...'` | - |
+| <a id="property-urlplaceholder"></a> `urlPlaceholder` | `string` | `'https://...'` | - |
+| <a id="property-viewtypes"></a> `viewTypes` | `object` | - | - |
+| `viewTypes.board` | `string` | `'Board'` | - |
+| `viewTypes.calendar` | `string` | `'Calendar'` | - |
+| `viewTypes.gallery` | `string` | `'Gallery'` | - |
+| `viewTypes.list` | `string` | `'List'` | - |
+| `viewTypes.table` | `string` | `'Table'` | - |
+| `viewTypes.timeline` | `string` | `'Timeline'` | - |
+| <a id="property-yes"></a> `yes` | `string` | `'Yes'` | - |
 
 ***
 
@@ -1600,7 +1622,8 @@ function DataTableLabelsProvider(__namedParameters): Element;
 ```
 
 Sets the language of the components inside it. `DataTableProvider` takes the
-same two props; this one is for components used without a `DataTableProvider`.
+same two props; this one is for components used without a `DataTableProvider`,
+or around several of them. A prop that is left out is taken from the provider around it.
 
 #### Parameters
 

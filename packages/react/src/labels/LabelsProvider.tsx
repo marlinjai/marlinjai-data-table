@@ -35,10 +35,15 @@ export interface DataTableLabelsProviderProps {
 
 /**
  * Sets the language of the components inside it. `DataTableProvider` takes the
- * same two props; this one is for components used without a `DataTableProvider`.
+ * same two props; this one is for components used without a `DataTableProvider`,
+ * or around several of them. A prop that is left out is taken from the provider around it.
  */
 export function DataTableLabelsProvider({ labels, locale, children }: DataTableLabelsProviderProps) {
-  const value = useMemo(() => ({ labels: mergeLabels(labels), locale }), [labels, locale]);
+  const outer = useContext(LabelsContext);
+  const value = useMemo(
+    () => (labels || locale ? { labels: labels ? mergeLabels(labels) : outer.labels, locale: locale ?? outer.locale } : outer),
+    [labels, locale, outer]
+  );
   return <LabelsContext.Provider value={value}>{children}</LabelsContext.Provider>;
 }
 

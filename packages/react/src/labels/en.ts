@@ -1,3 +1,5 @@
+import type { ColumnType } from '@marlinjai/data-table-core';
+
 /**
  * Every text the package shows, in English. This is the default, and its shape
  * is the contract for every other language: a translation with a missing text
@@ -25,6 +27,7 @@ export const labelsEn = {
   newRow: 'New row',
   loadMore: 'Load more',
   openRow: 'OPEN',
+  deleteRow: 'Delete row',
   dragRow: 'Drag to move',
   dragColumn: 'Drag to reorder',
   resizeColumn: (column: string) => `Resize column ${column}`,
@@ -112,6 +115,17 @@ export const labelsEn = {
   clearSelection: 'Clear selection',
   optionMenu: 'Option menu',
   optionColors: 'Colors',
+  colors: {
+    gray: 'Gray',
+    red: 'Red',
+    orange: 'Orange',
+    yellow: 'Yellow',
+    green: 'Green',
+    blue: 'Blue',
+    purple: 'Purple',
+    pink: 'Pink',
+    brown: 'Brown',
+  },
   removeTag: 'Remove tag',
   addUrl: 'Add URL...',
   urlPlaceholder: 'https://...',
@@ -164,7 +178,8 @@ export const labelsEn = {
   boardNoColumn: 'No valid grouping column configured',
   boardNoColumnHint: 'Select a select or multi-select column to group by in the view settings.',
   boardWrongColumn: 'Invalid grouping column type',
-  boardWrongColumnHint: (column: string, type: string) =>
+  /** `type` is the column type's key; its name is in `columnTypes`. */
+  boardWrongColumnHint: (column: string, type: ColumnType) =>
     `Board view requires a select or multi-select column for grouping. The column "${column}" is of type "${type}".`,
   boardNoGroups: (column: string) => `No groups to display. Add options to the "${column}" column.`,
 

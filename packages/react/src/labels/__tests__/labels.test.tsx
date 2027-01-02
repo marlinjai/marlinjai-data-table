@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, renderHook, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import type { Column, Row } from '@marlinjai/data-table-core';
+import { SelectCell } from '../../components/cells/SelectCell';
+import { BoardView } from '../../components/views/BoardView';
 import { CalendarView } from '../../components/views/CalendarView';
 import { FilterBar } from '../../components/filters/FilterBar';
 import { TableView } from '../../components/TableView';
@@ -57,6 +59,40 @@ describe('labels and locale', () => {
     rerender(view(false));
     expect(screen.getByText('+ New row')).toBeTruthy();
     expect(plain(container.textContent)).toContain('€1,234.50');
+  });
+
+  it('changes the texts inside rows that did not change themselves', () => {
+    const open = vi.fn();
+    const same = (labels?: typeof labelsDe) => (
+      <DataTableLabelsProvider labels={labels}>
+        <TableView columns={columns} rows={rows} onCellChange={open} onRowOpen={open} onDeleteRow={open} rowGripLabel="grip" />
+      </DataTableLabelsProvider>
+    );
+    const { rerender } = render(same());
+    expect(screen.getByText('OPEN')).toBeTruthy();
+    rerender(same(labelsDe));
+    expect(screen.getByText('ÖFFNEN')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Zeile löschen' })).toBeTruthy();
+  });
+
+  it('takes what a DataTableProvider leaves out from the provider around it', () => {
+    render(<DataTableProvider workspaceId="w">{table}</DataTableProvider>, { wrapper: German });
+    expect(screen.getByText('+ Neue Zeile')).toBeTruthy();
+  });
+
+  it('names the colours of an option', () => {
+    const option = { id: 'o', columnId: 'Art', name: 'Eins', color: 'gray', position: 0 } as never;
+    render(<SelectCell value="o" options={[option]} onChange={vi.fn()} onUpdateOption={vi.fn()} />, { wrapper: German });
+    fireEvent.click(screen.getByText('Eins'));
+    fireEvent.click(screen.getByRole('button', { name: 'Menü der Option' }));
+    expect(screen.getByText('Grün')).toBeTruthy();
+  });
+
+  it('says the type of a column a board cannot use: the key in English, its name in German', () => {
+    const board = <BoardView columns={columns} rows={rows} config={{ groupByColumnId: 'Betrag' }} onCellChange={vi.fn()} />;
+    expect(render(board).container.textContent).toContain('is of type "number".');
+    cleanup();
+    expect(render(board, { wrapper: German }).container.textContent).toContain('hat den Typ „Zahl“.');
   });
 
   it('keeps English for what is left out, inside a group too', () => {
